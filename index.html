@@ -146,21 +146,195 @@
     <button class="nav-btn" data-tab="profile">👤<span>प्रोफ़ाइल</span></button>
   </nav>
 
-  <script>
-    (function () {
-      const CATEGORIES = ["top","local","national","world","politics","business","tech","sports","cinema","health","agri","opinion","viral"];
-      const TRENDING = ["#ब्रेकिंग","#स्थानीय","#व्यापार","#स्वास्थ्य","#कृषि","#चर्चा"];
-      const EMOJIS = ["👍","❤️","😂","😮","😢","👏","🔥"];
+<script>
+(function () {
+  const CATEGORIES = ["top","local","national","world","politics","business","tech","sports","cinema","#कृषि","#चर्चा"];
+  const TRENDING = ["#ब्रेकिंग","#स्थानीय","#व्यापार","#स्वास्थ्य","#कृषि","#चर्चा"];
+  const EMOJIS = ["👍","❤️","😂","😮","😢","👏"];
 
-      function safeRead(key, fallback) {
-        try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ?? fallback; }
-        catch (_) { return fallback; }
+  function safeRead(key, fallback) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || "null");
+      return v ?? fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function safeWrite(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+
+  const state = {
+    tab: "home",
+    category: "top",
+    search: "",
+    fontScale: 1,
+    savedIds: safeRead("ch_saved", []),
+    historyIds: safeRead("ch_history", []),
+    articles: safeRead("ch_articles", [
+      {
+        id: "a1",
+        category: "top",
+        title: "Charchify लाइव: स्थानीय और राष्ट्रीय चर्चा का नया मंच",
+        summary: "मास्टहेड, कैटेगरी फ़िल्टर, सेव/हिस्ट्री और एडमिन स्टूडियो अब सक्रिय हैं।",
+        image: ""
+      },
+      {
+        id: "a2",
+        category: "local",
+        title: "बलरामपुर व तराई क्षेत्र की खबरों के लिए नया सेक्शन तैयार",
+        summary: "एडमिन टैब से नई खबर जोड़कर तुरंत लाइव फ़ीड में परखी जा सकती है।",
+        image: ""
       }
+    ])
+  };
 
-      const state = {
-        category: "top", search: "", fontScale: 1, compressedPhoto: "",
-        savedIds: safeRead("ch_saved", []),
-        historyIds: safeRead("ch_history", []),
-        articles: safeRead("ch_articles", [
-          { id:"a1", category:"top", title:"Charchify लाइव: स्थानीय और राष्ट्रीय चर्चा का नया मंच", summary:"मास्टहेड, 13 कैटेगरी, 3 रीडिंग थीम और एडमिन स्टूडियो के साथ तैयार।", image:"",
+  function setTab(tabName) {
+    state.tab = tabName;
+    document.querySelectorAll(".bottom-nav .nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll("main section, main .view").forEach((el) => {
+      if (el.dataset.view) el.style.display = el.dataset.view === tabName ? "" : "none";
+    });
+    renderAll();
+  }
+
+  function renderBars() {
+    const catBar = document.getElementById("catBar");
+    if (catBar) {
+      catBar.innerHTML = CATEGORIES.map((c) =>
+        `<button class="chip ${state.category === c ? "active" : ""}" data-cat="${c}">${c.toUpperCase()}</button>`
+      ).join("");
+      catBar.querySelectorAll("[data-cat]").forEach((b) => {
+        b.onclick = () => { state.category = b.dataset.cat; renderFeed(); renderBars(); };
+      });
+    }
+
+    const trendBar = document.getElementById("trendBar");
+    if (trendBar) {
+      trendBar.innerHTML = TRENDING.map((t) =>
+        `<button class="chip" data-q="${t}">${t}</button>`
+      ).join("");
+      trendBar.querySelectorAll("[data-q]").forEach((b) => {
+        b.onclick = () => { state.search = b.dataset.q; renderFeed(); };
+      });
+    }
+  }
+
+  function ensureAdminBox() {
+    let box = document.getElementById("adminStudioFallback");
+    const main = document.querySelector("main");
+    if (!main) return null;
+    if (!box) {
+      box = document.createElement("section");
+      box.id = "adminStudioFallback";
+      box.dataset.view = "admin";
+      box.style.cssText = "padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:12px;";
+      box.innerHTML = `
+        <h3 style="margin:0 0 10px;">Admin Studio — नई खबर जोड़ें</h3>
+        <input id="admTitle" placeholder="खबर का शीर्षक" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);border-radius:8px;">
+        <textarea id="admSummary" placeholder="संक्षिप्त विवरण" rows="3" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);border-radius:8px;"></textarea>
+        <button id="admPublish" class="btn" style="background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:8px;">प्रकाशित करें</button>
+      `;
+      main.appendChild(box);
+      box.querySelector("#admPublish").onclick = () => {
+        const title = (box.querySelector("#admTitle").value || "").trim();
+        const summary = (box.querySelector("#admSummary").value || "").trim();
+        if (!title) return;
+        state.articles.unshift({ id: "n" + Date.now(), category: state.category || "top", title, summary, image: "" });
+        safeWrite("ch_articles", state.articles);
+        box.querySelector("#admTitle").value = "";
+        box.querySelector("#admSummary").value = "";
+        setTab("home");
+      };
+    }
+    return box;
+  }
+
+  function renderFeed() {
+    const feed = document.getElementById("feed") || document.querySelector("main");
+    if (!feed) return;
+
+    const adminBox = ensureAdminBox();
+    if (adminBox) adminBox.style.display = state.tab === "admin" ? "" : "none";
+
+    let listEl = document.getElementById("chFeedList");
+    if (!listEl) {
+      listEl = document.createElement("div");
+      listEl.id = "chFeedList";
+      feed.appendChild(listEl);
+    }
+
+    if (state.tab === "admin") {
+      listEl.style.display = "none";
+      return;
+    }
+    listEl.style.display = "";
+
+    const q = (state.search || "").toLowerCase();
+    const items = state.articles.filter((a) => {
+      const catOk = state.tab === "saved"
+        ? state.savedIds.includes(a.id)
+        : (state.category === "top" || a.category === state.category);
+      const qOk = !q || (a.title + " " + a.summary).toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+
+    listEl.innerHTML = items.length
+      ? items.map((a) => `
+          <article class="card" style="border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 12px;background:var(--surface);">
+            <div style="font-size:12px;color:var(--muted);">${(a.category || "top").toUpperCase()}</div>
+            <h3 style="margin:6px 0;">${a.title}</h3>
+            <p style="margin:0 0 8px;color:var(--muted);">${a.summary || ""}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${EMOJIS.slice(0, 3).map((e) => `<button class="btn" style="padding:4px 8px;">${e}</button>`).join("")}
+              <button class="btn" data-save="${a.id}">${state.savedIds.includes(a.id) ? "सेव्ड" : "सेव"}</button>
+            </div>
+          </article>
+        `).join("")
+      : `<p style="padding:16px;color:var(--muted);">इस फ़िल्टर में कोई खबर नहीं मिली।</p>`;
+
+    listEl.querySelectorAll("[data-save]").forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.dataset.save;
+        state.savedIds = state.savedIds.includes(id)
+          ? state.savedIds.filter((x) => x !== id)
+          : [...state.savedIds, id];
+        safeWrite("ch_saved", state.savedIds);
+        renderFeed();
+      };
+    });
+  }
+
+  function renderAll() {
+    renderBars();
+    renderFeed();
+  }
+
+  document.querySelectorAll(".bottom-nav .nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab || "home"));
+  });
+
+  const searchInput = document.querySelector('input[type="search"], input[placeholder*="खोज"]');
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value || "";
+      renderFeed();
+    });
+  }
+
+  document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.body.setAttribute("data-theme", btn.dataset.setTheme);
+    });
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
+
     
