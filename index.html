@@ -459,5 +459,37 @@
       reader.readAsDataURL(file);
     });
   }
+  document.getElementById("publishBtn")?.addEventListener("click", () => {
+    const title = (document.getElementById("newsTitle")?.value || "").trim();
+    const category = document.getElementById("newsCategory")?.value || "top";
+    const summary = (document.getElementById("newsSummary")?.value || "").trim();
+    if (!title) { alert("कृपया खबर का शीर्षक लिखें।"); return; }
+    state.articles.unshift({
+      id: "n" + Date.now(),
+      category,
+      title,
+      summary,
+      image: state.photoData || ""
+    });
+    safeWrite("ch_articles", state.articles);
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsSummary").value = "";
+    state.photoData = "";
+    const st = document.getElementById("photoStatus");
+    if (st) st.textContent = "फोटो: कोई नहीं चुनी गई";
+    setTab("home");
+  });
+
+  renderAll();
+})();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
 
   
