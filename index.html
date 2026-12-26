@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Charchify (चर्चीफाई) — News. Views. Conversations.</title>
   <meta name="theme-color" content="#C81E1E" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #ffffff;
@@ -61,17 +62,17 @@
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
     .card img.news-img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
     .meta { font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
-    h2 { margin: 6px 0; font-size: 1.15rem; }
+    h2, h3 { margin: 6px 0; }
     p { margin: 0 0 10px; line-height: 1.55; }
-    .reactions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .react-btn { border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 4px 10px; font-size: 0.85rem; cursor: pointer; color: var(--text); }
+    .reactions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
     .comment-box { display: flex; gap: 8px; margin-top: 8px; }
     input, textarea, select {
       width: 100%; border: 1px solid var(--border); background: var(--surface-2);
       color: var(--text); border-radius: 9px; padding: 9px 10px; font-size: 0.9rem;
     }
     .comment-list { margin-top: 8px; font-size: 0.88rem; color: var(--muted); }
-    .hidden { display: none; }
+    .comment-item { padding: 6px 8px; background: var(--surface-2); border-radius: 8px; margin-top: 6px; color: var(--text); }
+    .hidden { display: none !important; }
     .stack > * + * { margin-top: 10px; }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
@@ -81,6 +82,17 @@
     .nav-btn { background: none; border: none; color: var(--muted); font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .nav-btn.active { color: var(--accent); font-weight: 700; }
     .badge { background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 0.7rem; margin-left: 4px; }
+    @keyframes chLaugh3D { 0%,100%{transform:translateY(0) rotate(0) scale(1)} 25%{transform:translateY(-6px) rotate(-14deg) scale(1.2)} 50%{transform:translateY(1px) rotate(12deg) scale(1.15)} 75%{transform:translateY(-5px) rotate(-10deg) scale(1.18)} }
+    @keyframes chAngry3D { 0%,100%{transform:translateX(0) scale(1)} 25%{transform:translateX(-5px) rotate(-6deg) scale(1.22)} 50%{transform:translateX(5px) rotate(6deg) scale(1.22)} 75%{transform:translateX(-4px) scale(1.18)} }
+    @keyframes chCry3D { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(6px) scale(1.12)} }
+    @keyframes chClap3D { 0%,100%{transform:scale(1)} 30%{transform:scale(1.32) rotate(-8deg)} 60%{transform:scale(0.95) rotate(8deg)} }
+    @keyframes chPop3D { 0%,100%{transform:scale(1)} 50%{transform:scale(1.28) translateY(-4px)} }
+    .ch-anim-laugh { animation: chLaugh3D 0.55s ease-in-out 2; }
+    .ch-anim-angry { animation: chAngry3D 0.45s ease-in-out 2; }
+    .ch-anim-cry { animation: chCry3D 0.65s ease-in-out 2; }
+    .ch-anim-clap { animation: chClap3D 0.45s ease-in-out 2; }
+    .ch-anim-pop { animation: chPop3D 0.45s ease-in-out 2; }
+    .ch-longpress-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
   </style>
 </head>
 <body data-theme="light">
@@ -108,10 +120,12 @@
       <div class="card"><input id="searchInput" placeholder="खबर या विषय खोजें..." /></div>
       <div id="feedList"></div>
     </section>
+
     <section id="tab-saved" class="hidden">
       <div class="card"><h3>सेव की गई खबरें</h3><div id="savedList"></div></div>
       <div class="card"><h3>पढ़ने का इतिहास (History)</h3><div id="historyList"></div></div>
     </section>
+
     <section id="tab-admin" class="hidden">
       <div class="card stack">
         <h3>Admin Studio — नई खबर पब्लिश करें</h3>
@@ -123,8 +137,8 @@
         <div class="meta"><span id="photoStatus">फोटो: कोई नहीं चुनी गई</span></div>
         <button class="btn primary" id="publishBtn">Publish Article</button>
       </div>
-      <div class="card stack"><h3>Pending Drafts</h3><div id="draftsList"></div></div>
     </section>
+
     <section id="tab-profile" class="hidden">
       <div class="card stack" style="text-align:center;">
         <div class="logo-ch" style="width:60px;height:60px;margin:0 auto;font-size:1.8rem;">च</div>
@@ -150,17 +164,14 @@
 (function () {
   const CATEGORIES = ["top","local","national","world","politics","business","tech","sports","cinema","#कृषि","#चर्चा"];
   const TRENDING = ["#ब्रेकिंग","#स्थानीय","#व्यापार","#स्वास्थ्य","#कृषि","#चर्चा"];
-  const EMOJIS = ["👍","❤️","😂","😮","😢","👏"];
+  const EMOJIS = ["👍","❤️","😂","😮","😢","😡","👏"];
 
   function safeRead(key, fallback) {
     try {
       const v = JSON.parse(localStorage.getItem(key) || "null");
       return v ?? fallback;
-    } catch (_) {
-      return fallback;
-    }
+    } catch (_) { return fallback; }
   }
-
   function safeWrite(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
   }
@@ -170,8 +181,11 @@
     category: "top",
     search: "",
     fontScale: 1,
+    photoData: "",
     savedIds: safeRead("ch_saved", []),
     historyIds: safeRead("ch_history", []),
+    reactions: safeRead("ch_reactions", {}),
+    comments: safeRead("ch_comments", {}),
     articles: safeRead("ch_articles", [
       {
         id: "a1",
@@ -190,76 +204,12 @@
     ])
   };
 
-  function setTab(tabName) {
-    state.tab = tabName;
-    document.querySelectorAll(".bottom-nav .nav-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === tabName);
-    });
-    document.querySelectorAll("main section, main .view").forEach((el) => {
-      if (el.dataset.view) el.style.display = el.dataset.view === tabName ? "" : "none";
-    });
-    renderAll();
-  }
-
-  function renderBars() {
-    const catBar = document.getElementById("catBar");
-    if (catBar) {
-      catBar.innerHTML = CATEGORIES.map((c) =>
-        `<button class="chip ${state.category === c ? "active" : ""}" data-cat="${c}">${c.toUpperCase()}</button>`
-      ).join("");
-      catBar.querySelectorAll("[data-cat]").forEach((b) => {
-        b.onclick = () => { state.category = b.dataset.cat; renderFeed(); renderBars(); };
-      });
-    }
-
-    const trendBar = document.getElementById("trendBar");
-    if (trendBar) {
-      trendBar.innerHTML = TRENDING.map((t) =>
-        `<button class="chip" data-q="${t}">${t}</button>`
-      ).join("");
-      trendBar.querySelectorAll("[data-q]").forEach((b) => {
-        b.onclick = () => { state.search = b.dataset.q; renderFeed(); };
-      });
-    }
-  }
-
-  function ensureAdminBox() {
-    let box = document.getElementById("adminStudioFallback");
-    const main = document.querySelector("main");
-    if (!main) return null;
-    if (!box) {
-      box = document.createElement("section");
-      box.id = "adminStudioFallback";
-      box.dataset.view = "admin";
-      box.style.cssText = "padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:12px;";
-      box.innerHTML = `
-        <h3 style="margin:0 0 10px;">Admin Studio — नई खबर जोड़ें</h3>
-        <input id="admTitle" placeholder="खबर का शीर्षक" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);border-radius:8px;">
-        <textarea id="admSummary" placeholder="संक्षिप्त विवरण" rows="3" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);border-radius:8px;"></textarea>
-        <button id="admPublish" class="btn" style="background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:8px;">प्रकाशित करें</button>
-      `;
-      main.appendChild(box);
-      box.querySelector("#admPublish").onclick = () => {
-        const title = (box.querySelector("#admTitle").value || "").trim();
-        const summary = (box.querySelector("#admSummary").value || "").trim();
-        if (!title) return;
-        state.articles.unshift({ id: "n" + Date.now(), category: state.category || "top", title, summary, image: "" });
-        safeWrite("ch_articles", state.articles);
-        box.querySelector("#admTitle").value = "";
-        box.querySelector("#admSummary").value = "";
-        setTab("home");
-      };
-    }
-    return box;
-  }
-
-  function playEmojiReactionSound(emoji) {
+  function playEmojiSound(emoji) {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
-
       const tone = (freq, start, dur, type = "sine", vol = 0.12, endFreq = null) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -269,83 +219,28 @@
         gain.gain.setValueAtTime(0.001, now + start);
         gain.gain.linearRampToValueAtTime(vol, now + start + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + start);
-        osc.stop(now + start + dur + 0.02);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + start); osc.stop(now + start + dur + 0.02);
       };
-
-      const clapBurst = (start) => {
-        const bufferSize = Math.floor(ctx.sampleRate * 0.05);
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        const filter = ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.value = 1800;
-        const gain = ctx.createGain();
-        gain.gain.value = 0.28;
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        noise.start(now + start);
-      };
-
-      if (emoji === "😂") {
-        [0, 0.11, 0.22, 0.34].forEach((t, i) => tone(440 + i * 55, t, 0.09, "triangle", 0.14, 620 + i * 40));
-      } else if (emoji === "😡" || emoji === "😠") {
-        tone(170, 0, 0.28, "sawtooth", 0.15, 85);
-        tone(125, 0.06, 0.25, "square", 0.07, 75);
-      } else if (emoji === "😢") {
-        tone(390, 0, 0.22, "sine", 0.12, 230);
-        tone(310, 0.24, 0.26, "sine", 0.1, 190);
-      } else if (emoji === "👏") {
-        [0, 0.12, 0.24].forEach((t) => clapBurst(t));
-      } else if (emoji === "😮") {
-        tone(320, 0, 0.22, "sine", 0.12, 680);
-      } else if (emoji === "❤️") {
-        tone(520, 0, 0.1, "sine", 0.12, 640);
-        tone(520, 0.16, 0.12, "sine", 0.12, 700);
-      } else {
-        tone(540, 0, 0.12, "sine", 0.1, 660);
-      }
+      if (emoji === "😂") [0,0.11,0.22].forEach((t,i)=>tone(440+i*55,t,0.09,"triangle",0.14,620));
+      else if (emoji === "😡") tone(170,0,0.28,"sawtooth",0.15,85);
+      else if (emoji === "😢") tone(390,0,0.24,"sine",0.12,210);
+      else if (emoji === "😮") tone(320,0,0.22,"sine",0.12,680);
+      else if (emoji === "❤️") { tone(520,0,0.1,"sine",0.12,640); tone(520,0.16,0.12,"sine",0.12,700); }
+      else tone(540,0,0.12,"sine",0.1,660);
     } catch (_) {}
   }
 
-  function ensureEmojiAnimStyles() {
-    if (document.getElementById("chEmojiAnimStyle")) return;
-    const style = document.createElement("style");
-    style.id = "chEmojiAnimStyle";
-    style.textContent = `
-      @keyframes chLaugh3D { 0%,100%{transform:translateY(0) rotate(0) scale(1)} 25%{transform:translateY(-6px) rotate(-14deg) scale(1.2)} 50%{transform:translateY(1px) rotate(12deg) scale(1.15)} 75%{transform:translateY(-5px) rotate(-10deg) scale(1.18)} }
-      @keyframes chAngry3D { 0%,100%{transform:translateX(0) scale(1)} 20%{transform:translateX(-5px) rotate(-6deg) scale(1.22)} 40%{transform:translateX(5px) rotate(6deg) scale(1.22)} 60%{transform:translateX(-4px) scale(1.18)} 80%{transform:translateX(4px) scale(1.18)} }
-      @keyframes chCry3D { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(6px) scale(1.12)} }
-      @keyframes chClap3D { 0%,100%{transform:scale(1)} 30%{transform:scale(1.32) rotate(-8deg)} 60%{transform:scale(0.95) rotate(8deg)} }
-      @keyframes chPop3D { 0%,100%{transform:scale(1)} 50%{transform:scale(1.28) translateY(-4px)} }
-      .ch-anim-laugh { animation: chLaugh3D 0.55s ease-in-out 2; }
-      .ch-anim-angry { animation: chAngry3D 0.45s ease-in-out 2; }
-      .ch-anim-cry { animation: chCry3D 0.65s ease-in-out 2; }
-      .ch-anim-clap { animation: chClap3D 0.45s ease-in-out 2; }
-      .ch-anim-pop { animation: chPop3D 0.45s ease-in-out 2; }
-      .ch-longpress-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-    `;
-    document.head.appendChild(style);
-  }
-
-  function animClassForEmoji(emoji) {
+  function animClass(emoji) {
     if (emoji === "😂") return "ch-anim-laugh";
-    if (emoji === "😡" || emoji === "😠") return "ch-anim-angry";
+    if (emoji === "😡") return "ch-anim-angry";
     if (emoji === "😢") return "ch-anim-cry";
     if (emoji === "👏") return "ch-anim-clap";
     return "ch-anim-pop";
   }
 
   function emoji3DImg(emoji, size = 22) {
-    const assetMap = {
+    const map = {
       "👍": "Thumbs%20up/3D/thumbs_up_3d.png",
       "❤️": "Red%20heart/3D/red_heart_3d.png",
       "😂": "Face%20with%20tears%20of%20joy/3D/face_with_tears_of_joy_3d.png",
@@ -354,272 +249,180 @@
       "😡": "Enraged%20face/3D/enraged_face_3d.png",
       "👏": "Clapping%20hands/3D/clapping_hands_3d.png"
     };
-    const path = assetMap[emoji];
+    const path = map[emoji];
     if (!path) return `<span>${emoji}</span>`;
     const src = `https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/${path}`;
-    return `<img class="ch-3d-emoji" src="${src}" alt="${emoji}" style="width:${size}px;height:${size}px;object-fit:contain;vertical-align:middle;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${emoji}'}));">`;
+    return `<img src="${src}" alt="${emoji}" style="width:${size}px;height:${size}px;object-fit:contain;vertical-align:middle;" onerror="this.replaceWith(document.createTextNode('${emoji}'))">`;
+  }
+
+  function setTab(tabName) {
+    state.tab = tabName;
+    document.querySelectorAll(".bottom-nav .nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tabName);
+    });
+    ["home", "saved", "admin", "profile"].forEach((t) => {
+      const sec = document.getElementById("tab-" + t);
+      if (sec) sec.classList.toggle("hidden", t !== tabName);
+    });
+    renderAll();
+  }
+
+  function renderBars() {
+    const catBar = document.getElementById("categoryBar");
+    if (catBar) {
+      catBar.innerHTML = CATEGORIES.map((c) =>
+        `<button class="chip ${state.category === c ? "active" : ""}" data-cat="${c}">${c.toUpperCase()}</button>`
+      ).join("");
+      catBar.querySelectorAll("[data-cat]").forEach((b) => {
+        b.onclick = () => { state.category = b.dataset.cat; setTab("home"); };
+      });
+    }
+
+    const trendBar = document.getElementById("trendingBar");
+    if (trendBar) {
+      trendBar.innerHTML = TRENDING.map((t) =>
+        `<button class="chip" data-q="${t}">${t}</button>`
+      ).join("");
+      trendBar.querySelectorAll("[data-q]").forEach((b) => {
+        b.onclick = () => {
+          state.search = b.dataset.q.replace("#", "");
+          const inp = document.getElementById("searchInput");
+          if (inp) inp.value = state.search;
+          setTab("home");
+        };
+      });
+    }
+
+    const catSelect = document.getElementById("newsCategory");
+    if (catSelect && !catSelect.options.length) {
+      catSelect.innerHTML = CATEGORIES.map((c) => `<option value="${c}">${c.toUpperCase()}</option>`).join("");
+    }
+  }
+
+  function buildCardHTML(a) {
+    const rObj = state.reactions[a.id] || {};
+    const cList = state.comments[a.id] || [];
+    const isSaved = state.savedIds.includes(a.id);
+    return `
+      <article class="card">
+        <div class="meta"><span>${(a.category || "top").toUpperCase()}</span></div>
+        ${a.image ? `<img class="news-img" src="${a.image}" alt="" />` : ""}
+        <h2>${a.title}</h2>
+        <p>${a.summary || ""}</p>
+        <div class="reactions">
+          ${EMOJIS.map((e) => `
+            <button class="btn" type="button" data-react-id="${a.id}" data-emoji="${e}" style="display:inline-flex;align-items:center;gap:4px;">
+              ${emoji3DImg(e, 20)} <span>${rObj[e] || 0}</span>
+            </button>
+          `).join("")}
+          <button class="btn" type="button" data-save="${a.id}">${isSaved ? "🔖 सेव्ड" : "🔖 सेव"}</button>
+        </div>
+        <div class="ch-longpress-hint">टिप: किसी भी इमोजी पर टैप करें — 3D एक्शन व आवाज़ चलेगी।</div>
+        <div class="comment-box">
+          <input type="text" data-cmt-input="${a.id}" placeholder="कमेंट लिखें..." />
+          <button class="btn primary" type="button" data-cmt-send="${a.id}">भेजें</button>
+        </div>
+        <div class="comment-list">
+          ${cList.map((c) => `<div class="comment-item">💬 ${c}</div>`).join("")}
+        </div>
+      </article>
+    `;
+  }
+
+  function bindCardEvents(container) {
+    container.querySelectorAll("[data-react-id]").forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.dataset.reactId;
+        const emoji = btn.dataset.emoji;
+        if (!state.reactions[id]) state.reactions[id] = {};
+        state.reactions[id][emoji] = (state.reactions[id][emoji] || 0) + 1;
+        safeWrite("ch_reactions", state.reactions);
+        playEmojiSound(emoji);
+        const img = btn.querySelector("img");
+        if (img) {
+          img.classList.remove("ch-anim-laugh","ch-anim-angry","ch-anim-cry","ch-anim-clap","ch-anim-pop");
+          void img.offsetWidth;
+          img.classList.add(animClass(emoji));
+        }
+        const span = btn.querySelector("span");
+        if (span) span.textContent = state.reactions[id][emoji];
+      };
+    });
+
+    container.querySelectorAll("[data-save]").forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.dataset.save;
+        if (state.savedIds.includes(id)) {
+          state.savedIds = state.savedIds.filter((x) => x !== id);
+        } else {
+          state.savedIds.unshift(id);
+        }
+        safeWrite("ch_saved", state.savedIds);
+        renderAll();
+      };
+    });
+
+    container.querySelectorAll("[data-cmt-send]").forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.dataset.cmtSend;
+        const inp = container.querySelector(`[data-cmt-input="${id}"]`);
+        const txt = (inp && inp.value || "").trim();
+        if (!txt) return;
+        if (!state.comments[id]) state.comments[id] = [];
+        state.comments[id].unshift(txt);
+        safeWrite("ch_comments", state.comments);
+        if (!state.historyIds.includes(id)) {
+          state.historyIds.unshift(id);
+          safeWrite("ch_history", state.historyIds);
+        }
+        renderAll();
+      };
+    });
   }
 
   function renderFeed() {
-    ensureEmojiAnimStyles();
-    const feed = document.getElementById("feed") || document.querySelector("main");
-    if (!feed) return;
-
-    const adminBox = ensureAdminBox();
-    if (adminBox) adminBox.style.display = state.tab === "admin" ? "" : "none";
-
-    let listEl = document.getElementById("chFeedList");
-    if (!listEl) {
-      listEl = document.createElement("div");
-      listEl.id = "chFeedList";
-      feed.appendChild(listEl);
-    }
-
-    if (state.tab === "admin") {
-      listEl.style.display = "none";
-      return;
-    }
-    listEl.style.display = "";
-
-    const reactionPool = Array.from(new Set([...(EMOJIS || []), "😡", "👏", "😂", "😢"]));
-    const reactionsMap = safeRead("ch_reactions", {});
-    const commentsMap = safeRead("ch_comments", {});
-
-    const q = (state.search || "").toLowerCase();
-    const items = state.articles.filter((a) => {
-      const catOk = state.tab === "saved"
-        ? state.savedIds.includes(a.id)
-        : (state.category === "top" || a.category === state.category);
-      const qOk = !q || (a.title + " " + a.summary).toLowerCase().includes(q);
-      return catOk && qOk;
-    });
-
-    listEl.innerHTML = items.length
-      ? items.map((a) => {
-          const rObj = reactionsMap[a.id] || {};
-          const rawComments = commentsMap[a.id] || [];
-          const cList = rawComments.map((c, idx) =>
-            typeof c === "string"
-              ? { id: "c_" + idx, text: c, emoji: "", replies: [] }
-              : { id: c.id || "c_" + idx, text: c.text || "", emoji: c.emoji || "", replies: c.replies || [] }
-          );
-
-          return `
-            <article class="card" style="border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 12px;background:var(--surface);">
-              <div style="font-size:12px;color:var(--muted);">${(a.category || "top").toUpperCase()}</div>
-              <h3 style="margin:6px 0;">${a.title}</h3>
-              <p style="margin:0 0 8px;color:var(--muted);">${a.summary || ""}</p>
-
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                ${reactionPool.map((e) => {
-                  const count = rObj[e] || 0;
-                  return `<button class="btn" type="button" data-react-id="${a.id}" data-emoji="${e}" style="padding:5px 9px;display:inline-flex;align-items:center;gap:5px;user-select:none;-webkit-user-select:none;touch-action:manipulation;">${emoji3DImg(e, 22)} <span>${count}</span></button>`;
-                }).join("")}
-                <button class="btn" type="button" data-save="${a.id}">${state.savedIds.includes(a.id) ? "सेव्ड" : "सेव"}</button>
-              </div>
-              <div class="ch-longpress-hint">टिप: किसी भी इमोजी पर ~0.45s दबाए रखें (लॉन्ग-प्रेस) — 3D एक्शन व आवाज़ चलेगी।</div>
-
-              <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px;">
-                <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
-                  ${reactionPool.map((e) => `<button class="btn" type="button" data-pick-cmt="${a.id}" data-emoji="${e}" style="padding:3px 7px;">${emoji3DImg(e, 18)}</button>`).join("")}
-                </div>
-                <div style="display:flex;gap:6px;">
-                  <input type="text" data-cmt-input="${a.id}" placeholder="कमेंट लिखें..." style="flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:8px;">
-                  <button class="btn" type="button" data-cmt-btn="${a.id}" style="padding:7px 12px;">भेजें</button>
-                </div>
-
-                <div style="margin-top:10px;font-size:0.9rem;">
-                  ${cList.map((c) => `
-                    <div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--surface-2);">
-                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                        ${c.emoji ? emoji3DImg(c.emoji, 18) : ""}
-                        <span>${c.text}</span>
-                      </div>
-                      <div style="margin-top:6px;display:flex;gap:6px;align-items:center;">
-                        <button class="btn" type="button" data-reply-toggle="${a.id}::${c.id}" style="padding:3px 8px;font-size:0.8rem;">रिप्लाई</button>
-                      </div>
-                      <div data-reply-box="${a.id}::${c.id}" style="display:none;margin-top:6px;">
-                        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px;">
-                          ${reactionPool.slice(0, 5).map((e) => `<button class="btn" type="button" data-pick-rep="${a.id}::${c.id}" data-emoji="${e}" style="padding:2px 6px;">${emoji3DImg(e, 16)}</button>`).join("")}
-                        </div>
-                        <div style="display:flex;gap:6px;">
-                          <input type="text" data-rep-input="${a.id}::${c.id}" placeholder="रिप्लाई लिखें..." style="flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:8px;">
-                          <button class="btn" type="button" data-rep-btn="${a.id}::${c.id}" style="padding:6px 10px;">जवाब दें</button>
-                        </div>
-                      </div>
-                      ${(c.replies || []).length ? `
-                        <div style="margin-top:6px;padding-left:12px;border-left:2px solid var(--border);">
-                          ${c.replies.map((r) => `
-                            <div style="padding:4px 0;font-size:0.85rem;display:flex;align-items:center;gap:5px;">
-                              ${r.emoji ? emoji3DImg(r.emoji, 16) : "↳"}
-                              <span>${r.text}</span>
-                            </div>
-                          `).join("")}
-                        </div>
-                      ` : ""}
-                    </div>
-                  `).join("")}
-                </div>
-              </div>
-            </article>
-          `;
-        }).join("")
-      : `<p style="padding:16px;color:var(--muted);">इस फ़िल्टर में कोई खबर नहीं मिली।</p>`;
-
-    listEl.querySelectorAll("[data-react-id]").forEach((btn) => {
-      let timer = null;
-      let longPressed = false;
-
-      const triggerReaction = (isLongPress) => {
-        const id = btn.dataset.reactId;
-        const emoji = btn.dataset.emoji;
-        const cur = safeRead("ch_reactions", {});
-        cur[id] = cur[id] || {};
-        cur[id][emoji] = (cur[id][emoji] || 0) + (isLongPress ? 2 : 1);
-        safeWrite("ch_reactions", cur);
-
-        playEmojiReactionSound(emoji);
-        const img = btn.querySelector(".ch-3d-emoji") || btn;
-        const anim = animClassForEmoji(emoji);
-        img.classList.remove("ch-anim-laugh", "ch-anim-angry", "ch-anim-cry", "ch-anim-clap", "ch-anim-pop");
-        void img.offsetWidth;
-        img.classList.add(anim);
-
-        setTimeout(() => renderFeed(), isLongPress ? 650 : 250);
-      };
-
-      const startHold = (e) => {
-        if (e.cancelable) e.preventDefault();
-        longPressed = false;
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          longPressed = true;
-          triggerReaction(true);
-        }, 450);
-      };
-
-      const cancelHold = () => {
-        clearTimeout(timer);
-      };
-
-      btn.addEventListener("pointerdown", startHold);
-      btn.addEventListener("pointerup", () => {
-        cancelHold();
-        if (!longPressed) triggerReaction(false);
+    const feedList = document.getElementById("feedList");
+    if (feedList) {
+      const q = (state.search || "").toLowerCase();
+      const items = state.articles.filter((a) => {
+        const catOk = state.category === "top" || a.category === state.category;
+        const qOk = !q || (a.title + " " + (a.summary || "")).toLowerCase().includes(q);
+        return catOk && qOk;
       });
-      btn.addEventListener("pointerleave", cancelHold);
-      btn.addEventListener("pointercancel", cancelHold);
-      btn.addEventListener("contextmenu", (e) => e.preventDefault());
-    });
+      feedList.innerHTML = items.length
+        ? items.map(buildCardHTML).join("")
+        : `<div class="card">इस श्रेणी में अभी कोई खबर नहीं है।</div>`;
+      bindCardEvents(feedList);
+    }
 
-    listEl.querySelectorAll("[data-pick-cmt]").forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.pickCmt;
-        const emoji = btn.dataset.emoji;
-        const input = listEl.querySelector(`[data-cmt-input="${id}"]`);
-        if (input) {
-          input.value = (input.value + " " + emoji).trim();
-          input.dataset.lastEmoji = emoji;
-          input.focus();
-        }
-        playEmojiReactionSound(emoji);
-      };
-    });
+    const savedList = document.getElementById("savedList");
+    if (savedList) {
+      const saved = state.articles.filter((a) => state.savedIds.includes(a.id));
+      savedList.innerHTML = saved.length
+        ? saved.map(buildCardHTML).join("")
+        : `<p class="meta">अभी कोई खबर सेव नहीं है।</p>`;
+      bindCardEvents(savedList);
+    }
 
-    listEl.querySelectorAll("[data-cmt-btn]").forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.cmtBtn;
-        const input = listEl.querySelector(`[data-cmt-input="${id}"]`);
-        const text = (input && input.value || "").trim();
-        if (!text) return;
-        const emoji = (input && input.dataset.lastEmoji) || "";
-        const cur = safeRead("ch_comments", {});
-        const list = (cur[id] || []).map((c, idx) =>
-          typeof c === "string" ? { id: "c_" + idx, text: c, emoji: "", replies: [] } : c
-        );
-        list.push({ id: "c_" + Date.now(), text, emoji, replies: [] });
-        cur[id] = list;
-        safeWrite("ch_comments", cur);
-        playEmojiReactionSound(emoji || "👍");
-        renderFeed();
-      };
-    });
-
-    listEl.querySelectorAll("[data-reply-toggle]").forEach((btn) => {
-      btn.onclick = () => {
-        const key = btn.dataset.replyToggle;
-        const box = listEl.querySelector(`[data-reply-box="${CSS.escape(key)}"]`);
-        if (box) {
-          box.style.display = box.style.display === "none" ? "block" : "none";
-          const inp = box.querySelector("input");
-          if (inp && box.style.display === "block") inp.focus();
-        }
-      };
-    });
-
-    listEl.querySelectorAll("[data-pick-rep]").forEach((btn) => {
-      btn.onclick = () => {
-        const key = btn.dataset.pickRep;
-        const emoji = btn.dataset.emoji;
-        const input = listEl.querySelector(`[data-rep-input="${CSS.escape(key)}"]`);
-        if (input) {
-          input.value = (input.value + " " + emoji).trim();
-          input.dataset.lastEmoji = emoji;
-          input.focus();
-        }
-        playEmojiReactionSound(emoji);
-      };
-    });
-
-    listEl.querySelectorAll("[data-rep-btn]").forEach((btn) => {
-      btn.onclick = () => {
-        const key = btn.dataset.repBtn;
-        const [articleId, commentId] = key.split("::");
-        const input = listEl.querySelector(`[data-rep-input="${CSS.escape(key)}"]`);
-        const text = (input && input.value || "").trim();
-        if (!text) return;
-        const emoji = (input && input.dataset.lastEmoji) || "";
-        const cur = safeRead("ch_comments", {});
-        const list = (cur[articleId] || []).map((c, idx) =>
-          typeof c === "string" ? { id: "c_" + idx, text: c, emoji: "", replies: [] } : c
-        );
-        const target = list.find((c) => c.id === commentId);
-        if (target) {
-          target.replies = target.replies || [];
-          target.replies.push({ id: "r_" + Date.now(), text, emoji });
-        }
-        cur[articleId] = list;
-        safeWrite("ch_comments", cur);
-        playEmojiReactionSound(emoji || "👏");
-        renderFeed();
-      };
-    });
-
-    listEl.querySelectorAll("[data-save]").forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.save;
-        state.savedIds = state.savedIds.includes(id)
-          ? state.savedIds.filter((x) => x !== id)
-          : [...state.savedIds, id];
-        safeWrite("ch_saved", state.savedIds);
-        playEmojiReactionSound("👍");
-        renderFeed();
-      };
-    });
+    const historyList = document.getElementById("historyList");
+    if (historyList) {
+      const hist = state.articles.filter((a) => state.historyIds.includes(a.id));
+      historyList.innerHTML = hist.length
+        ? hist.map((a) => `<div class="comment-item">📰 ${a.title}</div>`).join("")
+        : `<p class="meta">अभी कोई इतिहास नहीं है।</p>`;
+    }
   }
 
-  
-  
   function renderAll() {
     renderBars();
     renderFeed();
   }
 
   document.querySelectorAll(".bottom-nav .nav-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setTab(btn.dataset.tab || "home"));
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
   });
 
-  const searchInput = document.querySelector('input[type="search"], input[placeholder*="खोज"]');
+  const searchInput = document.getElementById("searchInput");
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       state.search = e.target.value || "";
@@ -633,15 +436,28 @@
     });
   });
 
-  renderAll();})();
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  document.getElementById("fontUp")?.addEventListener("click", () => {
+    state.fontScale = Math.min(1.3, +(state.fontScale + 0.1).toFixed(2));
+    document.documentElement.style.setProperty("--font-scale", state.fontScale);
   });
-}
-  
-</script>
-</body>
-</html>
+  document.getElementById("fontDown")?.addEventListener("click", () => {
+    state.fontScale = Math.max(0.8, +(state.fontScale - 0.1).toFixed(2));
+    document.documentElement.style.setProperty("--font-scale", state.fontScale);
+  });
 
-    
+  const photoInput = document.getElementById("photoInput");
+  if (photoInput) {
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.photoData = reader.result;
+        const st = document.getElementById("photoStatus");
+        if (st) st.textContent = "फोटो चुनी गई: " + file.name;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  
