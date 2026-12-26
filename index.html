@@ -2,494 +2,665 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Charchify (चर्चीफाई) — News. Views. Conversations.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Charchify — News. Views. Conversations.</title>
+  <meta name="description" content="Charchify — News. Views. Conversations. स्थानीय, राष्ट्रीय और दुनिया भर की खबरें और चर्चा।" />
   <meta name="theme-color" content="#C81E1E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Charchify" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-2: #f6f7f9;
-      --text: #111827;
-      --muted: #5b6472;
-      --border: #e5e7eb;
-      --accent: #C81E1E;
       --font-scale: 1;
+      --bg-page: linear-gradient(160deg, #fff4e6 0%, #ffe4ec 32%, #e0f2fe 68%, #fef9c3 100%);
+      --surface: #ffffff;
+      --surface-soft: #fff8f3;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(255, 255, 255, 0.9);
+      --accent: #d91f26;
+      --accent-dark: #991b1b;
+      --accent-2: #f97316;
+      --header-bg: linear-gradient(135deg, #b91c1c 0%, #dc2626 48%, #f97316 100%);
+      --header-shadow: 0 8px 22px rgba(185, 28, 28, 0.35), 0 3px 0 #7f1d1d;
+      --card-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.18), 0 5px 0 #e2e8f0, inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.98));
+      --nav-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+      --input-bg: #f8fafc;
+      --input-border: #cbd5e1;
+      --chip-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      --chip-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), 0 3px 0 #cbd5e1;
     }
+
     body[data-theme="sepia"] {
-      --bg: #f6f0e2; --surface: #fbf7ee; --surface-2: #efe7d6;
-      --text: #2c241b; --muted: #6c5f50; --border: #dfd3bc;
+      --bg-page: linear-gradient(160deg, #f5ead6 0%, #efe0c5 55%, #e8d5b5 100%);
+      --surface: #fcf7ec;
+      --surface-soft: #f5ebd8;
+      --text: #2c1e14;
+      --muted: #6b5342;
+      --border: #e6d5b8;
+      --header-bg: linear-gradient(135deg, #7c2d12 0%, #b45309 55%, #d97706 100%);
+      --header-shadow: 0 8px 22px rgba(124, 45, 18, 0.35), 0 3px 0 #5c1f0a;
+      --card-shadow: 0 10px 22px -6px rgba(68, 42, 20, 0.2), 0 5px 0 #d6c19e, inset 0 1px 0 rgba(255, 252, 240, 0.95);
+      --nav-bg: linear-gradient(180deg, #fbf4e4, #f0e2c6);
+      --nav-shadow: 0 -8px 24px rgba(68, 42, 20, 0.14), inset 0 1px 0 #fff9ed;
+      --input-bg: #fffaf0;
+      --input-border: #ccb48d;
+      --chip-bg: linear-gradient(180deg, #fffaf0 0%, #eadbbf 100%);
+      --chip-shadow: 0 4px 8px rgba(68, 42, 20, 0.12), 0 3px 0 #c7ae87;
     }
+
     body[data-theme="dark"] {
-      --bg: #0f1115; --surface: #171a21; --surface-2: #222733;
-      --text: #f3f4f6; --muted: #a1a8b8; --border: #2b3140;
+      --bg-page: linear-gradient(160deg, #0b1120 0%, #17153b 48%, #1e1b4b 100%);
+      --surface: #1e293b;
+      --surface-soft: #263449;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.25);
+      --header-bg: linear-gradient(135deg, #7f1d1d 0%, #be123c 52%, #ea580c 100%);
+      --header-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 3px 0 #450a0a;
+      --card-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.55), 0 5px 0 #0f172a, inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --nav-bg: linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+      --nav-shadow: 0 -8px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --input-bg: #0f172a;
+      --input-border: #334155;
+      --chip-bg: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      --chip-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), 0 3px 0 #0f172a;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
-      background: var(--bg); color: var(--text);
-      font-size: calc(16px * var(--font-scale));
-      padding-bottom: 76px;
+      padding: 0;
+      min-height: 100%;
     }
-    header { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); }
-    .masthead { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-ch {
-      width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff;
-      display: grid; place-items: center; font-weight: 800; font-size: 1.15rem;
+
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      background-attachment: fixed;
+      color: var(--text);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      overflow-x: clip;
     }
-    .brand-title { font-size: 1.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
-    .brand-sub { font-size: 0.72rem; color: var(--muted); }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
-    .btn {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer;
+
+    /* 3D Glossy Masthead */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--header-bg);
+      box-shadow: var(--header-shadow);
+      padding-top: env(safe-area-inset-top);
+      color: #ffffff;
     }
-    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+    .masthead {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .logo-3d {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fff7ed 0%, #fde047 50%, #f59e0b 100%);
+      color: #b91c1c;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.45rem;
+      box-shadow: 0 5px 0 #92400e, 0 8px 16px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+      transform: perspective(200px) rotateX(6deg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-3d::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -30%;
+      width: 75%;
+      height: 180%;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.65), rgba(255,255,255,0));
+      transform: rotate(25deg);
+      animation: shineSweep 4.5s infinite;
+    }
+
+    @keyframes shineSweep {
+      0%, 70% { left: -60%; }
+      100% { left: 135%; }
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      line-height: 1.08;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(255, 247, 237, 0.95);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hdr-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.12));
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(127, 29, 29, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+    }
+
+    .hdr-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(127, 29, 29, 0.75);
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      color: #7f1d1d;
+      font-size: 0.65rem;
+      font-weight: 900;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Live Breaking Ticker */
+    .ticker-wrap {
+      background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 50%, #7f1d1d 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      font-size: 0.76rem;
+      padding: 5px 0;
+    }
+
+    .ticker-label {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #7f1d1d;
+      font-weight: 900;
+      padding: 2px 10px;
+      margin-left: 10px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 #b45309;
+      z-index: 2;
+      animation: livePulse 1.8s infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.12); }
+    }
+
+    .ticker-track {
+      white-space: nowrap;
+      overflow: hidden;
+      flex: 1;
+      margin-left: 10px;
+    }
+
+    .ticker-text {
+      display: inline-block;
+      color: #fef3c7;
+      font-weight: 600;
+      padding-left: 100%;
+      animation: marquee 24s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Filters Strip */
+    .filters-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 12px 4px;
+    }
+
     .scroll-strip {
-      display: flex; gap: 8px; overflow-x: auto; padding: 8px 14px;
-      border-top: 1px solid var(--border); scrollbar-width: none;
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
+
     .scroll-strip::-webkit-scrollbar { display: none; }
-    .chip {
-      white-space: nowrap; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; cursor: pointer;
-    }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    main { max-width: 820px; margin: 0 auto; padding: 14px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .card img.news-img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
-    .meta { font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
-    h2, h3 { margin: 6px 0; }
-    p { margin: 0 0 10px; line-height: 1.55; }
-    .reactions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
-    .comment-box { display: flex; gap: 8px; margin-top: 8px; }
-    input, textarea, select {
-      width: 100%; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); border-radius: 9px; padding: 9px 10px; font-size: 0.9rem;
-    }
-    .comment-list { margin-top: 8px; font-size: 0.88rem; color: var(--muted); }
-    .comment-item { padding: 6px 8px; background: var(--surface-2); border-radius: 8px; margin-top: 6px; color: var(--text); }
-    .hidden { display: none !important; }
-    .stack > * + * { margin-top: 10px; }
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      background: var(--surface); border-top: 1px solid var(--border); padding: 6px 0;
-    }
-    .nav-btn { background: none; border: none; color: var(--muted); font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
-    .nav-btn.active { color: var(--accent); font-weight: 700; }
-    .badge { background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 0.7rem; margin-left: 4px; }
-    @keyframes chLaugh3D { 0%,100%{transform:translateY(0) rotate(0) scale(1)} 25%{transform:translateY(-6px) rotate(-14deg) scale(1.2)} 50%{transform:translateY(1px) rotate(12deg) scale(1.15)} 75%{transform:translateY(-5px) rotate(-10deg) scale(1.18)} }
-    @keyframes chAngry3D { 0%,100%{transform:translateX(0) scale(1)} 25%{transform:translateX(-5px) rotate(-6deg) scale(1.22)} 50%{transform:translateX(5px) rotate(6deg) scale(1.22)} 75%{transform:translateX(-4px) scale(1.18)} }
-    @keyframes chCry3D { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(6px) scale(1.12)} }
-    @keyframes chClap3D { 0%,100%{transform:scale(1)} 30%{transform:scale(1.32) rotate(-8deg)} 60%{transform:scale(0.95) rotate(8deg)} }
-    @keyframes chPop3D { 0%,100%{transform:scale(1)} 50%{transform:scale(1.28) translateY(-4px)} }
-    .ch-anim-laugh { animation: chLaugh3D 0.55s ease-in-out 2; }
-    .ch-anim-angry { animation: chAngry3D 0.45s ease-in-out 2; }
-    .ch-anim-cry { animation: chCry3D 0.65s ease-in-out 2; }
-    .ch-anim-clap { animation: chClap3D 0.45s ease-in-out 2; }
-    .ch-anim-pop { animation: chPop3D 0.45s ease-in-out 2; }
-    .ch-longpress-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-  </style>
-</head>
-<body data-theme="light">
-  <header>
-    <div class="masthead">
-      <div class="brand">
-        <div class="logo-ch">च</div>
-        <div>
-          <div class="brand-title">Charchify</div>
-          <div class="brand-sub">News. Views. Conversations.</div>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button class="btn" id="fontDown">A-</button>
-        <button class="btn" id="fontUp">A+</button>
-        <button class="btn" id="bellBtn">🔔<span class="badge" id="notifCount">2</span></button>
-      </div>
-    </div>
-    <div class="scroll-strip" id="categoryBar"></div>
-    <div class="scroll-strip" id="trendingBar"></div>
-  </header>
 
-  <main>
-    <section id="tab-home">
-      <div class="card"><input id="searchInput" placeholder="खबर या विषय खोजें..." /></div>
-      <div id="feedList"></div>
-    </section>
-
-    <section id="tab-saved" class="hidden">
-      <div class="card"><h3>सेव की गई खबरें</h3><div id="savedList"></div></div>
-      <div class="card"><h3>पढ़ने का इतिहास (History)</h3><div id="historyList"></div></div>
-    </section>
-
-    <section id="tab-admin" class="hidden">
-      <div class="card stack">
-        <h3>Admin Studio — नई खबर पब्लिश करें</h3>
-        <div class="meta"><span>Admin: rkspandeyshravan777@gmail.com</span></div>
-        <input id="newsTitle" placeholder="खबर का शीर्षक" />
-        <select id="newsCategory"></select>
-        <textarea id="newsSummary" rows="3" placeholder="खबर का सारांश..."></textarea>
-        <input type="file" id="photoInput" accept="image/*" />
-        <div class="meta"><span id="photoStatus">फोटो: कोई नहीं चुनी गई</span></div>
-        <button class="btn primary" id="publishBtn">Publish Article</button>
-      </div>
-    </section>
-
-    <section id="tab-profile" class="hidden">
-      <div class="card stack" style="text-align:center;">
-        <div class="logo-ch" style="width:60px;height:60px;margin:0 auto;font-size:1.8rem;">च</div>
-        <h3 style="margin:0;">Charchify (चर्चीफाई)</h3>
-        <div class="brand-sub">News. Views. Conversations.</div>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-          <button class="btn" data-set-theme="light">☀️ सफ़ेद</button>
-          <button class="btn" data-set-theme="sepia">📖 सेपिया</button>
-          <button class="btn" data-set-theme="dark">🌙 डार्क</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home">🏠<span>होम</span></button>
-    <button class="nav-btn" data-tab="saved">🔖<span>सेव/हिस्ट्री</span></button>
-    <button class="nav-btn" data-tab="admin">🛡️<span>एडमिन</span></button>
-    <button class="nav-btn" data-tab="profile">👤<span>प्रोफ़ाइल</span></button>
-  </nav>
-
-<script>
-(function () {
-  const CATEGORIES = ["top","local","national","world","politics","business","tech","sports","cinema","#कृषि","#चर्चा"];
-  const TRENDING = ["#ब्रेकिंग","#स्थानीय","#व्यापार","#स्वास्थ्य","#कृषि","#चर्चा"];
-  const EMOJIS = ["👍","❤️","😂","😮","😢","😡","👏"];
-
-  function safeRead(key, fallback) {
-    try {
-      const v = JSON.parse(localStorage.getItem(key) || "null");
-      return v ?? fallback;
-    } catch (_) { return fallback; }
-  }
-  function safeWrite(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
-  }
-
-  const state = {
-    tab: "home",
-    category: "top",
-    search: "",
-    fontScale: 1,
-    photoData: "",
-    savedIds: safeRead("ch_saved", []),
-    historyIds: safeRead("ch_history", []),
-    reactions: safeRead("ch_reactions", {}),
-    comments: safeRead("ch_comments", {}),
-    articles: safeRead("ch_articles", [
-      {
-        id: "a1",
-        category: "top",
-        title: "Charchify लाइव: स्थानीय और राष्ट्रीय चर्चा का नया मंच",
-        summary: "मास्टहेड, कैटेगरी फ़िल्टर, सेव/हिस्ट्री और एडमिन स्टूडियो अब सक्रिय हैं।",
-        image: ""
-      },
-      {
-        id: "a2",
-        category: "local",
-        title: "बलरामपुर व तराई क्षेत्र की खबरों के लिए नया सेक्शन तैयार",
-        summary: "एडमिन टैब से नई खबर जोड़कर तुरंत लाइव फ़ीड में परखी जा सकती है।",
-        image: ""
-      }
-    ])
-  };
-
-  function playEmojiSound(emoji) {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const now = ctx.currentTime;
-      const tone = (freq, start, dur, type = "sine", vol = 0.12, endFreq = null) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now + start);
-        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
-        gain.gain.setValueAtTime(0.001, now + start);
-        gain.gain.linearRampToValueAtTime(vol, now + start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now + start); osc.stop(now + start + dur + 0.02);
-      };
-      if (emoji === "😂") [0,0.11,0.22].forEach((t,i)=>tone(440+i*55,t,0.09,"triangle",0.14,620));
-      else if (emoji === "😡") tone(170,0,0.28,"sawtooth",0.15,85);
-      else if (emoji === "😢") tone(390,0,0.24,"sine",0.12,210);
-      else if (emoji === "😮") tone(320,0,0.22,"sine",0.12,680);
-      else if (emoji === "❤️") { tone(520,0,0.1,"sine",0.12,640); tone(520,0.16,0.12,"sine",0.12,700); }
-      else tone(540,0,0.12,"sine",0.1,660);
-    } catch (_) {}
-  }
-
-  function animClass(emoji) {
-    if (emoji === "😂") return "ch-anim-laugh";
-    if (emoji === "😡") return "ch-anim-angry";
-    if (emoji === "😢") return "ch-anim-cry";
-    if (emoji === "👏") return "ch-anim-clap";
-    return "ch-anim-pop";
-  }
-
-  function emoji3DImg(emoji, size = 22) {
-    const map = {
-      "👍": "Thumbs%20up/3D/thumbs_up_3d.png",
-      "❤️": "Red%20heart/3D/red_heart_3d.png",
-      "😂": "Face%20with%20tears%20of%20joy/3D/face_with_tears_of_joy_3d.png",
-      "😮": "Face%20with%20open%20mouth/3D/face_with_open_mouth_3d.png",
-      "😢": "Crying%20face/3D/crying_face_3d.png",
-      "😡": "Enraged%20face/3D/enraged_face_3d.png",
-      "👏": "Clapping%20hands/3D/clapping_hands_3d.png"
-    };
-    const path = map[emoji];
-    if (!path) return `<span>${emoji}</span>`;
-    const src = `https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/${path}`;
-    return `<img src="${src}" alt="${emoji}" style="width:${size}px;height:${size}px;object-fit:contain;vertical-align:middle;" onerror="this.replaceWith(document.createTextNode('${emoji}'))">`;
-  }
-
-  function setTab(tabName) {
-    state.tab = tabName;
-    document.querySelectorAll(".bottom-nav .nav-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === tabName);
-    });
-    ["home", "saved", "admin", "profile"].forEach((t) => {
-      const sec = document.getElementById("tab-" + t);
-      if (sec) sec.classList.toggle("hidden", t !== tabName);
-    });
-    renderAll();
-  }
-
-  function renderBars() {
-    const catBar = document.getElementById("categoryBar");
-    if (catBar) {
-      catBar.innerHTML = CATEGORIES.map((c) =>
-        `<button class="chip ${state.category === c ? "active" : ""}" data-cat="${c}">${c.toUpperCase()}</button>`
-      ).join("");
-      catBar.querySelectorAll("[data-cat]").forEach((b) => {
-        b.onclick = () => { state.category = b.dataset.cat; setTab("home"); };
-      });
+    .cat-pill {
+      white-space: nowrap;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #1e293b;
+      background: var(--chip-bg);
+      box-shadow: var(--chip-shadow);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease;
     }
 
-    const trendBar = document.getElementById("trendingBar");
-    if (trendBar) {
-      trendBar.innerHTML = TRENDING.map((t) =>
-        `<button class="chip" data-q="${t}">${t}</button>`
-      ).join("");
-      trendBar.querySelectorAll("[data-q]").forEach((b) => {
-        b.onclick = () => {
-          state.search = b.dataset.q.replace("#", "");
-          const inp = document.getElementById("searchInput");
-          if (inp) inp.value = state.search;
-          setTab("home");
-        };
-      });
+    body[data-theme="dark"] .cat-pill { color: #f1f5f9; }
+
+    .cat-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #94a3b8;
     }
 
-    const catSelect = document.getElementById("newsCategory");
-    if (catSelect && !catSelect.options.length) {
-      catSelect.innerHTML = CATEGORIES.map((c) => `<option value="${c}">${c.toUpperCase()}</option>`).join("");
+    .cat-pill.active[data-cat="TOP"] {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(239, 68, 68, 0.38), 0 3px 0 #991b1b;
     }
-  }
-
-  function buildCardHTML(a) {
-    const rObj = state.reactions[a.id] || {};
-    const cList = state.comments[a.id] || [];
-    const isSaved = state.savedIds.includes(a.id);
-    return `
-      <article class="card">
-        <div class="meta"><span>${(a.category || "top").toUpperCase()}</span></div>
-        ${a.image ? `<img class="news-img" src="${a.image}" alt="" />` : ""}
-        <h2>${a.title}</h2>
-        <p>${a.summary || ""}</p>
-        <div class="reactions">
-          ${EMOJIS.map((e) => `
-            <button class="btn" type="button" data-react-id="${a.id}" data-emoji="${e}" style="display:inline-flex;align-items:center;gap:4px;">
-              ${emoji3DImg(e, 20)} <span>${rObj[e] || 0}</span>
-            </button>
-          `).join("")}
-          <button class="btn" type="button" data-save="${a.id}">${isSaved ? "🔖 सेव्ड" : "🔖 सेव"}</button>
-        </div>
-        <div class="ch-longpress-hint">टिप: किसी भी इमोजी पर टैप करें — 3D एक्शन व आवाज़ चलेगी।</div>
-        <div class="comment-box">
-          <input type="text" data-cmt-input="${a.id}" placeholder="कमेंट लिखें..." />
-          <button class="btn primary" type="button" data-cmt-send="${a.id}">भेजें</button>
-        </div>
-        <div class="comment-list">
-          ${cList.map((c) => `<div class="comment-item">💬 ${c}</div>`).join("")}
-        </div>
-      </article>
-    `;
-  }
-
-  function bindCardEvents(container) {
-    container.querySelectorAll("[data-react-id]").forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.reactId;
-        const emoji = btn.dataset.emoji;
-        if (!state.reactions[id]) state.reactions[id] = {};
-        state.reactions[id][emoji] = (state.reactions[id][emoji] || 0) + 1;
-        safeWrite("ch_reactions", state.reactions);
-        playEmojiSound(emoji);
-        const img = btn.querySelector("img");
-        if (img) {
-          img.classList.remove("ch-anim-laugh","ch-anim-angry","ch-anim-cry","ch-anim-clap","ch-anim-pop");
-          void img.offsetWidth;
-          img.classList.add(animClass(emoji));
-        }
-        const span = btn.querySelector("span");
-        if (span) span.textContent = state.reactions[id][emoji];
-      };
-    });
-
-    container.querySelectorAll("[data-save]").forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.save;
-        if (state.savedIds.includes(id)) {
-          state.savedIds = state.savedIds.filter((x) => x !== id);
-        } else {
-          state.savedIds.unshift(id);
-        }
-        safeWrite("ch_saved", state.savedIds);
-        renderAll();
-      };
-    });
-
-    container.querySelectorAll("[data-cmt-send]").forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.cmtSend;
-        const inp = container.querySelector(`[data-cmt-input="${id}"]`);
-        const txt = (inp && inp.value || "").trim();
-        if (!txt) return;
-        if (!state.comments[id]) state.comments[id] = [];
-        state.comments[id].unshift(txt);
-        safeWrite("ch_comments", state.comments);
-        if (!state.historyIds.includes(id)) {
-          state.historyIds.unshift(id);
-          safeWrite("ch_history", state.historyIds);
-        }
-        renderAll();
-      };
-    });
-  }
-
-  function renderFeed() {
-    const feedList = document.getElementById("feedList");
-    if (feedList) {
-      const q = (state.search || "").toLowerCase();
-      const items = state.articles.filter((a) => {
-        const catOk = state.category === "top" || a.category === state.category;
-        const qOk = !q || (a.title + " " + (a.summary || "")).toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-      feedList.innerHTML = items.length
-        ? items.map(buildCardHTML).join("")
-        : `<div class="card">इस श्रेणी में अभी कोई खबर नहीं है।</div>`;
-      bindCardEvents(feedList);
+    .cat-pill.active[data-cat="LOCAL"] {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.38), 0 3px 0 #065f46;
+    }
+    .cat-pill.active[data-cat="NATIONAL"] {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.38), 0 3px 0 #1e3a8a;
+    }
+    .cat-pill.active[data-cat="WORLD"] {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(124, 58, 237, 0.38), 0 3px 0 #4c1d95;
+    }
+    .cat-pill.active[data-cat="POLITICS"] {
+      background: linear-gradient(135deg, #f59e0b, #e11d48);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.38), 0 3px 0 #9f1239;
     }
 
-    const savedList = document.getElementById("savedList");
-    if (savedList) {
-      const saved = state.articles.filter((a) => state.savedIds.includes(a.id));
-      savedList.innerHTML = saved.length
-        ? saved.map(buildCardHTML).join("")
-        : `<p class="meta">अभी कोई खबर सेव नहीं है।</p>`;
-      bindCardEvents(savedList);
+    .tag-pill {
+      white-space: nowrap;
+      border: 1.5px solid rgba(217, 31, 38, 0.22);
+      background: rgba(255, 255, 255, 0.85);
+      color: #991b1b;
+      font-weight: 700;
+      font-size: 0.78rem;
+      border-radius: 12px;
+      padding: 6px 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(217, 31, 38, 0.14);
+      transition: transform 0.12s ease;
     }
 
-    const historyList = document.getElementById("historyList");
-    if (historyList) {
-      const hist = state.articles.filter((a) => state.historyIds.includes(a.id));
-      historyList.innerHTML = hist.length
-        ? hist.map((a) => `<div class="comment-item">📰 ${a.title}</div>`).join("")
-        : `<p class="meta">अभी कोई इतिहास नहीं है।</p>`;
+    body[data-theme="dark"] .tag-pill {
+      background: rgba(30, 41, 59, 0.9);
+      color: #fdba74;
+      border-color: rgba(251, 146, 60, 0.35);
+      box-shadow: 0 3px 0 #0f172a;
     }
-  }
 
-  function renderAll() {
-    renderBars();
-    renderFeed();
-  }
+    .tag-pill.active {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #fde047;
+      border-color: #f59e0b;
+      box-shadow: 0 3px 0 #0f172a;
+    }
 
-  document.querySelectorAll(".bottom-nav .nav-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setTab(btn.dataset.tab));
-  });
+    .tag-pill:active { transform: translateY(2px); }
 
-  const searchInput = document.getElementById("searchInput");
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      state.search = e.target.value || "";
-      renderFeed();
-    });
-  }
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin: 4px 0 8px;
+    }
 
-  document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.body.setAttribute("data-theme", btn.dataset.setTheme);
-    });
-  });
+    .search-wrap input {
+      width: 100%;
+      padding: 12px 42px 12px 40px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08), 0 4px 0 rgba(203, 213, 225, 0.65), inset 0 2px 4px rgba(15, 23, 42, 0.05);
+      outline: none;
+    }
 
-  document.getElementById("fontUp")?.addEventListener("click", () => {
-    state.fontScale = Math.min(1.3, +(state.fontScale + 0.1).toFixed(2));
-    document.documentElement.style.setProperty("--font-scale", state.fontScale);
-  });
-  document.getElementById("fontDown")?.addEventListener("click", () => {
-    state.fontScale = Math.max(0.8, +(state.fontScale - 0.1).toFixed(2));
-    document.documentElement.style.setProperty("--font-scale", state.fontScale);
-  });
+    body[data-theme="dark"] .search-wrap input {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 4px 0 #0f172a;
+    }
 
-  const photoInput = document.getElementById("photoInput");
-  if (photoInput) {
-    photoInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.photoData = reader.result;
-        const st = document.getElementById("photoStatus");
-        if (st) st.textContent = "फोटो चुनी गई: " + file.name;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-  document.getElementById("publishBtn")?.addEventListener("click", () => {
-    const title = (document.getElementById("newsTitle")?.value || "").trim();
-    const category = document.getElementById("newsCategory")?.value || "top";
-    const summary = (document.getElementById("newsSummary")?.value || "").trim();
-    if (!title) { alert("कृपया खबर का शीर्षक लिखें।"); return; }
-    state.articles.unshift({
-      id: "n" + Date.now(),
-      category,
-      title,
-      summary,
-      image: state.photoData || ""
-    });
-    safeWrite("ch_articles", state.articles);
-    document.getElementById("newsTitle").value = "";
-    document.getElementById("newsSummary").value = "";
-    state.photoData = "";
-    const st = document.getElementById("photoStatus");
-    if (st) st.textContent = "फोटो: कोई नहीं चुनी गई";
-    setTab("home");
-  });
+    .search-wrap input:focus {
+      border-color: #f97316;
+    }
 
-  renderAll();
-})();
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
-</script>
-</body>
-</html>
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-weight: 900;
+      cursor: pointer;
+    }
 
-  
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 6px 12px 24px;
+    }
+
+    .scalable {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    /* 3D Colorful News Cards */
+    .card {
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-hero {
+      position: relative;
+      height: 132px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-hero.featured {
+      height: 162px;
+    }
+
+    .card-hero::before {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .card-hero::after {
+      content: "";
+      position: absolute;
+      left: -20px;
+      bottom: -45px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.62));
+      z-index: 1;
+    }
+
+    .hero-red { background: linear-gradient(135deg, #b91c1c 0%, #ef4444 52%, #f97316 100%); }
+    .hero-green { background: linear-gradient(135deg, #065f46 0%, #10b981 55%, #06b6d4 100%); }
+    .hero-blue { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #38bdf8 100%); }
+    .hero-purple { background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #ec4899 100%); }
+    .hero-gold { background: linear-gradient(135deg, #9a3412 0%, #ea580c 48%, #facc15 100%); }
+    .hero-pink { background: linear-gradient(135deg, #831843 0%, #e11d48 52%, #fb7185 100%); }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-badge {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+      letter-spacing: 0.4px;
+    }
+
+    .hero-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+
+    .hero-emoji-3d {
+      font-size: 3.1rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+      transform: perspective(180px) rotateY(-12deg) rotateZ(-4deg);
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+    }
+
+    .card-title {
+      margin: 0 0 7px;
+      font-size: 1.18em;
+      font-weight: 900;
+      line-height: 1.32;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .card-summary {
+      margin: 0 0 10px;
+      font-size: 0.94em;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+
+    .read-more-btn {
+      border: none;
+      background: linear-gradient(135deg, #fff1f2, #ffedd5);
+      color: #b91c1c;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #fecaca;
+      margin-bottom: 10px;
+    }
+
+    body[data-theme="dark"] .read-more-btn {
+      background: linear-gradient(135deg, #3b1d2e, #422006);
+      color: #fdba74;
+      box-shadow: 0 3px 0 #1f1019;
+    }
+
+    /* 3D Emoji Reactions */
+    .reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 6px;
+      align-items: center;
+    }
+
+    .rx-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1e293b;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: 0 4px 8px rgba(15, 23, 42, 0.09), 0 3px 0 #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    body[data-theme="dark"] .rx-btn {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), 0 3px 0 #0f172a;
+    }
+
+    .rx-btn:active {
+      transform: translateY(2px) scale(0.95);
+      box-shadow: 0 1px 0 #94a3b8;
+    }
+
+    .rx-btn.rx-like { background: linear-gradient(180deg, #fef9c3, #fde68a); box-shadow: 0 3px 0 #eab308; color: #713f12; }
+    .rx-btn.rx-heart { background: linear-gradient(180deg, #ffe4e6, #fecdd3); box-shadow: 0 3px 0 #f43f5e; color: #881337; }
+    .rx-btn.rx-laugh { background: linear-gradient(180deg, #ffedd5, #fed7aa); box-shadow: 0 3px 0 #f97316; color: #7c2d12; }
+    .rx-btn.rx-wow { background: linear-gradient(180deg, #e0f2fe, #bae6fd); box-shadow: 0 3px 0 #0ea5e9; color: #0c4a6e; }
+    .rx-btn.rx-sad { background: linear-gradient(180deg, #ede9fe, #ddd6fe); box-shadow: 0 3px 0 #8b5cf6; color: #4c1d95; }
+    .rx-btn.rx-angry { background: linear-gradient(180deg, #fee2e2, #fca5a5); box-shadow: 0 3px 0 #dc2626; color: #7f1d1d; }
+    .rx-btn.rx-clap { background: linear-gradient(180deg, #dcfce7, #bbf7d0); box-shadow: 0 3px 0 #22c55e; color: #14532d; }
+
+    .rx-btn.save-btn {
+      background: linear-gradient(180deg, #f1f5f9, #e2e8f0);
+      box-shadow: 0 3px 0 #94a3b8;
+      color: #334155;
+    }
+    .rx-btn.save-btn.saved {
+      background: linear-gradient(135deg, #f97316, #dc2626);
+      color: #fff;
+      box-shadow: 0 3px 0 #991b1b;
+    }
+    .rx-btn.share-btn {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      box-shadow: 0 3px 0 #3b82f6;
+      color: #1e3a8a;
+    }
+
+    .rx-emoji { display: inline-block; font-size: 1.05rem; }
+
+    /* 3D Emoji Animations */
+    @keyframes chPop3D { 0%{transform:scale(1) translateY(0)} 40%{transform:scale(1.55) translateY(-7px) rotate(-10deg)} 100%{transform:scale(1) translateY(0)} }
+    @keyframes chHeart3D { 0%{transform:scale(1)} 25%{transform:scale(1.5)} 50%{transform:scale(1.15)} 75%{transform:scale(1.45)} 100%{transform:scale(1)} }
+    @keyframes chLaugh3D { 0%{transform:translateY(0) rotate(0)} 25%{transform:translateY(-6px) rotate(-18deg) scale(1.35)} 55%{transform:translateY(-4px) rotate(18deg) scale(1.35)} 80%{transform:translateY(-2px) rotate(-10deg)} 100%{transform:translateY(0) rotate(0)} }
+    @keyframes chAngry3D { 0%{transform:translateX(0) scale(1)} 20%{transform:translateX(-4px) rotate(-10deg) scale(1.3)} 40%{transform:translateX(4px) rotate(10deg) scale(1.3)} 60%{transform:translateX(-4px) rotate(-8deg)} 80%{transform:translateX(4px)} 100%{transform:translateX(0)} }
+
+    .anim-like .rx-emoji, .
