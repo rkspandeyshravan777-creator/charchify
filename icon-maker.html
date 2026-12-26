@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charchify Icon Maker</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 30px 16px; background: #f5f5f5; }
+    canvas { display: block; margin: 16px auto; border-radius: 20px; }
+    button { display: block; width: 100%; max-width: 300px; margin: 12px auto; padding: 14px; font-size: 16px; font-weight: bold; color: #fff; background: #d32f2f; border: none; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Charchify ऐप आइकन</h2>
+  <canvas id="c" width="192" height="192"></canvas>
+  <button onclick="dl(192)">1. icon-192.png डाउनलोड करें</button>
+  <button onclick="dl(512)">2. icon-512.png डाउनलोड करें</button>
+  <script>
+    function draw(size) {
+      const cv = document.createElement("canvas");
+      cv.width = size;
+      cv.height = size;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#d32f2f";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold " + Math.round(size * 0.58) + "px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("च", size / 2, size / 2 + size * 0.04);
+      return cv;
+    }
+    document.getElementById("c").getContext("2d").drawImage(draw(192), 0, 0);
+    function dl(size) {
+      const a = document.createElement("a");
+      a.download = "icon-" + size + ".png";
+      a.href = draw(size).toDataURL("image/png");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  </script>
+</body>
+</html>
