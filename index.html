@@ -217,15 +217,77 @@ body[data-theme="dark"] .rm{background:#3b1d2e;color:#fdba74;box-shadow:0 3px 0 
   <button class="nbtn" data-t="admin"><span style="font-size:1.2rem">🛡️</span><span>एडमिन</span></button>
   <button class="nbtn" data-t="profile"><span style="font-size:1.2rem">👤</span><span>प्रोफ़ाइल</span></button>
 </div></nav>
-
-<div class="modal hid" id="rMod"><div class="mc"><button class="mx" id="rCls">×</button><div id="rCon"></div></div></div>
-<div class="modal hid" id="nMod"><div class="mc" style="padding:16px"><button class="mx" id="nCls">×</button><h3 style="margin:0 0 10px">🔔 ताज़ा अपडेट्स</h3><div id="nList"></div></div></div>
-<div class="toast hid" id="toast"></div>
-
 <script>
-(function(){
-const K="charchify_3d_v2",$=id=>document.getElementById(id);
-const RX=[["like","👍","r-like"],["heart","❤️","r-heart"],["laugh","😂","r-laugh"],["wow","😮","r-wow"],["sad","😢","r-sad"],["angry","😡","r-angry"],["clap","👏","r-clap"]];
-const DEF=[
-{id:"p1",cat:"TOP",tags:["#ब्रेकिंग","#चर्चा"],t:"Charchify लाइव: स्थानीय और राष्ट्रीय चर्चा का नया मंच",s:"मास्टहेड, रंग-बिरंगे 3D कार्ड, कैटेगरी फ़िल्टर, सेव/हिस्ट्री और एडमिन स्टूडियो अब सक्रिय हैं।",b:"Charchify के नए रंग-बिरंगे 3D इंटरफ़ेस में 3D इमोजी आवाज़, लोकल कमेंट, सेव/हिस्ट्री और एडमिन स्टूडियो उपलब्ध हैं।",c:"h-red",e:"🔥",tm:"अभी-अभी",img:""},
-{id:"p2",cat:"LOCAL",tags:["#स्थानीय","#कृषि"],t:"बलर
+const DEF = [
+  {id:"p1", cat:"TOP", tags:["#ब्रेकिंग","#चर्चा"], t:"Charchify लाइव: स्थानीय और राष्ट्रीय चर्चा का नया मंच", s:"रंग-बिरंगे 3D कार्ड, कैटेगरी फ़िल्टर और चर्चा मंच अब शुरू हो चुके हैं।", c:"h-red", e:"🔥", tm:"अभी-अभी"},
+  {id:"p2", cat:"LOCAL", tags:["#स्थानीय","#कृषि"], t:"बलरामपुर व तराई क्षेत्र की खबरों के लिए नया सेक्शन तैयार", s:"अपने जिले और आस-पास की ताज़ा खबरें अब एक जगह देखें।", c:"h-grn", e:"🌾", tm:"15 मिनट पहले"},
+  {id:"p3", cat:"NATIONAL", tags:["#व्यापार","#चर्चा"], t:"छोटे कारोबार और बाजार में डिजिटल भुगतान की बढ़ती भूमिका", s:"तेज़ नेटवर्क से दुकानदारों और ग्राहकों को मिली नई सुविधा।", c:"h-blu", e:"💼", tm:"1 घंटा पहले"},
+  {id:"p4", cat:"WORLD", tags:["#चर्चा","#स्वास्थ्य"], t:"दुनिया भर के बड़े बदलावों और तकनीक पर एक नज़र", s:"नई तकनीक और स्वास्थ्य जागरूकता पर वैश्विक स्तर पर काम जारी।", c:"h-pur", e:"🌍", tm:"2 घंटे पहले"},
+  {id:"p5", cat:"POLITICS", tags:["#ब्रेकिंग","#चर्चा"], t:"जनहित के मुद्दों और स्थानीय विकास पर सीधी चर्चा", s:"योजनाओं और क्षेत्रीय सुविधाओं पर अपनी राय साझा करें।", c:"h-gld", e:"🏛️", tm:"3 घंटे पहले"}
+];
+
+let aCat = "TOP", aTag = "", qStr = "";
+const el = id => document.getElementById(id);
+
+function showNews() {
+  const feed = el("feed");
+  if (!feed) return;
+  const q = qStr.trim().toLowerCase();
+  const list = DEF.filter(p =>
+    (aCat === "TOP" || p.cat === aCat) &&
+    (!aTag || p.tags.includes(aTag)) &&
+    (!q || (p.t + " " + p.s).toLowerCase().includes(q))
+  );
+  if (!list.length) {
+    feed.innerHTML = '<div class="pnl emp">इस फ़िल्टर में अभी कोई खबर नहीं मिली।</div>';
+    return;
+  }
+  feed.innerHTML = list.map(p => `
+    <article class="card">
+      <div class="hero ${p.c}">
+        <div class="ht"><span class="cb">${p.cat}</span><span class="tm">${p.tm}</span></div>
+        <div class="hbt">
+          <div>${p.tags.map(g => `<span class="htg">${g}</span>`).join("")}</div>
+          <div class="hem">${p.e}</div>
+        </div>
+      </div>
+      <div class="cbody"><h2 class="ct">${p.t}</h2><p class="cs">${p.s}</p></div>
+    </article>
+  `).join("");
+}
+
+document.addEventListener("click", e => {
+  const cBtn = e.target.closest(".cat");
+  if (cBtn) {
+    aCat = cBtn.dataset.c;
+    document.querySelectorAll(".cat").forEach(b => b.classList.toggle("on", b === cBtn));
+    return showNews();
+  }
+  const tBtn = e.target.closest(".tag");
+  if (tBtn) {
+    aTag = aTag === tBtn.dataset.g ? "" : tBtn.dataset.g;
+    document.querySelectorAll(".tag").forEach(b => b.classList.toggle("on", b.dataset.g === aTag));
+    return showNews();
+  }
+  const nBtn = e.target.closest(".nbtn");
+  if (nBtn) {
+    const tab = nBtn.dataset.t;
+    ["home","saved","admin","profile"].forEach(k => {
+      const v = el("v-" + k);
+      if (v) v.classList.toggle("hid", k !== tab);
+    });
+    document.querySelectorAll(".nbtn").forEach(b => b.classList.toggle("on", b === nBtn));
+  }
+});
+
+const qi = el("q"), qc = el("qc");
+if (qi) qi.oninput = () => { qStr = qi.value; if (qc) qc.classList.toggle("hid", !qStr); showNews(); };
+if (qc && qi) qc.onclick = () => { qi.value = ""; qStr = ""; qc.classList.add("hid"); showNews(); };
+
+const tk = el("tk");
+if (tk) tk.textContent = DEF.slice(0, 3).map(p => "🔴 " + p.t).join("   •   ");
+showNews();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+</body>
+</html>
