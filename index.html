@@ -5,19 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <title>Charchify — News. Views. Conversations.</title>
 <meta name="theme-color" content="#C81E1E"/>
-<link rel="icon" href="./icon-192.png"/>
-<link rel="apple-touch-icon" href="./icon-192.png"/>
+<link rel="icon" href="./icon-192.png.png"/>
+<link rel="apple-touch-icon" href="./icon-192.png.png"/>
+  
 <link rel="manifest" href="./manifest.json"/>
 <link rel="stylesheet" href="./style.css"/>
 </head>
 <body data-theme="light">
-<div id="splash" style="position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s ease">
-  <div style="width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#C81E1E,#991B1B);color:#fff;font-size:3rem;font-weight:900;display:grid;place-items:center;box-shadow:0 12px 28px rgba(200,30,30,.32);margin-bottom:16px">च</div>
-  <div style="font-size:2rem;font-weight:900;color:#0f172a;letter-spacing:-.5px">Charchi<span style="color:#C81E1E">fy</span></div>
-  <div style="font-size:.82rem;color:#64748b;margin-top:4px;font-weight:600;letter-spacing:.4px">News. Views. Conversations.</div>
-  <div style="position:absolute;bottom:34px;font-size:.75rem;color:#94a3b8;font-weight:600">बलरामपुर • उत्तर प्रदेश • भारत</div>
+<style>
+@keyframes chPop{0%{transform:scale(.78);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes chBar{0%{width:0%}100%{width:100%}}
+</style>
+<div id="splash" style="position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at top,#1e293b 0%,#090d16 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s ease;color:#fff;font-family:system-ui,-apple-system,sans-serif">
+  <div style="display:flex;flex-direction:column;align-items:center;animation:chPop .55s cubic-bezier(.16,1,.3,1) both">
+    <img src="./icon-192.png.png" alt="Charchify" style="width:96px;height:96px;border-radius:24px;box-shadow:0 12px 34px rgba(220,38,38,.45);margin-bottom:18px;object-fit:cover"/>
+    <div style="font-size:2.2rem;font-weight:900;letter-spacing:-.8px;line-height:1">Charchi<span style="color:#ef4444">fy</span></div>
+    <div style="font-size:.76rem;color:#94a3b8;margin-top:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase">News • Views • Conversations</div>
+    <div style="width:140px;height:3px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:26px">
+      <div style="height:100%;background:linear-gradient(90deg,#ef4444,#f97316);animation:chBar 1.3s ease-out forwards"></div>
+    </div>
+  </div>
 </div>
-<script>setTimeout(()=>{const s=document.getElementById("splash");if(s){s.style.opacity="0";setTimeout(()=>s.remove(),450);}},1400);</script>
+<script>setTimeout(()=>{const s=document.getElementById("splash");if(s){s.style.opacity="0";setTimeout(()=>s.remove(),450);}},1450);</script>
+  
   
 <div id="brkBar" class="hid" style="position:fixed;top:12px;left:12px;right:12px;background:#b91c1c;color:#fff;padding:12px 14px;border-radius:12px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;cursor:pointer">
   <span style="font-size:1.3rem">⚡</span>
