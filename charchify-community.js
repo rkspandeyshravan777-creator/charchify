@@ -71,111 +71,13 @@
       rPst: '⚠️ Report post', dPst: '🗑️ Delete post', logNd: 'Please log in to continue.',
       emPh: 'Email', pwPh: 'Password (6+ chars)', liBtn: 'Log in', suBtn: 'Sign up', edPr: 'Edit Profile'
     },
-    gu: {
-      guest: 'સભ્ય', write: 'મનની વાત કે સમાચાર લખો...', cStory: 'સ્ટોરી બનાવો', all: 'બધા', friends: 'મિત્રો',
-      forum: 'ચર્ચા મંચ', lNews: 'Charchify તાજા સમાચાર', aCats: 'બધી શ્રેણીઓ ›', news: 'સમાચાર', off: '✓ સત્તાવાર',
-      pub: 'પબ્લિક', fOnly: 'મિત્રો', fOnlyO: '👥 ફક્ત મિત્રો', rep: 'જવાબ', send: 'મોકલો', cmtPh: 'કોમેન્ટ લખો...',
-      cmts: 'કોમેન્ટ્સ', vAll: 'બધી કોમેન્ટ્સ જુઓ', noCmt: 'હજી કોઈ કોમેન્ટ નથી.', svOk: 'સેવ થયું', svRm: 'સેવમાંથી હટાવ્યું',
-      exitMsg: 'બહાર નીકળવા માટે ફરી બેક દબાવો', menu: 'મેનુ', vProf: 'મારી પ્રોફાઇલ જુઓ', nCats: 'સમાચાર અને શ્રેણીઓ',
-      frLbl: 'મિત્રો', dash: 'ક્રિએટર ડેશબોર્ડ', saved: 'સેવ કરેલું', lang: 'ભાષા પસંદ કરો', theme: 'થીમ અને આંખની સુરક્ષા',
-      lt: 'દિવસ', dk: 'રાત', sp: 'આંખ-સુરક્ષા', appSt: 'એપ સેટિંગ્સ અને શહેર', login: 'લોગિન / નવું ખાતું', logout: 'લોગઆઉટ',
-      gLog: 'Google થી લોગિન કરો', search: 'સમાચાર અને પોસ્ટ શોધો', srPh: 'વિષય કે શહેર શોધો...', srNw: 'સમાચારમાં શોધો',
-      noSv: 'હજી કોઈ પોસ્ટ સેવ કરી નથી.', noFr: 'હજી કોઈ મિત્ર જોડાયેલ નથી.', pymk: 'જેમને તમે ઓળખતા હશો',
-      reels: 'રીલ્સ અને વિડિયો', notifs: 'સૂચનાઓ', posts: 'પોસ્ટ', photos: 'ફોટા', mem: 'યાદો', hl: 'હાઇલાઇટ્સ',
-      about: 'સંક્ષિપ્ત માહિતી', edit: 'સંપાદિત', pubBtn: 'પબ્લિશ કરો', cNew: 'નવું બનાવો', wPost: 'પોસ્ટ લખો',
-      aStory: 'સ્ટોરી ઉમેરો', aReel: 'રીલ ઉમેરો', save: 'સેવ કરો', acc: 'સ્વીકારો', rem: 'હટાવો', addFr: '+ મિત્ર બનાવો',
-      noPst: 'હજી કોઈ પોસ્ટ નથી.', noRl: 'હજી કોઈ રીલ નથી.', noNt: 'કોઈ નવી સૂચના નથી.', logPr: 'પ્રોફાઇલ જોવા લોગિન કરો'
-    },
-    mr: {
-      guest: 'सदस्य', write: 'मनातील गोष्ट किंवा बातमी लिहा...', cStory: 'स्टोरी बनवा', all: 'सर्व', friends: 'मित्र',
-      forum: 'चर्चा मंच', lNews: 'Charchify ताज्या बातम्या', aCats: 'सर्व श्रेणी ›', news: 'बातम्या', off: '✓ अधिकृत',
-      pub: 'पब्लिक', fOnly: 'मित्र', fOnlyO: '👥 फक्त मित्र', rep: 'उत्तर', send: 'पाठवा', cmtPh: 'कमेंट लिहा...',
-      cmts: 'कमेंट्स', vAll: 'सर्व कमेंट्स पहा', noCmt: 'अद्याप कोणतीही कमेंट नाही.', svOk: 'सेव्ह केले', svRm: 'सेव्हमधून काढले',
-      exitMsg: 'बाहेर पडण्यासाठी पुन्हा बॅक दाबा', menu: 'मेनू', vProf: 'माझी प्रोफाइल पहा', nCats: 'बातम्या आणि श्रेणी',
-      frLbl: 'मित्र', dash: 'क्रिएटर डॅशबोर्ड', saved: 'सेव्ह केलेले', lang: 'भाषा निवडा', theme: 'थीम आणि डोळ्यांची काळजी',
-      lt: 'दिवस', dk: 'रात्र', sp: 'आरामदायी', appSt: 'अ‍ॅप सेटिंग्ज आणि शहर', login: 'लॉगिन / नवीन खाते', logout: 'लॉगआउट',
-      gLog: 'Google ने लॉगिन करा', search: 'बातम्या आणि पोस्ट शोधा', srPh: 'विषय किंवा शहर शोधा...', srNw: 'बातम्यांमध्ये शोधा',
-      noSv: 'अद्याप कोणतीही पोस्ट सेव्ह केलेली नाही.', noFr: 'अद्याप कोणीही मित्र जोडलेला नाही.', pymk: 'तुम्ही ओळखत असलेले लोक',
-      reels: 'रील्स आणि व्हिडिओ', notifs: 'सूचना', posts: 'पोस्ट', photos: 'फोटो', mem: 'आठवणी', hl: 'हायलाइट्स',
-      about: 'थोडक्यात माहिती', edit: 'संपादित', pubBtn: 'पब्लिश करा', cNew: 'नवीन तयार करा', wPost: 'पोस्ट लिहा',
-      aStory: 'स्टोरी टाका', aReel: 'रील जोडा', save: 'सेव्ह करा', acc: 'स्वीकारा', rem: 'काढा', addFr: '+ मित्र जोडा',
-      noPst: 'अद्याप कोणतीही पोस्ट नाही.', noRl: 'अद्याप कोणतीही रील नाही.', noNt: 'कोणतीही नवीन सूचना नाही.', logPr: 'प्रोफाइल पाहण्यासाठी लॉगिन करा'
-    },
-    or: {
-      guest: 'ସଦସ୍ୟ', write: 'ମନର କଥା ବା ଖବର ଲେଖନ୍ତୁ...', cStory: 'ଷ୍ଟୋରୀ ତିଆରି କରନ୍ତୁ', all: 'ସବୁ', friends: 'ବନ୍ଧୁ',
-      forum: 'ଆଲୋଚନା ମଞ୍ଚ', lNews: 'Charchify ତାଜା ଖବର', aCats: 'ସବୁ ବିଭାଗ ›', news: 'ଖବର', off: '✓ ସରକାରୀ',
-      pub: 'ପବ୍ଲିକ୍', fOnly: 'ବନ୍ଧୁ', fOnlyO: '👥 କେବଳ ବନ୍ଧୁ', rep: 'ଉତ୍ତର', send: 'ପଠାନ୍ତୁ', cmtPh: 'ମନ୍ତବ୍ୟ ଲେଖନ୍ତୁ...',
-      cmts: 'ମନ୍ତବ୍ୟ', vAll: 'ସବୁ ମନ୍ତବ୍ୟ ଦେଖନ୍ତୁ', noCmt: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମନ୍ତବ୍ୟ ନାହିଁ।', svOk: 'ସେଭ୍ ହେଲା', svRm: 'ସେଭ୍ ରୁ ହଟାଗଲା',
-      exitMsg: 'ବାହାରିବା ପାଇଁ ଆଉଥରେ ବ୍ୟାକ୍ ଦବାନ୍ତୁ', menu: 'ମେନୁ', vProf: 'ମୋ ପ୍ରୋଫାଇଲ୍ ଦେଖନ୍ତୁ', nCats: 'ଖବର ଏବଂ ବିଭାଗ',
-      frLbl: 'ବନ୍ଧୁମାନେ', dash: 'କ୍ରିଏଟର୍ ଡ୍ୟାସବୋର୍ଡ', saved: 'ସେଭ୍ ହୋଇଥିବା', lang: 'ଭାଷା ବାଛନ୍ତୁ', theme: 'ଥିମ୍ ଓ ଆଖି ସୁରକ୍ଷା',
-      lt: 'ଦିନ', dk: 'ରାତି', sp: 'ଆଖି-ସୁରକ୍ଷା', appSt: 'ଆପ୍ ସେଟିଂସ୍ ଓ ସହର', login: 'ଲଗଇନ୍ / ନୂଆ ଖାତା', logout: 'ଲଗଆଉଟ୍',
-      gLog: 'Google ରେ ଲଗଇନ୍ କରନ୍ତୁ', search: 'ଖବର ଓ ପୋଷ୍ଟ ଖୋଜନ୍ତୁ', srPh: 'ବିଷୟ ବା ସହର ଖୋଜନ୍ତୁ...', srNw: 'ଖବରରେ ଖୋଜନ୍ତୁ',
-      noSv: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପୋଷ୍ଟ ସେଭ୍ ହୋଇନାହିଁ।', noFr: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବନ୍ଧୁ ଯୋଡ଼ି ହୋଇନାହାନ୍ତି।', pymk: 'ଆପଣ ଜାଣିଥିବା ଲୋକ',
-      reels: 'ରିଲ୍ସ ଓ ଭିଡିଓ', notifs: 'ସୂଚନା', posts: 'ପୋଷ୍ଟ', photos: 'ଫଟୋ', mem: 'ସ୍ମୃତି', hl: 'ହାଇଲାଇଟ୍ସ',
-      about: 'ସଂକ୍ଷିପ୍ତ ସୂଚନା', edit: 'ସମ୍ପାଦନ', pubBtn: 'ପ୍ରକାଶ କରନ୍ତୁ', cNew: 'ନୂଆ ତିଆରି କରନ୍ତୁ', wPost: 'ପୋଷ୍ଟ ଲେଖନ୍ତୁ',
-      aStory: 'ଷ୍ଟୋରୀ ଯୋଡ଼ନ୍ତୁ', aReel: 'ରିଲ୍ ଯୋଡ଼ନ୍ତୁ', save: 'ସେଭ୍ କରନ୍ତୁ', acc: 'ଗ୍ରହଣ କରନ୍ତୁ', rem: 'ହଟାନ୍ତୁ', addFr: '+ ବନ୍ଧୁ କରନ୍ତୁ',
-      noPst: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପୋଷ୍ଟ ନାହିଁ।', noRl: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ରିଲ୍ ନାହିଁ।', noNt: 'କୌଣସି ନୂଆ ସୂଚନା ନାହିଁ।', logPr: 'ପ୍ରୋଫାଇଲ୍ ଦେଖିବାକୁ ଲଗଇନ୍ କରନ୍ତୁ'
-    },
-    ur: {
-      guest: 'رکن', write: 'اپنے خیالات یا خبر لکھیں...', cStory: 'اسٹوری بنائیں', all: 'سب', friends: 'دوست',
-      forum: 'چرچا منچ', lNews: 'Charchify تازہ خبریں', aCats: 'تمام زمرے ›', news: 'خبریں', off: '✓ آفیشل',
-      pub: 'پبلک', fOnly: 'دوست', fOnlyO: '👥 صرف دوست', rep: 'جواب', send: 'بھیجیں', cmtPh: 'تبصرہ لکھیں...',
-      cmts: 'تبصرے', vAll: 'تمام تبصرے دیکھیں', noCmt: 'ابھی کوئی تبصرہ نہیں۔', svOk: 'محفوظ ہو گیا', svRm: 'محفوظ سے ہٹا دیا گیا',
-      exitMsg: 'باہر نکلنے کے لیے دوبارہ بیک دبائیں', menu: 'مینو', vProf: 'میری پروفائل دیکھیں', nCats: 'خبریں اور زمرے',
-      frLbl: 'دوست', dash: 'کریئٹر ڈیش بورڈ', saved: 'محفوظ شدہ', lang: 'زبان منتخب کریں', theme: 'تھیم اور آنکھوں کی حفاظت',
-      lt: 'دن', dk: 'رات', sp: 'آرام دہ', appSt: 'ایپ سیٹنگز اور شہر', login: 'لاگ ان / نیا اکاؤنٹ', logout: 'لاگ آؤٹ',
-      gLog: 'Google سے لاگ ان کریں', search: 'خبریں اور پوسٹ تلاش کریں', srPh: 'موضوع یا شہر تلاش کریں...', srNw: 'خبروں میں تلاش کریں',
-      noSv: 'ابھی کوئی پوسٹ محفوظ نہیں کی گئی۔', noFr: 'ابھی کوئی دوست شامل نہیں۔', pymk: 'جنہیں آپ جانتے ہوں گے',
-      reels: 'ریلز اور ویڈیوز', notifs: 'اطلاعات', posts: 'پوسٹ', photos: 'تصاویر', mem: 'یادیں', hl: 'ہائی لائٹس',
-      about: 'مختصر تعارف', edit: 'ترمیم', pubBtn: 'شائع کریں', cNew: 'نیا بنائیں', wPost: 'پوسٹ لکھیں',
-      aStory: 'اسٹوری شامل کریں', aReel: 'ریل شامل کریں', save: 'محفوظ کریں', acc: 'قبول کریں', rem: 'ہٹائیں', addFr: '+ دوست بنائیں',
-      noPst: 'ابھی کوئی پوسٹ نہیں۔', noRl: 'ابھی کوئی ریل نہیں۔', noNt: 'کوئی نئی اطلاع نہیں۔', logPr: 'پروفائل دیکھنے کے لیے لاگ ان کریں'
-    },
-    kn: {
-      guest: 'ಸದಸ್ಯ', write: 'ನಿಮ್ಮ ಮನದ ಮಾತು ಅಥವಾ ಸುದ್ದಿ ಬರೆಯಿರಿ...', cStory: 'ಸ್ಟೋರಿ ರಚಿಸಿ', all: 'ಎಲ್ಲಾ', friends: 'ಸ್ನೇಹಿತರು',
-      forum: 'ಚರ್ಚಾ ವೇದಿಕೆ', lNews: 'Charchify ತಾಜಾ ಸುದ್ದಿ', aCats: 'ಎಲ್ಲಾ ವಿಭಾಗಗಳು ›', news: 'ಸುದ್ದಿ', off: '✓ ಅಧಿಕೃತ',
-      pub: 'ಸಾರ್ವಜನಿಕ', fOnly: 'ಸ್ನೇಹಿತರು', fOnlyO: '👥 ಸ್ನೇಹಿತರು ಮಾತ್ರ', rep: 'ಉತ್ತರಿಸಿ', send: 'ಕಳುಹಿಸಿ', cmtPh: 'ಕಾಮೆಂಟ್ ಬರೆಯಿರಿ...',
-      cmts: 'ಕಾಮೆಂಟ್‌ಗಳು', vAll: 'ಎಲ್ಲಾ ಕಾಮೆಂಟ್‌ಗಳನ್ನು ನೋಡಿ', noCmt: 'ಇನ್ನೂ ಯಾವುದೇ ಕಾಮೆಂಟ್ ಇಲ್ಲ.', svOk: 'ಉಳಿಸಲಾಗಿದೆ', svRm: 'ಉಳಿಸಿದವುಗಳಿಂದ ತೆಗೆಯಲಾಗಿದೆ',
-      exitMsg: 'ಹೊರಬರಲು ಮತ್ತೊಮ್ಮೆ ಬ್ಯಾಕ್ ಒತ್ತಿರಿ', menu: 'ಮೆನು', vProf: 'ನನ್ನ ಪ್ರೊಫೈಲ್ ನೋಡಿ', nCats: 'ಸುದ್ದಿ ಮತ್ತು ವಿಭಾಗಗಳು',
-      frLbl: 'ಸ್ನೇಹಿತರು', dash: 'ಕ್ರಿಯೇಟರ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್', saved: 'ಉಳಿಸಿದವು', lang: 'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ', theme: 'ಥೀಮ್ ಮತ್ತು ಕಣ್ಣಿನ ರಕ್ಷಣೆ',
-      lt: 'ಹಗಲು', dk: 'ರಾತ್ರಿ', sp: 'ಕಣ್ಣಿನ ರಕ್ಷಣೆ', appSt: 'ಆ್ಯಪ್ ಸೆಟ್ಟಿಂಗ್ಸ್ ಮತ್ತು ನಗರ', login: 'ಲಾಗಿನ್ / ಹೊಸ ಖಾತೆ', logout: 'ಲಾಗ್ ಔಟ್',
-      gLog: 'Google ಮೂಲಕ ಲಾಗಿನ್', search: 'ಸುದ್ದಿ ಮತ್ತು ಪೋಸ್ಟ್ ಹುಡುಕಿ', srPh: 'ವಿಷಯ ಅಥವಾ ನಗರ ಹುಡುಕಿ...', srNw: 'ಸುದ್ದಿಯಲ್ಲಿ ಹುಡುಕಿ',
-      noSv: 'ಇನ್ನೂ ಯಾವುದೇ ಪೋಸ್ಟ್ ಉಳಿಸಿಲ್ಲ.', noFr: 'ಇನ್ನೂ ಯಾರೂ ಸ್ನೇಹಿತರಿಲ್ಲ.', pymk: 'ನಿಮಗೆ ತಿಳಿದಿರಬಹುದಾದ ಜನರು',
-      reels: 'ರೀಲ್ಸ್ ಮತ್ತು ವೀಡಿಯೊ', notifs: 'ಸೂಚನೆಗಳು', posts: 'ಪೋಸ್ಟ್', photos: 'ಫೋಟೋಗಳು', mem: 'ನೆನಪುಗಳು', hl: 'ಹೈಲೈಟ್ಸ್',
-      about: 'ಸಂಕ್ಷಿಪ್ತ ಮಾಹಿತಿ', edit: 'ತಿದ್ದುಪಡಿ', pubBtn: 'ಪ್ರಕಟಿಸಿ', cNew: 'ಹೊಸದು ರಚಿಸಿ', wPost: 'ಪೋಸ್ಟ್ ಬರೆಯಿರಿ',
-      aStory: 'ಸ್ಟೋರಿ ಸೇರಿಸಿ', aReel: 'ರೀಲ್ ಸೇರಿಸಿ', save: 'ಉಳಿಸಿ', acc: 'ಒಪ್ಪಿಕೊಳ್ಳಿ', rem: 'ತೆಗೆಯಿರಿ', addFr: '+ ಸ್ನೇಹಿತರಾಗಿ',
-      noPst: 'ಇನ್ನೂ ಯಾವುದೇ ಪೋಸ್ಟ್ ಇಲ್ಲ.', noRl: 'ಇನ್ನೂ ಯಾವುದೇ ರೀಲ್ ಇಲ್ಲ.', noNt: 'ಹೊಸ ಸೂಚನೆಗಳಿಲ್ಲ.', logPr: 'ಪ್ರೊಫೈಲ್ ನೋಡಲು ಲಾಗಿನ್ ಆಗಿ'
-    },
-    ta: {
-      guest: 'உறுப்பினர்', write: 'உங்கள் கருத்து அல்லது செய்தியை எழுதுங்கள்...', cStory: 'ஸ்டோரி உருவாக்கு', all: 'அனைத்தும்', friends: 'நண்பர்கள்',
-      forum: 'சமூக மேடை', lNews: 'Charchify புதிய செய்திகள்', aCats: 'அனைத்து பிரிவுகள் ›', news: 'செய்தி', off: '✓ அதிகாரப்பூர்வம்',
-      pub: 'பொது', fOnly: 'நண்பர்கள்', fOnlyO: '👥 நண்பர்கள் மட்டும்', rep: 'பதில்', send: 'அனுப்பு', cmtPh: 'கருத்து எழுதுங்கள்...',
-      cmts: 'கருத்துகள்', vAll: 'அனைத்து கருத்துகளையும் காண்க', noCmt: 'இன்னும் கருத்துகள் இல்லை.', svOk: 'சேமிக்கப்பட்டது', svRm: 'நீக்கப்பட்டது',
-      exitMsg: 'வெளியேற மீண்டும் பேக் அழுத்தவும்', menu: 'மெனு', vProf: 'என் சுயவிவரம்', nCats: 'செய்திகள் & பிரிவுகள்',
-      frLbl: 'நண்பர்கள்', dash: 'கிரியேட்டர் டாஷ்போர்டு', saved: 'சேமித்தவை', lang: 'மொழியைத் தேர்ந்தெடு', theme: 'தீம் & கண் பாதுகாப்பு',
-      lt: 'பகல்', dk: 'இரவு', sp: 'கண் பாதுகாப்பு', appSt: 'ஆப் அமைப்புகள் & நகரம்', login: 'உள்நுழைவு / புதிய கணக்கு', logout: 'வெளியேறு',
-      gLog: 'Google மூலம் உள்நுழைக', search: 'செய்திகள் & பதிவுகளைத் தேடு', srPh: 'தலைப்பு அல்லது நகரம்...', srNw: 'செய்திகளில் தேடு',
-      noSv: 'இன்னும் எந்தப் பதிவும் சேமிக்கப்படவில்லை.', noFr: 'இன்னும் நண்பர்கள் இணையவில்லை.', pymk: 'உங்களுக்குத் தெரிந்தவர்கள்',
-      reels: 'ரீல்ஸ் & வீடியோ', notifs: 'அறிவிப்புகள்', posts: 'பதிவுகள்', photos: 'புகைப்படங்கள்', mem: 'நினைவுகள்', hl: 'ஹைலைட்ஸ்',
-      about: 'சுருக்கமான தகவல்', edit: 'திருத்து', pubBtn: 'வெளியிடு', cNew: 'புதிதாக உருவாக்கு', wPost: 'பதிவு எழுது',
-      aStory: 'ஸ்டோரி சேர்', aReel: 'ரீல் சேர்', save: 'சேமி', acc: 'ஏற்கவும்', rem: 'நீக்கு', addFr: '+ நண்பராக்கு',
-      noPst: 'இன்னும் பதிவுகள் இல்லை.', noRl: 'இன்னும் ரீல்ஸ் இல்லை.', noNt: 'புதிய அறிவிப்புகள் இல்லை.', logPr: 'சுயவிவரத்தைக் காண உள்நுழையவும்'
-    },
-    te: {
-      guest: 'సభ్యుడు', write: 'మీ ఆలోచన లేదా వార్త రాయండి...', cStory: 'స్టోరీ సృష్టించు', all: 'అన్నీ', friends: 'స్నేహితులు',
-      forum: 'చర్చా వేదిక', lNews: 'Charchify తాజా వార్తలు', aCats: 'అన్ని విభాగాలు ›', news: 'వార్త', off: '✓ అధికారికం',
-      pub: 'పబ్లిక్', fOnly: 'స్నేహితులు', fOnlyO: '👥 స్నేహితులు మాత్రమే', rep: 'రిప్లై', send: 'పంపు', cmtPh: 'కామెంట్ రాయండి...',
-      cmts: 'కామెంట్లు', vAll: 'అన్ని కామెంట్లు చూడండి', noCmt: 'ఇంకా కామెంట్లు లేవు.', svOk: 'సేవ్ చేయబడింది', svRm: 'తొలగించబడింది',
-      exitMsg: 'బయటకు వెళ్లడానికి మళ్ళీ బ్యాక్ నొక్కండి', menu: 'మెనూ', vProf: 'నా ప్రొఫైల్ చూడండి', nCats: 'వార్తలు & విభాగాలు',
-      frLbl: 'స్నేహితులు', dash: 'క్రియేటర్ డ్యాష్‌బోర్డ్', saved: 'సేవ్ చేసినవి', lang: 'భాషను ఎంచుకోండి', theme: 'థీమ్ & కంటి రక్షణ',
-      lt: 'పగలు', dk: 'రాత్రి', sp: 'కంటి రక్షణ', appSt: 'యాప్ సెట్టింగ్స్ & నగరం', login: 'లాగిన్ / కొత్త ఖాతా', logout: 'లాగౌట్',
-      gLog: 'Google తో లాగిన్ చేయండి', search: 'వార్తలు & పోస్టులు వెతకండి', srPh: 'విషయం లేదా నగరం...', srNw: 'వార్తలలో వెతకండి',
-      noSv: 'ఇంకా ఏ పోస్ట్ సేవ్ చేయలేదు.', noFr: 'ఇంకా స్నేహితులు కనెక్ట్ కాలేదు.', pymk: 'మీకు తెలిసిన వారు',
-      reels: 'రీల్స్ & వీడియోలు', notifs: 'నోటిఫికేషన్లు', posts: 'పోస్టులు', photos: 'ఫోటోలు', mem: 'జ్ఞాపకాలు', hl: 'హైలైట్స్',
-      about: 'క్లుప్త సమాచారం', edit: 'సవరించు', pubBtn: 'పబ్లిష్ చేయి', cNew: 'కొత్తగా సృష్టించు', wPost: 'పోస్ట్ రాయి',
-      aStory: 'స్టోరీ చేర్చు', aReel: 'రీల్ చేర్చు', save: 'సేవ్ చేయి', acc: 'అంగీకరించు', rem: 'తొలగించు', addFr: '+ స్నేహితుడిగా చేర్చు',
-      noPst: 'ఇంకా పోస్టులు లేవు.', noRl: 'ఇంకా రీల్స్ లేవు.', noNt: 'కొత్త నోటిఫికేషన్లు లేవు.', logPr: 'ప్రొఫైల్ చూడటానికి లాగిన్ చేయండి'
-    }
+    gu: { guest: 'સભ્ય', write: 'મનની વાત કે સમાચાર લખો...', cStory: 'સ્ટોરી બનાવો', all: 'બધા', friends: 'મિત્રો', forum: 'ચર્ચા મંચ', lNews: 'Charchify તાજા સમાચાર', aCats: 'બધી શ્રેણીઓ ›', news: 'સમાચાર', off: '✓ સત્તાવાર', pub: 'પબ્લિક', fOnly: 'મિત્રો', fOnlyO: '👥 ફક્ત મિત્રો', rep: 'જવાબ', send: 'મોકલો', cmtPh: 'કોમેન્ટ લખો...', cmts: 'કોમેન્ટ્સ', vAll: 'બધી કોમેન્ટ્સ જુઓ', noCmt: 'હજી કોઈ કોમેન્ટ નથી.', svOk: 'સેવ થયું', svRm: 'સેવમાંથી હટાવ્યું', exitMsg: 'બહાર નીકળવા માટે ફરી બેક દબાવો', menu: 'મેનુ', vProf: 'મારી પ્રોફાઇલ જુઓ', nCats: 'સમાચાર અને શ્રેણીઓ', frLbl: 'મિત્રો', dash: 'ક્રિએટર ડેશબોર્ડ', saved: 'સેવ કરેલું', lang: 'ભાષા પસંદ કરો', theme: 'થીમ અને આંખની સુરક્ષા', lt: 'દિવસ', dk: 'રાત', sp: 'આંખ-સુરક્ષા', appSt: 'એપ સેટિંગ્સ અને શહેર', login: 'લોગિન / નવું ખાતું', logout: 'લોગઆઉટ', gLog: 'Google થી લોગિન કરો', search: 'સમાચાર અને પોસ્ટ શોધો', srPh: 'વિષય કે શહેર શોધો...', srNw: 'સમાચારમાં શોધો', noSv: 'હજી કોઈ પોસ્ટ સેવ કરી નથી.', noFr: 'હજી કોઈ મિત્ર જોડાયેલ નથી.', pymk: 'જેમને તમે ઓળખતા હશો', reels: 'રીલ્સ અને વિડિયો', notifs: 'સૂચનાઓ', posts: 'પોસ્ટ', photos: 'ફોટા', mem: 'યાદો', hl: 'હાઇલાઇટ્સ', about: 'સંક્ષિપ્ત માહિતી', edit: 'સંપાદિત', pubBtn: 'પબ્લિશ કરો', cNew: 'નવું બનાવો', wPost: 'પોસ્ટ લખો', aStory: 'સ્ટોરી ઉમેરો', aReel: 'રીલ ઉમેરો', save: 'સેવ કરો', acc: 'સ્વીકારો', rem: 'હટાવો', addFr: '+ મિત્ર બનાવો', noPst: 'હજી કોઈ પોસ્ટ નથી.', noRl: 'હજી કોઈ રીલ નથી.', noNt: 'કોઈ નવી સૂચના નથી.', logPr: 'પ્રોફાઇલ જોવા લોગિન કરો' },
+    mr: { guest: 'सदस्य', write: 'मनातील गोष्ट किंवा बातमी लिहा...', cStory: 'स्टोरी बनवा', all: 'सर्व', friends: 'मित्र', forum: 'चर्चा मंच', lNews: 'Charchify ताज्या बातम्या', aCats: 'सर्व श्रेणी ›', news: 'बातम्या', off: '✓ अधिकृत', pub: 'पब्लिक', fOnly: 'मित्र', fOnlyO: '👥 फक्त मित्र', rep: 'उत्तर', send: 'पाठवा', cmtPh: 'कमेंट लिहा...', cmts: 'कमेंट्स', vAll: 'सर्व कमेंट्स पहा', noCmt: 'अद्याप कोणतीही कमेंट नाही.', svOk: 'सेव्ह केले', svRm: 'सेव्हमधून काढले', exitMsg: 'बाहेर पडण्यासाठी पुन्हा बॅक दाबा', menu: 'मेनू', vProf: 'माझी प्रोफाइल पहा', nCats: 'बातम्या आणि श्रेणी', frLbl: 'मित्र', dash: 'क्रिएटर डॅशबोर्ड', saved: 'सेव्ह केलेले', lang: 'भाषा निवडा', theme: 'थीम आणि डोळ्यांची काळजी', lt: 'दिवस', dk: 'रात्र', sp: 'आरामदायी', appSt: 'अ‍ॅप सेटिंग्ज आणि शहर', login: 'लॉगिन / नवीन खाते', logout: 'लॉगआउट', gLog: 'Google ने लॉगिन करा', search: 'बातम्या आणि पोस्ट शोधा', srPh: 'विषय किंवा शहर शोधा...', srNw: 'बातम्यांमध्ये शोधा', noSv: 'अद्याप कोणतीही पोस्ट सेव्ह केलेली नाही.', noFr: 'अद्याप कोणीही मित्र जोडलेला नाही.', pymk: 'तुम्ही ओळखत असलेले लोक', reels: 'रील्स आणि व्हिडिओ', notifs: 'सूचना', posts: 'पोस्ट', photos: 'फोटो', mem: 'आठवणी', hl: 'हायलाइट्स', about: 'थोडक्यात माहिती', edit: 'संपादित', pubBtn: 'पब्लिश करा', cNew: 'नवीन तयार करा', wPost: 'पोस्ट लिहा', aStory: 'स्टोरी टाका', aReel: 'रील जोडा', save: 'सेव्ह करा', acc: 'स्वीकारा', rem: 'काढा', addFr: '+ मित्र जोडा', noPst: 'अद्याप कोणतीही पोस्ट नाही.', noRl: 'अद्याप कोणतीही रील नाही.', noNt: 'कोणतीही नवीन सूचना नाही.', logPr: 'प्रोफाइल पाहण्यासाठी लॉगिन करा' },
+    or: { guest: 'ସଦସ୍ୟ', write: 'ମନର କଥା ବା ଖବର ଲେଖନ୍ତୁ...', cStory: 'ଷ୍ଟୋରୀ ତିଆରି କରନ୍ତୁ', all: 'ସବୁ', friends: 'ବନ୍ଧୁ', forum: 'ଆଲୋଚନା ମଞ୍ଚ', lNews: 'Charchify ତାଜା ଖବର', aCats: 'ସବୁ ବିଭାଗ ›', news: 'ଖବର', off: '✓ ସରକାରୀ', pub: 'ପବ୍ଲିକ୍', fOnly: 'ବନ୍ଧୁ', fOnlyO: '👥 କେବଳ ବନ୍ଧୁ', rep: 'ଉତ୍ତର', send: 'ପଠାନ୍ତୁ', cmtPh: 'ମନ୍ତବ୍ୟ ଲେଖନ୍ତୁ...', cmts: 'ମନ୍ତବ୍ୟ', vAll: 'ସବୁ ମନ୍ତବ୍ୟ ଦେଖନ୍ତୁ', noCmt: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମନ୍ତବ୍ୟ ନାହିଁ।', svOk: 'ସେଭ୍ ହେଲା', svRm: 'ସେଭ୍ ରୁ ହଟାଗଲା', exitMsg: 'ବାହାରିବା ପାଇଁ ଆଉଥରେ ବ୍ୟାକ୍ ଦବାନ୍ତୁ', menu: 'ମେନୁ', vProf: 'ମୋ ପ୍ରୋଫାଇଲ୍ ଦେଖନ୍ତୁ', nCats: 'ଖବର ଏବଂ ବିଭାଗ', frLbl: 'ବନ୍ଧୁମାନେ', dash: 'କ୍ରିଏଟର୍ ଡ୍ୟାସବୋର୍ଡ', saved: 'ସେଭ୍ ହୋଇଥିବା', lang: 'ଭାଷା ବାଛନ୍ତୁ', theme: 'ଥିମ୍ ଓ ଆଖି ସୁରକ୍ଷା', lt: 'ଦିନ', dk: 'ରାତି', sp: 'ଆଖି-ସୁରକ୍ଷା', appSt: 'ଆପ୍ ସେଟିଂସ୍ ଓ ସହର', login: 'ଲଗଇନ୍ / ନୂଆ ଖାତା', logout: 'ଲଗଆଉଟ୍', gLog: 'Google ରେ ଲଗଇନ୍ କରନ୍ତୁ', search: 'ଖବର ଓ ପୋଷ୍ଟ ଖୋଜନ୍ତୁ', srPh: 'ବିଷୟ ବା ସହର ଖୋଜନ୍ତୁ...', srNw: 'ଖବରରେ ଖୋଜନ୍ତୁ', noSv: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପୋଷ୍ଟ ସେଭ୍ ହୋଇନାହିଁ।', noFr: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବନ୍ଧୁ ଯୋଡ଼ି ହୋଇନାହାନ୍ତି।', pymk: 'ଆପଣ ଜାଣିଥିବା ଲୋକ', reels: 'ରିଲ୍ସ ଓ ଭିଡିଓ', notifs: 'ସୂଚନା', posts: 'ପୋଷ୍ଟ', photos: 'ଫଟୋ', mem: 'ସ୍ମୃତି', hl: 'ହାଇଲାଇଟ୍ସ', about: 'ସଂକ୍ଷିପ୍ତ ସୂଚନା', edit: 'ସମ୍ପାଦନ', pubBtn: 'ପ୍ରକାଶ କରନ୍ତୁ', cNew: 'ନୂଆ ତିଆରି କରନ୍ତୁ', wPost: 'ପୋଷ୍ଟ ଲେଖନ୍ତୁ', aStory: 'ଷ୍ଟୋରୀ ଯୋଡ଼ନ୍ତୁ', aReel: 'ରିଲ୍ ଯୋଡ଼ନ୍ତୁ', save: 'ସେଭ୍ କରନ୍ତୁ', acc: 'ଗ୍ରହଣ କରନ୍ତୁ', rem: 'ହଟାନ୍ତୁ', addFr: '+ ବନ୍ଧୁ କରନ୍ତୁ', noPst: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପୋଷ୍ଟ ନାହିଁ।', noRl: 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ରିଲ୍ ନାହିଁ।', noNt: 'କୌଣସି ନୂଆ ସୂଚନା ନାହିଁ।', logPr: 'ପ୍ରୋଫାଇଲ୍ ଦେଖିବାକୁ ଲଗଇନ୍ କରନ୍ତୁ' },
+    ur: { guest: 'رکن', write: 'اپنے خیالات یا خبر لکھیں...', cStory: 'اسٹوری بنائیں', all: 'سب', friends: 'دوست', forum: 'چرچا منچ', lNews: 'Charchify تازہ خبریں', aCats: 'تمام زمرے ›', news: 'خبریں', off: '✓ آفیشل', pub: 'پبلک', fOnly: 'دوست', fOnlyO: '👥 صرف دوست', rep: 'جواب', send: 'بھیجیں', cmtPh: 'تبصرہ لکھیں...', cmts: 'تبصرے', vAll: 'تمام تبصرے دیکھیں', noCmt: 'ابھی کوئی تبصرہ نہیں۔', svOk: 'محفوظ ہو گیا', svRm: 'محفوظ سے ہٹا دیا گیا', exitMsg: 'باہر نکلنے کے لیے دوبارہ بیک دبائیں', menu: 'مینو', vProf: 'میری پروفائل دیکھیں', nCats: 'خبریں اور زمرے', frLbl: 'دوست', dash: 'کریئٹر ڈیش بورڈ', saved: 'محفوظ شدہ', lang: 'زبان منتخب کریں', theme: 'تھیم اور آنکھوں کی حفاظت', lt: 'دن', dk: 'رات', sp: 'آرام دہ', appSt: 'ایپ سیٹنگز اور شہر', login: 'لاگ ان / نیا اکاؤنٹ', logout: 'لاگ آؤٹ', gLog: 'Google سے لاگ ان کریں', search: 'خبریں اور پوسٹ تلاش کریں', srPh: 'موضوع یا شہر تلاش کریں...', srNw: 'خبروں میں تلاش کریں', noSv: 'ابھی کوئی پوسٹ محفوظ نہیں کی گئی۔', noFr: 'ابھی کوئی دوست شامل نہیں۔', pymk: 'جنہیں آپ جانتے ہوں گے', reels: 'ریلز اور ویڈیوز', notifs: 'اطلاعات', posts: 'پوسٹ', photos: 'تصاویر', mem: 'یادیں', hl: 'ہائی لائٹس', about: 'مختصر تعارف', edit: 'ترمیم', pubBtn: 'شائع کریں', cNew: 'نیا بنائیں', wPost: 'پوسٹ لکھیں', aStory: 'اسٹوری شامل کریں', aReel: 'ریل شامل کریں', save: 'محفوظ کریں', acc: 'قبول کریں', rem: 'ہٹائیں', addFr: '+ دوست بنائیں', noPst: 'ابھی کوئی پوسٹ نہیں۔', noRl: 'ابھی کوئی ریل نہیں۔', noNt: 'کوئی نئی اطلاع نہیں۔', logPr: 'پروفائل دیکھنے کے لیے لاگ ان کریں' },
+    kn: { guest: 'ಸದಸ್ಯ', write: 'ನಿಮ್ಮ ಮನದ ಮಾತು ಅಥವಾ ಸುದ್ದಿ ಬರೆಯಿರಿ...', cStory: 'ಸ್ಟೋರಿ ರಚಿಸಿ', all: 'ಎಲ್ಲಾ', friends: 'ಸ್ನೇಹಿತರು', forum: 'ಚರ್ಚಾ ವೇದಿಕೆ', lNews: 'Charchify ತಾಜಾ ಸುದ್ದಿ', aCats: 'ಎಲ್ಲಾ ವಿಭಾಗಗಳು ›', news: 'ಸುದ್ದಿ', off: '✓ ಅಧಿಕೃತ', pub: 'ಸಾರ್ವಜನಿಕ', fOnly: 'ಸ್ನೇಹಿತರು', fOnlyO: '👥 ಸ್ನೇಹಿತರು ಮಾತ್ರ', rep: 'ಉತ್ತರಿಸಿ', send: 'ಕಳುಹಿಸಿ', cmtPh: 'ಕಾಮೆಂಟ್ ಬರೆಯಿರಿ...', cmts: 'ಕಾಮೆಂಟ್‌ಗಳು', vAll: 'ಎಲ್ಲಾ ಕಾಮೆಂಟ್‌ಗಳನ್ನು ನೋಡಿ', noCmt: 'ಇನ್ನೂ ಯಾವುದೇ ಕಾಮೆಂಟ್ ಇಲ್ಲ.', svOk: 'ಉಳಿಸಲಾಗಿದೆ', svRm: 'ಉಳಿಸಿದವುಗಳಿಂದ ತೆಗೆಯಲಾಗಿದೆ', exitMsg: 'ಹೊರಬರಲು ಮತ್ತೊಮ್ಮೆ ಬ್ಯಾಕ್ ಒತ್ತಿರಿ', menu: 'ಮೆನು', vProf: 'ನನ್ನ ಪ್ರೊಫೈಲ್ ನೋಡಿ', nCats: 'ಸುದ್ದಿ ಮತ್ತು ವಿಭಾಗಗಳು', frLbl: 'ಸ್ನೇಹಿತರು', dash: 'ಕ್ರಿಯೇಟರ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್', saved: 'ಉಳಿಸಿದವು', lang: 'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ', theme: 'ಥೀಮ್ ಮತ್ತು ಕಣ್ಣಿನ ರಕ್ಷಣೆ', lt: 'ಹಗಲು', dk: 'ರಾತ್ರಿ', sp: 'ಕಣ್ಣಿನ ರಕ್ಷಣೆ', appSt: 'ಆ್ಯಪ್ ಸೆಟ್ಟಿಂಗ್ಸ್ ಮತ್ತು ನಗರ', login: 'ಲಾಗಿನ್ / ಹೊಸ ಖಾತೆ', logout: 'ಲಾಗ್ ಔಟ್', gLog: 'Google ಮೂಲಕ ಲಾಗಿನ್', search: 'ಸುದ್ದಿ ಮತ್ತು ಪೋಸ್ಟ್ ಹುಡುಕಿ', srPh: 'ವಿಷಯ ಅಥವಾ ನಗರ ಹುಡುಕಿ...', srNw: 'ಸುದ್ದಿಯಲ್ಲಿ ಹುಡುಕಿ', noSv: 'ಇನ್ನೂ ಯಾವುದೇ ಪೋస్ట్ ಉಳಿಸಿಲ್ಲ.', noFr: 'ಇನ್ನೂ ಯಾರೂ ಸ್ನೇಹಿತರಿಲ್ಲ.', pymk: 'ನಿಮಗೆ ತಿಳಿದಿರಬಹುದಾದ ಜನರು', reels: 'ರೀಲ್ಸ್ ಮತ್ತು ವೀಡಿಯೊ', notifs: 'ಸೂಚನೆಗಳು', posts: 'ಪೋಸ್ಟ್', photos: 'ಫೋಟೋಗಳು', mem: 'ನೆನಪುಗಳು', hl: 'ಹೈಲೈಟ್ಸ್', about: 'ಸಂಕ್ಷಿಪ್ತ ಮಾಹಿತಿ', edit: 'ತಿದ್ದುಪಡಿ', pubBtn: 'ಪ್ರಕಟಿಸಿ', cNew: 'ಹೊಸದು ರಚಿಸಿ', wPost: 'ಪೋಸ್ಟ್ ಬರೆಯಿರಿ', aStory: 'ಸ್ಟೋರಿ ಸೇರಿಸಿ', aReel: 'ರೀಲ್ ಸೇರಿಸಿ', save: 'ಉಳಿಸಿ', acc: 'ಒಪ್ಪಿಕೊಳ್ಳಿ', rem: 'ತೆಗೆಯಿರಿ', addFr: '+ ಸ್ನೇಹಿತರಾಗಿ', noPst: 'ಇನ್ನೂ ಯಾವುದೇ ಪೋಸ್ಟ್ ಇಲ್ಲ.', noRl: 'ಇನ್ನೂ ಯಾವುದೇ ರೀಲ್ ಇಲ್ಲ.', noNt: 'ಹೊಸ ಸೂಚನೆಗಳಿಲ್ಲ.', logPr: 'ಪ್ರೊಫೈಲ್ ನೋಡಲು ಲಾಗಿನ್ ಆಗಿ' },
+    ta: { guest: 'உறுப்பினர்', write: 'உங்கள் கருத்து அல்லது செய்தியை எழுதுங்கள்...', cStory: 'ஸ்டோரி உருவாக்கு', all: 'அனைத்தும்', friends: 'நண்பர்கள்', forum: 'சமூக மேடை', lNews: 'Charchify புதிய செய்திகள்', aCats: 'அனைத்து பிரிவுகள் ›', news: 'செய்தி', off: '✓ அதிகாரப்பூர்வம்', pub: 'பொது', fOnly: 'நண்பர்கள்', fOnlyO: '👥 நண்பர்கள் மட்டும்', rep: 'பதில்', send: 'அனுப்பு', cmtPh: 'கருத்து எழுதுங்கள்...', cmts: 'கருத்துகள்', vAll: 'அனைத்து கருத்துகளையும் காண்க', noCmt: 'இன்னும் கருத்துகள் இல்லை.', svOk: 'சேமிக்கப்பட்டது', svRm: 'நீக்கப்பட்டது', exitMsg: 'வெளியேற மீண்டும் பேக் அழுத்தவும்', menu: 'மெனு', vProf: 'என் சுயவிவரம்', nCats: 'செய்திகள் & பிரிவுகள்', frLbl: 'நண்பர்கள்', dash: 'கிரியேட்டர் டாஷ்போர்டு', saved: 'சேமித்தவை', lang: 'மொழியைத் தேர்ந்தெடு', theme: 'தீம் & கண் பாதுகாப்பு', lt: 'பகல்', dk: 'இரவு', sp: 'கண் பாதுகாப்பு', appSt: 'ஆப் அமைப்புகள் & நகரம்', login: 'உள்நுழைவு / புதிய கணக்கு', logout: 'வெளியேறு', gLog: 'Google மூலம் உள்நுழைக', search: 'செய்திகள் & பதிவுகளைத் தேடு', srPh: 'தலைப்பு அல்லது நகரம்...', srNw: 'செய்திகளில் தேடு', noSv: 'இன்னும் எந்தப் பதிவும் சேமிக்கப்படவில்லை.', noFr: 'இன்னும் நண்பர்கள் இணையவில்லை.', pymk: 'உங்களுக்குத் தெரிந்தவர்கள்', reels: 'ரீல்ஸ் & வீடியோ', notifs: 'அறிவிப்புகள்', posts: 'பதிவுகள்', photos: 'புகைப்படங்கள்', mem: 'நினைவுகள்', hl: 'ஹைலைட்ஸ்', about: 'சுருக்கமான தகவல்', edit: 'திருத்து', pubBtn: 'வெளியிடு', cNew: 'புதிதாக உருவாக்கு', wPost: 'பதிவு எழுது', aStory: 'ஸ்டோரி சேர்', aReel: 'ரீல் சேர்', save: 'சேமி', acc: 'ஏற்கவும்', rem: 'நீக்கு', addFr: '+ நண்பராக்கு', noPst: 'இன்னும் பதிவுகள் இல்லை.', noRl: 'இன்னும் ரீல்ஸ் இல்லை.', noNt: 'புதிய அறிவிப்புகள் இல்லை.', logPr: 'சுயவிவரத்தைக் காண உள்நுழையவும்' },
+    te: { guest: 'సభ్యుడు', write: 'మీ ఆలోచన లేదా వార్త రాయండి...', cStory: 'స్టోరీ సృష్టించు', all: 'అన్నీ', friends: 'స్నేహితులు', forum: 'చర్చా వేదిక', lNews: 'Charchify తాజా వార్తలు', aCats: 'అన్ని విభాగాలు ›', news: 'వార్త', off: '✓ అధికారికం', pub: 'పబ్లిక్', fOnly: 'స్నేహితులు', fOnlyO: '👥 స్నేహితులు మాత్రమే', rep: 'రిప్లై', send: 'పంపు', cmtPh: 'కామెంట్ రాయండి...', cmts: 'కామెంట్లు', vAll: 'అన్ని కామెంట్లు చూడండి', noCmt: 'ఇంకా కామెంట్లు లేవు.', svOk: 'సేవ్ చేయబడింది', svRm: 'తొలగించబడింది', exitMsg: 'బయటకు వెళ్లడానికి మళ్ళీ బ్యాక్ నొక్కండి', menu: 'మెనూ', vProf: 'నా ప్రొఫైల్ చూడండి', nCats: 'వార్తలు & విభాగాలు', frLbl: 'స్నేహితులు', dash: 'క్రియేటర్ డ్యాష్‌బోర్డ్', saved: 'సేవ్ చేసినవి', lang: 'భాషను ఎంచుకోండి', theme: 'థీమ్ & కంటి రక్షణ', lt: 'పగలు', dk: 'రాత్రి', sp: 'కంటి రక్షణ', appSt: 'యాప్ సెట్టింగ్స్ & నగరం', login: 'లాగిన్ / కొత్త ఖాతా', logout: 'లాగౌట్', gLog: 'Google తో లాగిన్ చేయండి', search: 'వార్తలు & పోస్టులు వెతకండి', srPh: 'విషయం లేదా నగరం...', srNw: 'వార్తలలో వెతకండి', noSv: 'ఇంకా ఏ పోస్ట్ సేవ్ చేయలేదు.', noFr: 'ఇంకా స్నేహితులు కనెక్ట్ కాలేదు.', pymk: 'మీకు తెలిసిన వారు', reels: 'రీల్స్ & వీడియోలు', notifs: 'నోటిఫికేషన్లు', posts: 'పోస్టులు', photos: 'ఫోటోలు', mem: 'జ్ఞాపకాలు', hl: 'హైలైట్స్', about: 'క్లుప్త సమాచారం', edit: 'సవరించు', pubBtn: 'పబ్లిష్ చేయి', cNew: 'కొత్తగా సృష్టించు', wPost: 'పోస్ట్ రాయి', aStory: 'స్టోరీ చేర్చు', aReel: 'రీల్ చేర్చు', save: 'సేవ్ చేయి', acc: 'అంగీకరించు', rem: 'తొలగించు', addFr: '+ స్నేహితుడిగా చేర్చు', noPst: 'ఇంకా పోస్టులు లేవు.', noRl: 'ఇంకా రீల్స్ లేవు.', noNt: 'కొత్త నోటిఫికేషన్లు లేవు.', logPr: 'ప్రొఫైల్ చూడటానికి లాగిన్ చేయండి' }
   };
   const GRADS = [
     'linear-gradient(150deg,#be123c,#1e1b4b)',
@@ -184,8 +86,12 @@
     'linear-gradient(150deg,#4338ca,#0f172a)'
   ];
   const RXS = [
-    { k: 'love', e: '❤️' }, { k: 'fire', e: '🔥' }, { k: 'clap', e: '👏' },
-    { k: 'idea', e: '💡' }, { k: 'wow', e: '😮' }, { k: 'sad', e: '😢' }
+    { k: 'love', e: '❤️', hi: 'पसंद', en: 'Love' },
+    { k: 'fire', e: '🔥', hi: 'शानदार', en: 'Fire' },
+    { k: 'clap', e: '👏', hi: 'सम्मान', en: 'Respect' },
+    { k: 'idea', e: '💡', hi: 'उपयोगी', en: 'Insight' },
+    { k: 'wow', e: '😮', hi: 'हैरान', en: 'Wow' },
+    { k: 'sad', e: '😢', hi: 'दुखद', en: 'Sad' }
   ];
   const ICONS = {
     menu: '<path d="M4 7h16M4 12h11M4 17h14"/>',
@@ -211,7 +117,10 @@
     body[data-theme="sepia"]{--ch-ac:#be123c;--ch-bg:#f4ecd8;--ch-card:#fbf6ea;--ch-bd:#e5d7b8;--ch-tx:#2c2218;--ch-mt:#6e5d4b;--ch-pill:#efe4c8;--ch-soft:rgba(190,18,60,.12);background:#f4ecd8!important;color:#2c2218!important}
     body[data-theme="sepia"] #feed,body[data-theme="sepia"] main{background:#f4ecd8!important;color:#2c2218!important}
     body[data-theme="sepia"] #feed>*,body[data-theme="sepia"] article{background:#fbf6ea!important;color:#2c2218!important;border-color:#e5d7b8!important}
-    #chdb-profile-view{padding-top:16px!important;padding-bottom:70px!important}
+    #chdb-profile-view{padding-top:14px!important;padding-bottom:70px!important}
+    .chf-oh{display:none!important}
+    .chf-ncard{overflow:visible!important}
+    .chf-nbar{width:100%!important;border-top:none!important;margin-top:0!important;padding-top:2px!important;overflow:visible!important}
     .chf-top{position:sticky;top:0;z-index:1100;background:var(--ch-card);border-bottom:1px solid var(--ch-bd);font-family:system-ui,-apple-system,sans-serif;color:var(--ch-tx)}
     .chf-r1{display:flex;align-items:center;gap:7px;padding:7px 10px 5px}
     .chf-logo{display:flex;align-items:center;gap:7px;flex:1;min-width:0;cursor:pointer}
@@ -250,15 +159,19 @@
     .chf-tg.off{background:var(--ch-soft);color:var(--ch-ac)}
     .chf-txt{margin:9px 0 4px;font-size:.94rem;line-height:1.52;white-space:pre-line;word-break:break-word}
     .chf-img{width:calc(100% + 24px);margin:8px -12px 4px;max-height:380px;object-fit:cover;display:block}
-    .chf-acts{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid var(--ch-bd);position:relative}
-    .chf-ab{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--ch-pill);border:none;color:var(--ch-mt);font-size:.78rem;font-weight:700;padding:7px 11px;border-radius:12px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-    .chf-ab.on{background:var(--ch-soft);color:var(--ch-ac)}
-    .chf-ab.sp{margin-left:auto}
-    .chf-rxbar{position:absolute;left:0;bottom:44px;z-index:40;display:none;gap:4px;background:var(--ch-card);border:1px solid var(--ch-bd);border-radius:99px;padding:5px 8px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-    .chf-rxbar.open{display:flex;animation:chfPop .16s ease}
-    @keyframes chfPop{from{transform:translateY(8px) scale(.92);opacity:0}to{transform:none;opacity:1}}
-    .chf-rxb{border:none;background:none;font-size:1.45rem;padding:2px 4px;cursor:pointer;transition:transform .12s;border-radius:50%}
-    .chf-rxb:active{transform:scale(1.32)}
+    .chf-acts{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:8px;border-top:1px solid var(--ch-bd);position:relative}
+    .chf-ab{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--ch-pill);border:1px solid transparent;color:var(--ch-mt);font-size:.79rem;font-weight:700;min-width:38px;height:35px;padding:0 11px;border-radius:99px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .12s,background .15s,color .15s}
+    .chf-ab:active{transform:scale(.93)}
+    .chf-ab.on{background:var(--ch-soft);color:var(--ch-ac);border-color:rgba(225,29,72,.22)}
+    .chf-ab.sp{margin-left:auto;padding:0 10px}
+    .chf-rxbar{position:absolute;left:0;bottom:44px;z-index:90;display:none;align-items:center;gap:4px;background:var(--ch-card);border:1px solid var(--ch-bd);border-radius:99px;padding:6px 10px;box-shadow:0 10px 28px rgba(0,0,0,.24);touch-action:none}
+    .chf-rxbar.open{display:flex;animation:chfPop .18s cubic-bezier(.22,1.25,.36,1)}
+    @keyframes chfPop{from{transform:translateY(10px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+    .chf-rxb{position:relative;border:none;background:none;font-size:1.55rem;line-height:1;padding:3px 5px;cursor:pointer;transition:transform .12s cubic-bezier(.22,1.25,.36,1);transform-origin:bottom center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    .chf-rxb.hov{transform:translateY(-14px) scale(1.65);z-index:5}
+    .chf-rxb.hov::after{content:attr(data-lbl);position:absolute;left:50%;bottom:112%;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+    .chf-burst{position:fixed;z-index:1700;font-size:1.85rem;pointer-events:none;animation:chfBst .65s ease-out forwards}
+    @keyframes chfBst{0%{transform:translate(-50%,0) scale(.7);opacity:1}100%{transform:translate(-50%,-62px) scale(1.45);opacity:0}}
     .chf-prev{margin-top:8px;background:var(--ch-pill);border-radius:12px;padding:7px 10px;font-size:.8rem;display:flex;align-items:flex-start;gap:7px;cursor:pointer}
     .chf-cm{font-size:.84rem;background:var(--ch-pill);padding:8px 10px;border-radius:12px;margin-bottom:6px;word-break:break-word}
     .chf-rep{margin:3px 0 6px 20px;font-size:.79rem;background:var(--ch-bg);border-left:2px solid var(--ch-ac);padding:5px 9px;border-radius:8px}
@@ -306,22 +219,23 @@
     return `<div class="chf-av" ${s}>${im ? `<img src="${esc(im)}"/>` : (isDef ? svg('user', false, Math.round((sz || 36) * 0.52)) : esc(n[0].toUpperCase()))}</div>`;
   };
   const rxMap = (x) => { const m = { ...(x.reactions || {}) }; (x.likes || []).forEach((id) => { if (!m[id]) m[id] = 'love'; }); return m; };
+  const rxLbl = (r) => (S.lang === 'hi' ? r.hi : r.en);
 
   const mod = document.createElement('div'); mod.className = 'chf-mod'; mod.innerHTML = '<div class="chf-sh"></div>'; document.body.appendChild(mod);
   const sh = mod.firstChild;
   const vw = document.createElement('div'); vw.className = 'chf-vw'; document.body.appendChild(vw);
   const pg = document.createElement('div'); pg.className = 'chf-pg'; document.body.appendChild(pg);
   const tst = document.createElement('div'); tst.className = 'chf-tst'; document.body.appendChild(tst);
-  let tstT = 0, lastBack = 0;
+  let tstT = 0, lastBack = 0, guardArmed = false;
 
   const S = {
     ADMIN, LANGS, CAT_HI, RXS, esc, safeUrl, ytId, ago, av, svg, rxMap, pgEl: pg,
     db: null, auth: null, user: null, lang: detectLang(),
     theme: localStorage.getItem('chf_theme') || document.body.getAttribute('data-theme') || 'light',
     posts: [], stories: [], reels: [], users: [], reqs: [], notifs: [],
-    savedIds: lsG('chs_saved_v1', []), tab: 'home', aud: 'all', cat: 'ALL',
-    openRep: '', activeCmtId: '', dismissed: new Set(), inAppSettings: false,
-    nativeFeed: null, nativeSearch: null, nativeProfBtn: null, nativeHomeBtn: null,
+    savedIds: lsG('chs_saved_v1', []), newsRx: lsG('chf_nrx_v1', {}),
+    tab: 'home', aud: 'all', cat: 'ALL', openRep: '', activeCmtId: '', dismissed: new Set(),
+    inAppSettings: false, nativeFeed: null, nativeSearch: null, nativeProfBtn: null, nativeHomeBtn: null,
     onUpdate: null, openProfile: null, openMenu: null, openSearch: null, closeMenuUI: null, isMenuOpen: null,
     t: (k) => (DICT[S.lang] && DICT[S.lang][k]) || (S.lang !== 'hi' && DICT.en[k]) || DICT.hi[k] || k,
     langName: () => (LANGS.find((l) => l.c === S.lang) || LANGS[0]).n,
@@ -331,11 +245,58 @@
     toast: (msg) => { tst.textContent = msg; tst.classList.add('on'); clearTimeout(tstT); tstT = setTimeout(() => tst.classList.remove('on'), 2100); },
     lockScroll: () => { document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden'; },
     unlockScroll: () => { if (!vw.classList.contains('open') && !mod.classList.contains('open') && !(S.isMenuOpen && S.isMenuOpen())) { document.documentElement.style.overflow = ''; document.body.style.overflow = ''; } },
-    pushLayer: (name) => { try { history.pushState({ chf: name || 'g', ts: Date.now() }, ''); } catch (e) {} },
+    pushLayer: (name) => { guardArmed = true; try { history.pushState({ chf: name || 'g', ts: Date.now() }, ''); } catch (e) {} },
     isNativeSettingsOpen: () => { const pv = document.getElementById('chdb-profile-view'); return Boolean(S.inAppSettings || (pv && getComputedStyle(pv).display !== 'none' && pv.offsetParent !== null)); },
-    closeNativeSettings: () => { S.inAppSettings = false; if (S.nativeHomeBtn) S.nativeHomeBtn.click(); },
+    closeNativeModal: () => {
+      const cands = Array.from(document.querySelectorAll('body > div, body > section, .chdb-modal, #chdb-modal, [class*="chdb-m"], #rMod, [role="dialog"]')).filter((el) => {
+        if (!el || el === mod || el === vw || el === pg || el === topEl || el.id === 'chdb-profile-view' || el.id === 'toast') return false;
+        const cn = String(el.className || '');
+        if (cn.includes('chf-') || cn.includes('chp-')) return false;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false;
+        const r = el.getBoundingClientRect();
+        return cs.position === 'fixed' && r.width > 180 && r.height > 120;
+      });
+      if (!cands.length) return false;
+      cands.sort((a, b) => (Number(getComputedStyle(b).zIndex) || 0) - (Number(getComputedStyle(a).zIndex) || 0));
+      const topM = cands[0];
+      const cls = Array.from(topM.querySelectorAll('button, [role="button"], span, div')).find((b) => {
+        const tx = (b.textContent || '').trim(), cn = String(b.className || '').toLowerCase();
+        return ['✕', '×', '✖', 'X'].includes(tx) || /close|cls|dismiss/.test(cn);
+      });
+      if (cls) cls.click();
+      else { topM.click(); setTimeout(() => { if (getComputedStyle(topM).display !== 'none') topM.style.display = 'none'; }, 60); }
+      return true;
+    },
+    closeNativeSaved: () => {
+      const pv = document.getElementById('chdb-profile-view');
+      if (pv && getComputedStyle(pv).display !== 'none' && (pv.textContent || '').includes('सेव (') && (pv.textContent || '').includes('हिस्ट्री (') && !(pv.textContent || '').includes('अपना राज्य')) {
+        if (S.nativeProfBtn) S.nativeProfBtn.click();
+        return true;
+      }
+      const sv = Array.from(document.querySelectorAll('body > div, main > div, section')).find((el) => {
+        if (!el || el === pv || el === S.nativeFeed || (S.nativeFeed && el.contains(S.nativeFeed))) return false;
+        const cn = String(el.className || '');
+        if (cn.includes('chf-') || cn.includes('chp-')) return false;
+        const cs = getComputedStyle(el), tx = el.textContent || '';
+        return cs.display !== 'none' && cs.visibility !== 'hidden' && tx.includes('सेव (') && tx.includes('हिस्ट्री (') && tx.length < 3000;
+      });
+      if (!sv) return false;
+      sv.style.display = 'none';
+      if (S.inAppSettings && S.nativeProfBtn) { if (pv) pv.style.display = ''; S.nativeProfBtn.click(); }
+      else if (S.nativeHomeBtn) S.nativeHomeBtn.click();
+      return true;
+    },
+    closeNativeSettings: () => {
+      S.inAppSettings = false;
+      const pv = document.getElementById('chdb-profile-view');
+      if (S.nativeHomeBtn) S.nativeHomeBtn.click();
+      if (pv) pv.style.display = 'none';
+    },
     openNativeSettings: () => {
       if (!S.nativeProfBtn) return S.toast('Settings unavailable');
+      const pv = document.getElementById('chdb-profile-view');
+      if (pv) pv.style.display = '';
       S.tab = 'home'; pg.classList.remove('open'); S.inAppSettings = true;
       document.body.setAttribute('data-chf', 'native');
       S.pushLayer('native'); S.nativeProfBtn.click(); S.renderAll(); window.scrollTo(0, 0);
@@ -365,29 +326,27 @@
     syncUser: async () => { if (!S.db || !S.user) return; try { await S.db.collection('users').doc(S.user.uid).set({ ...S.getProf(), uid: S.user.uid, email: S.user.email || '', savedIds: S.savedIds, lastActive: Date.now() }, { merge: true }); } catch (e) {} },
     sendFriend: async (u) => { if (!S.user) return S.openProfile && S.openProfile('__login__'); const p = S.getProf(); try { await S.db.collection('friend_requests').doc(S.user.uid + '_' + u.uid).set({ fromUid: S.user.uid, fromName: p.name, fromCity: p.city || '', fromPhoto: p.photo || '', toUid: u.uid, toName: u.name || S.t('guest'), toPhoto: u.photo || '', status: 'pending', createdAt: Date.now() }); S.notify(u.uid, 'sent a friend request.', 'friend_req'); } catch (e) { alert(e.message); } },
     respondFriend: async (r, ok) => { if (!S.db || !r) return; try { if (ok) { await S.db.collection('friend_requests').doc(r.id).update({ status: 'accepted' }); S.notify(r.fromUid, 'accepted your friend request.', 'friend_acc'); } else await S.db.collection('friend_requests').doc(r.id).delete(); } catch (e) {} },
-    toggleSave: async (id) => {
-      const i = S.savedIds.indexOf(id), add = i < 0;
-      add ? S.savedIds.push(id) : S.savedIds.splice(i, 1);
-      lsS('chs_saved_v1', S.savedIds);
-      S.toast(S.t(add ? 'svOk' : 'svRm'));
-      if (S.db && S.user) S.db.collection('users').doc(S.user.uid).set({ savedIds: S.savedIds }, { merge: true }).catch(() => {});
-      S.renderAll();
-    },
-    setReaction: async (x, key) => {
-      if (!S.db) return;
-      const me = S.me() || ('g_' + S.getProf().name), m = rxMap(x);
-      if (!key || m[me] === key) delete m[me];
-      else { m[me] = key; S.notify(x.uid, 'reacted to your post.', 'like'); }
-      await S.db.collection('community_posts').doc(x.id).update({ reactions: m, likes: Object.keys(m) }).catch(() => {});
-    }
+    toggleSave: async (id) => { const i = S.savedIds.indexOf(id), add = i < 0; add ? S.savedIds.push(id) : S.savedIds.splice(i, 1); lsS('chs_saved_v1', S.savedIds); S.toast(S.t(add ? 'svOk' : 'svRm')); if (S.db && S.user) S.db.collection('users').doc(S.user.uid).set({ savedIds: S.savedIds }, { merge: true }).catch(() => {}); S.renderAll(); },
+    setReaction: async (x, key) => { if (!S.db) return; const me = S.me() || ('g_' + S.getProf().name), m = rxMap(x); if (!key || m[me] === key) delete m[me]; else { m[me] = key; S.notify(x.uid, 'reacted to your post.', 'like'); } await S.db.collection('community_posts').doc(x.id).update({ reactions: m, likes: Object.keys(m) }).catch(() => {}); }
   };
   window.CHF = S;
 
+  document.addEventListener('pointerdown', () => { if (!guardArmed) S.pushLayer('arm'); }, { capture: true, passive: true });
+  document.addEventListener('click', (e) => {
+    const pv = document.getElementById('chdb-profile-view');
+    if (pv && pv.contains(e.target)) {
+      const tx = e.target.closest('button, a, div, li')?.textContent || '';
+      if (/सेव की गई|राज्य और जिला|भाषा चुनें|पसंदीदा विषय|फ़ीडबैक/.test(tx)) S.pushLayer('submodal');
+    }
+  }, true);
   mod.onclick = (e) => { if (e.target === mod) S.closeLayer('modal'); };
   window.addEventListener('popstate', () => {
+    guardArmed = false;
     if (vw.classList.contains('open')) { S.closeLayer('viewer'); return S.pushLayer('stay'); }
     if (mod.classList.contains('open')) { S.closeLayer('modal'); return S.pushLayer('stay'); }
     if (S.isMenuOpen && S.isMenuOpen()) { S.closeLayer('drawer'); return S.pushLayer('stay'); }
+    if (S.closeNativeModal()) return S.pushLayer('stay');
+    if (S.closeNativeSaved()) return S.pushLayer('stay');
     if (S.isNativeSettingsOpen()) { S.closeLayer('native'); return S.pushLayer('stay'); }
     if (S.tab !== 'home') { S.closeLayer('tab'); return S.pushLayer('stay'); }
     if (Date.now() - lastBack < 2200) return;
@@ -396,6 +355,123 @@
   S.openModal = (h) => { sh.innerHTML = h; mod.classList.add('open'); S.lockScroll(); S.pushLayer('modal'); sh.querySelector('[data-x]')?.addEventListener('click', () => S.closeLayer('modal')); return sh; };
   S.closeModal = () => S.closeLayer('modal');
   S.openViewer = (h) => { vw.innerHTML = h; vw.classList.add('open'); S.lockScroll(); S.pushLayer('viewer'); vw.querySelector('[data-vx]')?.addEventListener('click', () => S.closeLayer('viewer')); };
+  function spawnBurst(btn, emoji) {
+    const r = btn.getBoundingClientRect(), b = document.createElement('div');
+    b.className = 'chf-burst'; b.textContent = emoji;
+    b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top - 6) + 'px';
+    document.body.appendChild(b); setTimeout(() => b.remove(), 680);
+  }
+  function attachRxPicker(btn, tray, onPick) {
+    let ht = 0, dragging = false, active = null, sx = 0, sy = 0, skipClick = false;
+    const btns = Array.from(tray.querySelectorAll('.chf-rxb'));
+    const setHov = (b) => {
+      btns.forEach((x) => x.classList.toggle('hov', x === b));
+      if (b && b !== active && navigator.vibrate) navigator.vibrate(8);
+      active = b || null;
+    };
+    const hit = (x, y) => {
+      const r = tray.getBoundingClientRect();
+      if (y < r.top - 95 || y > r.bottom + 115 || x < r.left - 24 || x > r.right + 24) return setHov(null);
+      let best = null, bd = 9999;
+      btns.forEach((b) => { const br = b.getBoundingClientRect(), d = Math.abs(x - (br.left + br.width / 2)); if (d < bd) { bd = d; best = b; } });
+      setHov(best);
+    };
+    const choose = (b) => {
+      const rk = b.dataset.rk, em = b.textContent;
+      setHov(null); tray.classList.remove('open');
+      spawnBurst(btn, em); onPick(rk);
+    };
+    btn.oncontextmenu = (e) => e.preventDefault();
+    tray.oncontextmenu = (e) => e.preventDefault();
+    btn.addEventListener('touchstart', (e) => {
+      const t0 = e.touches[0]; sx = t0 ? t0.clientX : 0; sy = t0 ? t0.clientY : 0;
+      dragging = false; active = null; clearTimeout(ht);
+      ht = setTimeout(() => {
+        dragging = true; skipClick = true;
+        document.querySelectorAll('.chf-rxbar.open').forEach((x) => { if (x !== tray) x.classList.remove('open'); });
+        tray.classList.add('open');
+        if (navigator.vibrate) navigator.vibrate(12);
+        if (t0) hit(t0.clientX, t0.clientY);
+      }, 240);
+    }, { passive: true });
+    btn.addEventListener('touchmove', (e) => {
+      const t0 = e.touches[0]; if (!t0) return;
+      if (!dragging) { if (Math.abs(t0.clientX - sx) > 12 || Math.abs(t0.clientY - sy) > 12) clearTimeout(ht); return; }
+      e.preventDefault(); hit(t0.clientX, t0.clientY);
+    }, { passive: false });
+    btn.addEventListener('touchend', (e) => {
+      clearTimeout(ht);
+      if (!dragging) return;
+      e.preventDefault(); dragging = false;
+      if (active) choose(active);
+      setTimeout(() => { skipClick = false; }, 120);
+    });
+    btn.addEventListener('touchcancel', () => { clearTimeout(ht); dragging = false; setHov(null); });
+    tray.addEventListener('touchstart', (e) => { const t0 = e.touches[0]; if (t0) hit(t0.clientX, t0.clientY); }, { passive: true });
+    tray.addEventListener('touchmove', (e) => { const t0 = e.touches[0]; if (!t0) return; e.preventDefault(); hit(t0.clientX, t0.clientY); }, { passive: false });
+    tray.addEventListener('touchend', (e) => { if (active) { e.preventDefault(); choose(active); } });
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      if (skipClick) { skipClick = false; return; }
+      tray.classList.remove('open'); spawnBurst(btn, '❤️'); onPick('love');
+    };
+    btns.forEach((b) => { b.onclick = (e) => { e.stopPropagation(); choose(b); }; });
+  }
+  document.addEventListener('click', (e) => { if (!e.target.closest('.chf-rxbar') && !e.target.closest('.chf-lk')) document.querySelectorAll('.chf-rxbar.open').forEach((b) => b.classList.remove('open')); });
+
+  function upgradeNativeFeed() {
+    if (!S.nativeFeed) return;
+    const allC = Array.from(S.nativeFeed.querySelectorAll('button, a, span, div')).filter((el) => {
+      if (el.closest('.chf-nbar') || (el.className?.toString?.() || '').includes('chf-')) return false;
+      const tx = (el.textContent || '').trim();
+      return tx.length > 2 && tx.length < 24 && /कमेंट|comment/i.test(tx) && !el.querySelector('button');
+    });
+    allC.forEach((cBtn) => {
+      let bar = cBtn.parentElement;
+      for (let i = 0; i < 3 && bar && bar !== S.nativeFeed; i++) {
+        const tx = bar.textContent || '';
+        if (/शेयर|share/i.test(tx) && /सेव|save/i.test(tx) && bar.getBoundingClientRect().height < 110) break;
+        bar = bar.parentElement;
+      }
+      if (!bar || bar === S.nativeFeed) return;
+      const shBtn = Array.from(bar.querySelectorAll('button, a, span, div')).find((el) => !el.closest('.chf-nbar') && /शेयर|share/i.test((el.textContent || '').trim()) && (el.textContent || '').trim().length < 18);
+      const svBtn = Array.from(bar.querySelectorAll('button, a, span, div')).find((el) => !el.closest('.chf-nbar') && /सेव|save/i.test((el.textContent || '').trim()) && (el.textContent || '').trim().length < 18);
+      if (!shBtn || !svBtn) return;
+      const cNum = Number(((cBtn.textContent || '').match(/\d+/) || [0])[0]) || 0;
+      const isSv = /सेव्ड|saved|✓|✅/i.test(svBtn.textContent || '') || svBtn.classList.contains('on') || svBtn.classList.contains('saved');
+      const card = bar.closest('article, .card, .news-card, [class*="card"]') || bar.parentElement;
+      if (card) card.classList.add('chf-ncard');
+      const hEl = card ? card.querySelector('h2, h3, h4, .title') : null;
+      const nid = 'n_' + (hEl ? (hEl.textContent || '').trim().slice(0, 36) : bar.offsetTop);
+      const existing = bar.querySelector(':scope > .chf-nbar');
+      if (existing) {
+        const ctS = existing.querySelector('.chf-ct span'); if (ctS) ctS.textContent = cNum || '';
+        const svB = existing.querySelector('.chf-sv'); if (svB) { svB.classList.toggle('on', isSv); svB.innerHTML = svg('save', isSv, 17); }
+        return;
+      }
+      const rxOrig = Array.from(bar.querySelectorAll('button, span, div')).find((el) => /[👍❤️😮🔥]/.test(el.textContent || '') && el !== bar && !el.contains(cBtn));
+      const baseRx = Number(((bar.textContent || '').replace(cBtn.textContent || '', '').match(/\d+/) || [0])[0]) || 0;
+      Array.from(bar.children).forEach((ch) => { if (!ch.classList.contains('chf-nbar')) ch.classList.add('chf-oh'); });
+      const nb = document.createElement('div');
+      nb.className = 'chf-acts chf-nbar';
+      const renderNB = () => {
+        const myK = S.newsRx[nid] || '', myO = RXS.find((r) => r.k === myK), cnt = baseRx + (myK ? 1 : 0);
+        const curSv = /सेव्ड|saved|✓|✅/i.test(svBtn.textContent || '') || svBtn.classList.contains('on') || svBtn.classList.contains('saved') || nb.dataset.sv === '1';
+        nb.innerHTML = `<div class="chf-rxbar">${RXS.map((r) => `<button class="chf-rxb" data-rk="${r.k}" data-lbl="${esc(rxLbl(r))}">${r.e}</button>`).join('')}</div><button class="chf-ab chf-lk ${myK ? 'on' : ''}">${myO ? `<span style="font-size:1.05rem;line-height:1">${myO.e}</span>` : svg('heart', false, 17)}<span>${cnt || ''}</span></button><button class="chf-ab chf-ct">${svg('cmt', false, 17)}<span>${cNum || ''}</span></button><button class="chf-ab chf-sh">${svg('share', false, 17)}</button><button class="chf-ab chf-sv sp ${curSv ? 'on' : ''}">${svg('save', curSv, 17)}</button>`;
+        attachRxPicker(nb.querySelector('.chf-lk'), nb.querySelector('.chf-rxbar'), (rk) => {
+          const prev = S.newsRx[nid];
+          if (prev === rk) delete S.newsRx[nid];
+          else { S.newsRx[nid] = rk; if (!prev && rxOrig) rxOrig.click(); }
+          lsS('chf_nrx_v1', S.newsRx); renderNB();
+        });
+        nb.querySelector('.chf-ct').onclick = (e) => { e.stopPropagation(); S.pushLayer('submodal'); cBtn.click(); };
+        nb.querySelector('.chf-sh').onclick = (e) => { e.stopPropagation(); shBtn.click(); };
+        nb.querySelector('.chf-sv').onclick = (e) => { e.stopPropagation(); nb.dataset.sv = curSv ? '0' : '1'; svBtn.click(); S.toast(S.t(curSv ? 'svRm' : 'svOk')); renderNB(); };
+      };
+      bar.appendChild(nb); renderNB();
+    });
+  }
+
   S.openComposer = (k = 'post', pick = false) => {
     const t = S.t;
     if (k === 'menu') {
@@ -425,7 +501,6 @@
       } catch (e) { alert(e.message); btn.disabled = false; btn.textContent = t('pubBtn'); }
     };
   };
-
   S.openStory = (x) => {
     const canDel = !x.isNews && !x.isHl && (S.isAdmin() || (S.me() && x.uid === S.me()));
     S.openViewer(`<div style="display:flex;align-items:center;gap:8px;padding:12px;background:rgba(0,0,0,.65)">${av(x.authorName, x.authorPhoto, 34)}<div style="flex:1"><b>${esc(x.authorName)}</b><div style="font-size:.72rem;opacity:.8">${x.isNews ? S.t('news') : (x.isHl ? S.t('hl') : ago(x.createdAt))}</div></div>${canDel ? '<button id="sv-d" class="chf-ib" style="background:none;color:#fff">🗑️</button>' : ''}<button data-vx class="chf-ib" style="background:none;color:#fff">✕</button></div><div style="flex:1;display:grid;place-items:center;padding:16px;text-align:center">${safeUrl(x.img) ? `<img src="${esc(safeUrl(x.img))}" style="max-width:100%;max-height:70vh;object-fit:contain;border-radius:12px"/>` : ''}<div style="font-size:1.06rem;font-weight:700;margin-top:14px;line-height:1.45">${esc(x.caption)}</div>${x.isNews ? `<button class="chf-btn" id="sv-rd" style="width:auto;margin-top:14px;padding:10px 20px">${S.t('rFull')}</button>` : ''}</div>`);
@@ -469,9 +544,9 @@
     const t = S.t, me = S.me() || ('g_' + S.getProf().name), rm = rxMap(x), myRx = rm[me] || '', rxCnt = Object.keys(rm).length;
     const myObj = RXS.find((r) => r.k === myRx), sv = S.savedIds.includes(x.id), cmts = x.comments || [], lastC = cmts[cmts.length - 1];
     const badge = x.isOfficial ? `<span class="chf-tg off">${t('off')}</span>` : `<span class="chf-tg">${x.vis === 'friends' ? t('fOnly') : t('pub')}</span>`;
-    const rxTray = `<div class="chf-rxbar">${RXS.map((r) => `<button class="chf-rxb" data-rk="${r.k}">${r.e}</button>`).join('')}</div>`;
+    const rxTray = `<div class="chf-rxbar">${RXS.map((r) => `<button class="chf-rxb" data-rk="${r.k}" data-lbl="${esc(rxLbl(r))}">${r.e}</button>`).join('')}</div>`;
     const prev = lastC ? `<div class="chf-prev">${av(lastC.author, '', 24)}<div style="flex:1;min-width:0"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>${esc(lastC.author)}</b> ${esc(lastC.text)}</div>${cmts.length > 1 ? `<div style="font-size:.71rem;color:var(--ch-mt);margin-top:2px">${t('vAll')} (${cmts.length})</div>` : ''}</div></div>` : '';
-    return `<div class="chf-card" data-pid="${esc(x.id)}"><div class="chf-chd">${av(x.authorName, x.authorPhoto, 38)}<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:.9rem">${esc(x.authorName)}${badge}</div><div style="font-size:.72rem;color:var(--ch-mt)">${esc(x.authorCity || '')} • ${esc(S.catLabel(x.category || ''))} • ${ago(x.createdAt)}</div></div><button class="chf-ib chf-mr" style="background:none">${svg('more', false, 18)}</button></div>${x.text ? `<div class="chf-txt">${esc(x.text)}</div>` : ''}${safeUrl(x.photo) ? `<img class="chf-img" src="${esc(safeUrl(x.photo))}" loading="lazy"/>` : ''}<div class="chf-acts">${rxTray}<button class="chf-ab chf-lk ${myRx ? 'on' : ''}">${myObj ? `<span style="font-size:1rem;line-height:1">${myObj.e}</span>` : svg('heart', false, 17)}<span>${rxCnt || ''}</span></button><button class="chf-ab chf-ct">${svg('cmt', false, 17)}<span>${cmts.length || ''}</span></button><button class="chf-ab chf-sh">${svg('share', false, 17)}</button><button class="chf-ab chf-sv sp ${sv ? 'on' : ''}">${svg('save', sv, 17)}</button></div>${prev}</div>`;
+    return `<div class="chf-card" data-pid="${esc(x.id)}"><div class="chf-chd">${av(x.authorName, x.authorPhoto, 38)}<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:.9rem">${esc(x.authorName)}${badge}</div><div style="font-size:.72rem;color:var(--ch-mt)">${esc(x.authorCity || '')} • ${esc(S.catLabel(x.category || ''))} • ${ago(x.createdAt)}</div></div><button class="chf-ib chf-mr" style="background:none">${svg('more', false, 18)}</button></div>${x.text ? `<div class="chf-txt">${esc(x.text)}</div>` : ''}${safeUrl(x.photo) ? `<img class="chf-img" src="${esc(safeUrl(x.photo))}" loading="lazy"/>` : ''}<div class="chf-acts">${rxTray}<button class="chf-ab chf-lk ${myRx ? 'on' : ''}">${myObj ? `<span style="font-size:1.05rem;line-height:1">${myObj.e}</span>` : svg('heart', false, 17)}<span>${rxCnt || ''}</span></button><button class="chf-ab chf-ct">${svg('cmt', false, 17)}<span>${cmts.length || ''}</span></button><button class="chf-ab chf-sh">${svg('share', false, 17)}</button><button class="chf-ab chf-sv sp ${sv ? 'on' : ''}">${svg('save', sv, 17)}</button></div>${prev}</div>`;
   };
 
   S.bindCards = (el) => {
@@ -479,21 +554,14 @@
       const id = c.dataset.pid, x = S.posts.find((z) => z.id === id); if (!x) return;
       c.querySelector('.chf-chd').onclick = (e) => { if (!e.target.closest('.chf-mr') && x.uid && x.uid !== 'guest' && S.openProfile) S.openProfile(x.uid); };
       c.querySelector('.chf-mr').onclick = (e) => { e.stopPropagation(); S.openCardMenu(x); };
-      const lk = c.querySelector('.chf-lk'), tray = c.querySelector('.chf-rxbar');
-      let ht = 0, held = false;
-      lk.oncontextmenu = (e) => e.preventDefault();
-      lk.addEventListener('pointerdown', () => { held = false; clearTimeout(ht); ht = setTimeout(() => { held = true; document.querySelectorAll('.chf-rxbar.open').forEach((b) => b.classList.remove('open')); tray.classList.add('open'); }, 320); });
-      lk.addEventListener('pointerup', () => clearTimeout(ht));
-      lk.addEventListener('pointercancel', () => clearTimeout(ht));
-      lk.onclick = () => { if (held) { held = false; return; } tray.classList.remove('open'); S.setReaction(x, 'love'); };
-      tray.querySelectorAll('.chf-rxb').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); tray.classList.remove('open'); S.setReaction(x, b.dataset.rk); }; });
+      attachRxPicker(c.querySelector('.chf-lk'), c.querySelector('.chf-rxbar'), (rk) => S.setReaction(x, rk));
       c.querySelector('.chf-ct').onclick = () => S.openComments(id);
       c.querySelector('.chf-prev')?.addEventListener('click', () => S.openComments(id));
       c.querySelector('.chf-sv').onclick = () => S.toggleSave(id);
       c.querySelector('.chf-sh').onclick = () => { const txt = (x.text || 'Charchify') + ' — Charchify'; navigator.share ? navigator.share({ title: 'Charchify', text: txt }).catch(() => {}) : window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); };
     });
   };
-  document.addEventListener('click', (e) => { if (!e.target.closest('.chf-rxbar') && !e.target.closest('.chf-lk')) document.querySelectorAll('.chf-rxbar.open').forEach((b) => b.classList.remove('open')); });
+
   function getNewsStories() {
     if (!S.nativeFeed) return [];
     const seen = new Set(), out = [];
@@ -529,11 +597,7 @@
 
   S.renderAll = () => {
     renderTop();
-    if (S.inAppSettings) {
-      shell.style.display = 'none'; topPosts.style.display = 'none'; restPosts.style.display = 'none';
-      newsHdr.style.display = 'none'; pg.classList.remove('open');
-      return;
-    }
+    if (S.inAppSettings) { shell.style.display = 'none'; topPosts.style.display = 'none'; restPosts.style.display = 'none'; newsHdr.style.display = 'none'; pg.classList.remove('open'); return; }
     const t = S.t, isH = S.tab === 'home', isN = S.tab === 'news';
     pg.style.top = (topEl.offsetHeight || 92) + 'px';
     shell.style.display = isH ? '' : 'none'; topPosts.style.display = isH ? '' : 'none';
@@ -566,6 +630,7 @@
     }
     if (S.activeCmtId && mod.classList.contains('open')) S.openComments(S.activeCmtId, true);
     if (S.onUpdate) S.onUpdate();
+    upgradeNativeFeed();
   };
 
   function hideNativeChrome() {
@@ -578,8 +643,9 @@
       const r = el.getBoundingClientRect(), tx = el.textContent || '';
       if (getComputedStyle(el).position === 'fixed' && r.bottom >= window.innerHeight - 12 && r.height >= 35 && r.height <= 95 && tx.includes('होम') && tx.includes('प्रोफ़ाइल')) {
         el.classList.add('chf-nbm');
-        S.nativeProfBtn = Array.from(el.querySelectorAll('button,a,div')).find((b) => (b.textContent || '').trim() === 'प्रोफ़ाइल');
-        S.nativeHomeBtn = Array.from(el.querySelectorAll('button,a,div')).find((b) => (b.textContent || '').trim() === 'होम');
+        const btns = Array.from(el.querySelectorAll('button, a, [role="button"]'));
+        S.nativeProfBtn = btns.find((b) => (b.textContent || '').includes('प्रोफ़ाइल')) || Array.from(el.querySelectorAll('div')).find((b) => (b.textContent || '').trim() === 'प्रोफ़ाइल');
+        S.nativeHomeBtn = btns.find((b) => (b.textContent || '').includes('होम')) || Array.from(el.querySelectorAll('div')).find((b) => (b.textContent || '').trim() === 'होम');
       }
     });
     if (S.nativeFeed && S.nativeFeed.parentNode) {
@@ -593,7 +659,7 @@
 
   function init() {
     document.body.setAttribute('data-theme', S.theme);
-    try { history.replaceState({ chfBase: 1 }, ''); S.pushLayer('guard'); } catch (e) {}
+    try { history.replaceState({ chfBase: 1 }, ''); } catch (e) {}
     S.nativeFeed = document.querySelector('#feed, #newsList, .feed, main');
     document.body.insertBefore(topEl, document.body.firstChild);
     document.body.setAttribute('data-chf', 'home');
@@ -601,14 +667,25 @@
       S.nativeFeed.parentNode.insertBefore(shell, S.nativeFeed);
       S.nativeFeed.parentNode.insertBefore(topPosts, S.nativeFeed);
       S.nativeFeed.parentNode.insertBefore(newsHdr, S.nativeFeed);
-      S.nativeFeed.nextSibling ? S.nativeFeed.parentNode.insertBefore(restPosts, S.nativeFeed.nextSibling) : S.nativeFeed.parentNode.appendChild(restPosts);
+      
+        S.nativeFeed.nextSibling ? S.nativeFeed.parentNode.insertBefore(restPosts, S.nativeFeed.nextSibling) : S.nativeFeed.parentNode.appendChild(restPosts);
+      if (window.MutationObserver) {
+        let upT = 0;
+        new MutationObserver(() => { clearTimeout(upT); upT = setTimeout(upgradeNativeFeed, 80); }).observe(S.nativeFeed, { childList: true, subtree: true });
+      }
     } else document.body.append(shell, topPosts, restPosts);
+    if (window.MutationObserver) {
+      new MutationObserver(() => {
+        const dt = document.body.getAttribute('data-theme');
+        if (dt && ['light', 'dark', 'sepia'].includes(dt) && dt !== S.theme) { S.theme = dt; localStorage.setItem('chf_theme', dt); }
+      }).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+    }
     topEl.querySelector('#chf-mn').onclick = () => S.openMenu && S.openMenu();
     topEl.querySelector('#chf-lg').onclick = () => S.setTab('home');
     topEl.querySelector('#chf-cr').onclick = () => S.openComposer('menu');
     topEl.querySelector('#chf-sr').onclick = () => S.openSearch && S.openSearch();
     topEl.querySelectorAll('.chf-nt').forEach((b) => { b.onclick = () => S.setTab(b.dataset.t); });
-    hideNativeChrome(); S.renderAll(); setTimeout(() => { hideNativeChrome(); S.renderAll(); }, 900);
+    hideNativeChrome(); S.renderAll(); setTimeout(() => { hideNativeChrome(); upgradeNativeFeed(); }, 900);
     try {
       if (window.firebase && firebase.apps && firebase.apps.length) {
         S.auth = firebase.auth(); S.db = firebase.firestore();
