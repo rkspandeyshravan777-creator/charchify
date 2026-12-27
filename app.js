@@ -1,15 +1,30 @@
 (function(){
-  const ADM_PIN="1234";
-  const K="charchify_app_v6",$=id=>document.getElementById(id);
+  const firebaseConfig={
+    apiKey:"AIzaSyBbJSIHM5YPHfAK5_LPY92QYlyp2pfqBhA",
+    authDomain:"charchify-5258c.firebaseapp.com",
+    projectId:"charchify-5258c",
+    storageBucket:"charchify-5258c.firebasestorage.app",
+    messagingSenderId:"578882043801",
+    appId:"1:578882043801:web:4ff1423c55828f82f11d08"
+  };
+  let db=null,auth=null,admUser=null;
+  try{
+    if(window.firebase){
+      if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+      db=firebase.firestore();
+      auth=firebase.auth();
+    }
+  }catch(e){}
+  const COL="charchify_news",K="charchify_app_v7",$=id=>document.getElementById(id);
   const esc=v=>String(v||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const EM=[["like","👍"],["heart","❤️"],["laugh","😂"],["wow","😮"],["sad","😢"],["angry","😡"],["pray","🙏"]];
   const PAL={LOCAL:["#14532D","#3F6212"],NATIONAL:["#1E3A8A","#2563EB"],POLITICS:["#78350F","#D97706"],WORLD:["#4C1D95","#7C3AED"],TOP:["#7F1D1D","#C81E1E"]};
   const DEF=()=>({posts:(window.CHARCHIFY_NEWS||[]).slice(),saved:["n1"],hist:[],rx:{n1:{like:28,heart:18,wow:8},n2:{like:20,heart:12}},cm:{},name:"पाठक",theme:"light",snd:true,fs:1.06});
   let st;
   try{st=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)||"{}"));if(!st.posts?.length)st.posts=(window.CHARCHIFY_NEWS||[]).slice();}catch(e){st=DEF();}
-  let aCat="TOP",aTag="",qStr="",sTab="saved",openPick="",openCmt="",pendingImg="",ac=null,lpT=null,lpDone=false,sx=0,admOk=false,vTap=0,vTm=null;
-  const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st));}catch(e){tst("स्टोरेज भर गया, पुरानी फ़ोटो खबर हटाएं");}};
-  const tst=m=>{const t=$("toast");if(!t)return;t.textContent=m;t.classList.remove("hid");clearTimeout(tst.t);tst.t=setTimeout(()=>t.classList.add("hid"),2000);};
+  let aCat="TOP",aTag="",qStr="",sTab="saved",openPick="",openCmt="",pendingImg="",ac=null,lpT=null,lpDone=false,sx=0,vTap=0,vTm=null,admOpen=false;
+  const sv=()=>{try{localStorage.setItem(K,JSON.stringify({saved:st.saved,hist:st.hist,rx:st.rx,cm:st.cm,name:st.name,theme:st.theme,snd:st.snd,fs:st.fs}));}catch(e){}};
+  const tst=m=>{const t=$("toast");if(!t)return;t.textContent=m;t.classList.remove("hid");clearTimeout(tst.t);tst.t=setTimeout(()=>t.classList.add("hid"),2400);};
   const unlockAudio=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!ac)ac=new C();if(ac.state==="suspended")ac.resume();return ac;}catch(e){return null;}};
   const vib=pat=>{try{if(navigator.vibrate)navigator.vibrate(pat);}catch(e){}};
   const playTick=(freq,delay,vol)=>{if(!st.snd)return;const ctx=unlockAudio();if(!ctx)return;try{const t=ctx.currentTime+(delay||0),o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*0.35,t+0.028);g.gain.setValueAtTime(vol||0.28,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.032);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.035);}catch(e){}};
@@ -18,6 +33,11 @@
   const burst3D=(em,x,y)=>{for(let i=0;i<7;i++){const s=document.createElement("span");s.className="rx-fly";s.textContent=em;s.style.left=(x||window.innerWidth/2)+"px";s.style.top=(y||window.innerHeight/2)+"px";s.style.setProperty("--dx",Math.round((Math.random()-.5)*140)+"px");s.style.setProperty("--dr",Math.round((Math.random()-.5)*52)+"deg");s.style.animationDelay=(i*0.045)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}};
   const cover=(p,big)=>{if(p.img)return `<img src="${esc(p.img)}" alt="" onerror="this.remove()"/>`;const [c1,c2]=PAL[p.cat]||PAL.TOP;return `<svg viewBox="0 0 ${big?640:200} ${big?360:130}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_${esc(p.id)}_${big?1:0}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g_${esc(p.id)}_${big?1:0})"/><circle cx="85%" cy="22%" r="${big?120:42}" fill="#fff" opacity=".12"/><text x="50%" y="55%" text-anchor="middle" font-size="${big?78:38}">${esc(p.e||"📰")}</text></svg>`;};
   const openSB=show=>{const sb=$("sb"),bg=$("sbBg");if(!sb||!bg)return;sb.classList.toggle("open",show);bg.classList.toggle("hid",!show);sb.setAttribute("aria-hidden",show?"false":"true");if(show)vib(10);};
+  const updateAdmUI=()=>{
+    if($("admLoginBox"))$("admLoginBox").classList.toggle("hid",!!admUser);
+    if($("admPanelBox"))$("admPanelBox").classList.toggle("hid",!admUser);
+    if(admUser)renderAdm();
+  };
   const applyPrefs=()=>{
     document.body.setAttribute("data-theme",st.theme||"light");
     document.documentElement.style.setProperty("--fs",String(st.fs||1.06));
@@ -63,11 +83,11 @@
   };
   const renderAdm=()=>{if($("alist"))$("alist").innerHTML=st.posts.map(p=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:9px;background:var(--soft);border-radius:10px;margin-bottom:8px"><span>${esc(p.t)}</span><button class="hb" data-a="del" data-id="${esc(p.id)}">डिलीट</button></div>`).join("");};
   const go=tab=>{
-    if(tab==="admin"&&!admOk)return tst("एडमिन लॉक है!");
+    if(tab==="admin"&&!admOpen&&!admUser)return;
     ["home","saved","admin","profile"].forEach(t=>{if($("v-"+t))$("v-"+t).classList.toggle("hid",t!==tab);});
     document.querySelectorAll(".nbtn").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
     if(tab==="saved")renderSH();
-    if(tab==="admin")renderAdm();
+    if(tab==="admin")updateAdmUI();
     window.scrollTo({top:0,behavior:"smooth"});
   };
   const openR=id=>{
@@ -78,6 +98,17 @@
     $("rCon").innerHTML=`${im}<h2 style="margin:0 0 8px">${esc(p.t)}</h2><div style="font-size:.78rem;color:var(--muted);margin-bottom:10px">${esc(p.by||"डेस्क")} • ${esc(p.loc||"बलरामपुर")} • ${esc(p.tm||"ताज़ा")}</div><button class="hb" data-a="speak" data-id="${esc(p.id)}" style="background:var(--brand);color:#fff;border:none;margin-bottom:12px">🔊 खबर सुनें</button><p style="font-weight:600;line-height:1.6">${esc(p.s)}</p>${pts?`<ul style="background:var(--soft);padding:10px 10px 10px 26px;border-radius:10px;line-height:1.6">${pts}</ul>`:""}${body.map(x=>`<p style="line-height:1.7;color:var(--body)">${esc(x)}</p>`).join("")}`;
     $("rMod").classList.remove("hid");
   };
+  const syncDoc=(id,data)=>{if(db&&String(id).startsWith("live_"))db.collection(COL).doc(id).update(data).catch(()=>{});};
+  if(auth){auth.onAuthStateChanged(u=>{admUser=u;updateAdmUI();});}
+  if(db){
+    db.collection(COL).orderBy("ts","desc").onSnapshot(snap=>{
+      const live=[];
+      snap.forEach(d=>{const x=d.data();x.id=d.id;live.push(x);if(x.rx)st.rx[d.id]=x.rx;if(x.cm)st.cm[d.id]=x.cm;});
+      const base=(window.CHARCHIFY_NEWS||[]).slice();
+      st.posts=live.length?live.concat(base):base;
+      applyPrefs();renderFeed();if(admUser)renderAdm();
+    },()=>{});
+  }
   document.addEventListener("pointerdown",e=>{
     unlockAudio();
     const b=e.target.closest(".fb-left[data-a='pick']");if(!b)return;
@@ -89,15 +120,9 @@
   if($("sb")){$("sb").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});$("sb").addEventListener("touchend",e=>{if(sx-e.changedTouches[0].clientX>55)openSB(false);},{passive:true});}
   if($("sbVer"))$("sbVer").onclick=()=>{
     vTap++;clearTimeout(vTm);vTm=setTimeout(()=>{vTap=0;},2200);
-    if(vTap>=5){
-      vTap=0;vib([15,30,15]);
-      const pin=prompt("🔐 एडमिन PIN डालें:");
-      if(pin===null)return;
-      if(pin.trim()===ADM_PIN){admOk=true;openSB(false);hapticPop();tst("एडमिन अनलॉक हो गया!");go("admin");}
-      else{vib([40,30,40]);tst("गलत PIN!");}
-    }
+    if(vTap>=5){vTap=0;admOpen=true;vib([15,30,15]);openSB(false);go("admin");}
   };
-  if($("alock"))$("alock").onclick=()=>{admOk=false;go("home");tst("एडमिन लॉक हो गया!");};
+  if($("alock"))$("alock").onclick=()=>{if(auth)auth.signOut();admOpen=false;go("home");tst("लॉगआउट हो गया!");};
   document.addEventListener("click",e=>{
     unlockAudio();
     if(openPick&&!e.target.closest(".rx-dock")&&!e.target.closest(".fb-left")){openPick="";renderFeed();}
@@ -119,21 +144,41 @@
     const a=e.target.closest("[data-a]");if(!a)return;
     const acn=a.dataset.a,id=a.dataset.id;
     if(acn==="read")openR(id);
-    else if(acn==="pick"){if(lpDone){lpDone=false;return;}const r=rxOf(id);r.like=(r.like||0)+1;sv();hapticPop();const rc=a.getBoundingClientRect();burst3D("👍",rc.left+20,rc.top);renderFeed();}
-    else if(acn==="rx"){const k=a.dataset.k||"like",em=a.dataset.em||"👍",r=rxOf(id);r[k]=(r[k]||0)+1;openPick="";sv();hapticPop();const rc=a.getBoundingClientRect();burst3D(em,rc.left+14,rc.top);renderFeed();}
+    else if(acn==="pick"){if(lpDone){lpDone=false;return;}const r=rxOf(id);r.like=(r.like||0)+1;sv();syncDoc(id,{rx:r});hapticPop();const rc=a.getBoundingClientRect();burst3D("👍",rc.left+20,rc.top);renderFeed();}
+    else if(acn==="rx"){const k=a.dataset.k||"like",em=a.dataset.em||"👍",r=rxOf(id);r[k]=(r[k]||0)+1;openPick="";sv();syncDoc(id,{rx:r});hapticPop();const rc=a.getBoundingClientRect();burst3D(em,rc.left+14,rc.top);renderFeed();}
     else if(acn==="cmt"){openCmt=openCmt===id?"":id;renderFeed();const inp=document.querySelector(`form[data-cf="${id}"] input`);if(inp)inp.focus();}
     else if(acn==="share"){const p=st.posts.find(x=>x.id===id);const txt=(p?p.t+"\n":"")+location.href;if(navigator.share)navigator.share({text:txt,url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>tst("लिंक कॉपी हो गया!")).catch(()=>{});}
     else if(acn==="save"){const i=st.saved.indexOf(id);if(i>=0){st.saved.splice(i,1);tst("सेव से हटाया");}else{st.saved.unshift(id);hapticPop();tst("खबर सेव हुई!");}sv();renderFeed();}
     else if(acn==="unsave"){st.saved=st.saved.filter(x=>x!==id);sv();renderSH();renderFeed();}
-    else if(acn==="del"){if(!admOk)return;st.posts=st.posts.filter(x=>x!==id);sv();renderAdm();renderFeed();tst("खबर हटाई गई");}
+    else if(acn==="del"){
+      if(!admUser)return;
+      if(db&&String(id).startsWith("live_")){db.collection(COL).doc(id).delete().then(()=>tst("लाइव खबर डिलीट हुई")).catch(()=>tst("डिलीट नहीं हो सका"));}
+      else{st.posts=st.posts.filter(x=>x.id!==id);renderAdm();renderFeed();tst("खबर हटाई गई");}
+    }
     else if(acn==="speak"){const p=st.posts.find(x=>x.id===id);if(p&&"speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p.t+"। "+p.s);u.lang="hi-IN";window.speechSynthesis.speak(u);tst("ऑडियो शुरू हुआ...");}}
   });
   const resetImg=()=>{pendingImg="";if($("aimg"))$("aimg").value="";if($("apwrap"))$("apwrap").classList.add("hid");if($("aprev"))$("aprev").src="";};
   if($("aimg"))$("aimg").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const max=720,sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);pendingImg=c.toDataURL("image/jpeg",0.72);if($("aprev"))$("aprev").src=pendingImg;if($("apwrap"))$("apwrap").classList.remove("hid");tst("फ़ोटो तैयार है!");};im.src=rd.result;};rd.readAsDataURL(f);};
   if($("aclr"))$("aclr").onclick=resetImg;
   document.addEventListener("submit",e=>{
-    const cf=e.target.closest("[data-cf]");if(cf){e.preventDefault();const inp=cf.querySelector("input"),v=inp.value.trim();if(!v)return;(st.cm[cf.dataset.cf]=st.cm[cf.dataset.cf]||[]).push({u:st.name||"पाठक",x:v});sv();hapticPop();tst("कमेंट जुड़ गया!");return renderFeed();}
-    if(e.target.id==="aform"){e.preventDefault();if(!admOk)return tst("एडमिन लॉक है!");const t=$("at").value.trim(),s=$("as").value.trim();if(!t||!s)return;st.posts.unshift({id:"n"+Date.now(),cat:$("ac").value,tags:[$("ag").value],t,s,b:$("ab").value.trim()||s,pts:[],by:"एडमिन डेस्क",loc:"बलरामपुर",tm:"अभी-अभी",e:"📰",img:pendingImg});sv();e.target.reset();resetImg();applyPrefs();renderFeed();renderAdm();tst("नई खबर प्रकाशित!");go("home");}
+    const cf=e.target.closest("[data-cf]");
+    if(cf){e.preventDefault();const inp=cf.querySelector("input"),v=inp.value.trim();if(!v)return;const arr=(st.cm[cf.dataset.cf]=st.cm[cf.dataset.cf]||[]);arr.push({u:st.name||"पाठक",x:v});sv();syncDoc(cf.dataset.cf,{cm:arr});hapticPop();tst("कमेंट जुड़ गया!");return renderFeed();}
+    if(e.target.id==="lform"){
+      e.preventDefault();if(!auth)return tst("Firebase लोड नहीं हुआ");
+      auth.signInWithEmailAndPassword($("lemail").value.trim(),$("lpass").value).then(()=>{hapticPop();tst("एडमिन लॉगिन सफल!");e.target.reset();}).catch(()=>tst("ईमेल या पासवर्ड गलत है!"));
+      return;
+    }
+    if(e.target.id==="aform"){
+      e.preventDefault();if(!admUser||!db)return tst("पहले एडमिन लॉगिन करें!");
+      const t=$("at").value.trim(),s=$("as").value.trim();if(!t||!s)return;
+      const btn=$("pubBtn");if(btn)btn.textContent="प्रकाशित हो रहा है...";
+      const id="live_"+Date.now(),dt=new Date().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"});
+      const post={id,ts:Date.now(),cat:$("ac").value,tags:[$("ag").value],t,s,b:$("ab").value.trim()||s,pts:[],by:"एडमिन डेस्क",loc:"बलरामपुर",tm:"आज, "+dt,e:"📰",img:pendingImg,rx:{like:1,heart:0,laugh:0,wow:0,sad:0,angry:0,pray:0},cm:[]};
+      db.collection(COL).doc(id).set(post).then(()=>{
+        e.target.reset();resetImg();if(btn)btn.textContent="लाइव प्रकाशित करें";
+        hapticPop();tst("खबर सभी के लिए लाइव हो गई!");go("home");
+      }).catch(()=>{if(btn)btn.textContent="लाइव प्रकाशित करें";tst("सेव नहीं हुई — Firestore Rules चेक करें");});
+    }
   });
   if($("mbtn"))$("mbtn").onclick=()=>openSB(true);
   if($("sbCls"))$("sbCls").onclick=()=>openSB(false);
@@ -146,6 +191,4 @@
   if($("sname"))$("sname").onclick=()=>{st.name=$("uname").value.trim()||"पाठक";sv();applyPrefs();tst("नाम सेव हुआ!");};
   if($("sndbtn"))$("sndbtn").onclick=()=>{st.snd=!st.snd;sv();applyPrefs();};
   if($("rstbtn"))$("rstbtn").onclick=()=>{if(confirm("लोकल डेटा रीसेट करें?")){localStorage.removeItem(K);st=DEF();applyPrefs();renderFeed();tst("रीसेट हो गया");}};
-  if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-  applyPrefs();renderFeed();
-})();
+  if("serviceWorker"in navigator)window.addEve
