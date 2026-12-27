@@ -13,7 +13,10 @@
 <body data-theme="light">
 <header class="hdr">
   <div class="mast">
-    <div class="brand" id="brand"><div class="logo">च</div><div><div class="bt">Charchi<span>fy</span></div><div class="bs">News. Views. Conversations.</div></div></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="hb" id="mbtn" aria-label="मेन्यू" style="font-size:1.15rem">☰</button>
+      <div class="brand" id="brand"><div class="logo">च</div><div><div class="bt">Charchi<span>fy</span></div><div class="bs">News. Views. Conversations.</div></div></div>
+    </div>
     <div class="acts"><button class="hb" id="fm">A-</button><button class="hb" id="fp">A+</button></div>
   </div>
   <div class="tkw"><span class="tkl">LIVE</span><div class="tkt"><span class="tkm" id="tk">Charchify लाइव</span></div></div>
@@ -30,10 +33,52 @@
 <section id="v-admin" class="hid"><main><div class="pnl"><h3>नई खबर जोड़ें</h3><form id="aform"><input id="at" required placeholder="हेडलाइन *" style="width:100%;padding:9px;margin-bottom:8px;border-radius:9px;border:1px solid var(--line)"/><textarea id="as" required placeholder="संक्षिप्त विवरण *" style="width:100%;padding:9px;margin-bottom:8px;border-radius:9px;border:1px solid var(--line)"></textarea><textarea id="ab" placeholder="पूरी खबर" style="width:100%;padding:9px;margin-bottom:8px;border-radius:9px;border:1px solid var(--line)"></textarea><label for="aimg" class="upbtn">📷 गैलरी से फ़ोटो चुनें</label><input id="aimg" type="file" accept="image/*" class="hid"/><div id="apwrap" class="hid" style="position:relative;margin-bottom:8px"><img id="aprev" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;display:block"/><button type="button" id="aclr" class="hb" style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.72);color:#fff;border:none">×</button></div><div style="display:flex;gap:8px;margin-bottom:8px"><select id="ac" style="flex:1;padding:8px"><option>LOCAL</option><option>TOP</option><option>NATIONAL</option><option>POLITICS</option><option>WORLD</option></select><select id="ag" style="flex:1;padding:8px"><option>#ब्रेकिंग</option><option>#कृषि</option><option>#व्यापार</option><option>#स्वास्थ्य</option><option>#चर्चा</option></select></div><button class="hb" type="submit" style="background:var(--brand);color:#fff;border:none;width:100%;height:40px">प्रकाशित करें</button></form></div><div class="pnl"><h3>प्रकाशित खबरें</h3><div id="alist"></div></div></main></section>
 <section id="v-profile" class="hid"><main><div class="pnl"><h3 id="pnm" style="margin:0 0 8px">पाठक</h3><div style="display:flex;gap:6px;margin-bottom:10px"><input id="uname" placeholder="नाम" style="flex:1;padding:8px;border-radius:9px;border:1px solid var(--line)"/><button class="hb" id="sname" type="button" style="background:var(--brand);color:#fff;border:none;padding:0 12px">सेव</button></div><div style="display:flex;gap:6px;margin-bottom:10px"><button class="cat" data-th="light">लाइट</button><button class="cat" data-th="sepia">सेपिया</button><button class="cat" data-th="dark">डार्क</button></div><button class="hb" id="sndbtn" type="button" style="width:100%;height:38px;margin-bottom:8px">🔊 इमोजी आवाज़: चालू</button><button class="hb" id="rstbtn" type="button" style="width:100%;height:38px">डेटा रीसेट</button></div></main></section>
 <nav class="bnav"><div class="ni"><button class="nbtn on" data-t="home">🏠<span>होम</span></button><button class="nbtn" data-t="saved">🔖<span>सेव</span></button><button class="nbtn" data-t="admin">🛡️<span>एडमिन</span></button><button class="nbtn" data-t="profile">👤<span>प्रोफ़ाइल</span></button></div></nav>
+<div id="sbBg" class="sb-bg hid"></div>
+<aside id="sb" class="sb" aria-hidden="true">
+  <div class="sb-sc">
+    <div class="sb-prof">
+      <div class="sb-av">👤</div>
+      <div><div class="sb-nm" id="sbNm">पाठक</div><div class="sb-sub">अपनी खबरें और पसंद सेव रखें</div></div>
+      <button class="sb-x" id="sbCls" aria-label="बंद करें">×</button>
+    </div>
+    <button class="sb-cta" data-sb="profile">प्रोफ़ाइल / सेटिंग्स →</button>
+    <div class="sb-card">
+      <div class="sb-hd">सेक्शन</div>
+      <button class="sb-it" data-sc="TOP"><span>🔥</span>प्रमुख खबरें</button>
+      <button class="sb-it" data-sc="LOCAL"><span>📍</span>बलरामपुर (लोकल)</button>
+      <button class="sb-it" data-sc="NATIONAL"><span>🇮🇳</span>देश</button>
+      <button class="sb-it" data-sc="POLITICS"><span>🏛️</span>राजनीति</button>
+      <button class="sb-it" data-sc="WORLD"><span>🌍</span>दुनिया</button>
+      <button class="sb-it" data-sg="#ब्रेकिंग"><span>⚡</span>ब्रेकिंग न्यूज़</button>
+      <button class="sb-it" data-sg="#कृषि"><span>🌾</span>कृषि व किसान</button>
+      <button class="sb-it" data-sg="#व्यापार"><span>💼</span>व्यापार व बाज़ार</button>
+      <button class="sb-it" data-sg="#स्वास्थ्य"><span>🩺</span>स्वास्थ्य व जीवन</button>
+      <button class="sb-it" data-sg="#चर्चा"><span>💬</span>आज की चर्चा</button>
+    </div>
+    <div class="sb-card">
+      <div class="sb-hd">आपके शॉर्टकट</div>
+      <button class="sb-it" data-sb="saved"><span>🔖</span>सेव की गई खबरें</button>
+      <button class="sb-it" data-sb="history"><span>🕒</span>पढ़ी हुई हिस्ट्री</button>
+      <button class="sb-it" data-sb="admin"><span>🛡️</span>एडमिन — नई खबर डालें</button>
+    </div>
+    <div class="sb-card">
+      <details class="sb-abt">
+        <summary>Charchify के बारे में</summary>
+        <p>Charchify — बलरामपुर, उत्तर प्रदेश, देश और दुनिया की ताज़ा खबरें, विचार और खुली चर्चा का आधुनिक मंच।</p>
+      </details>
+    </div>
+    <div class="sb-ver">Version 2.0 • Charchify</div>
+  </div>
+  <div class="sb-ft">
+    <button class="sb-talk" data-sb="talk">💬 हमसे जुड़ें</button>
+    <button class="sb-ico" data-sb="search" title="खोजें">🔍</button>
+    <button class="sb-ico" data-sb="theme" title="थीम बदलें">🌗</button>
+    <button class="sb-ico" data-sb="profile" title="सेटिंग्स">⚙️</button>
+  </div>
+</aside>
 <div class="hid" id="rMod" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;display:grid;place-items:center;padding:14px"><div class="pnl" style="position:relative;width:100%;max-width:600px;max-height:85vh;overflow-y:auto"><button class="hb" id="rCls" style="position:sticky;top:0;float:right">×</button><div id="rCon"></div></div></div>
 <div class="hid" id="toast" style="position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:99px;z-index:150;font-size:.82rem"></div>
 <script src="./news.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>
-
