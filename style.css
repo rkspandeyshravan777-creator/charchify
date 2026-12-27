@@ -137,3 +137,37 @@ main{padding:6px 12px 20px}
   font-size:.76rem;font-weight:700;cursor:pointer;
 }
 .nbtn.on{color:var(--brand);font-weight:800}
+.upbtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:11px;margin-bottom:8px;border-radius:11px;border:1.5px dashed var(--brand);
+  background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:.92rem;cursor:pointer;
+}
+.fb-bar{position:relative}
+.fb-left{user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.rx-dock{
+  position:absolute;left:0;bottom:100%;margin-bottom:8px;z-index:50;
+  display:flex;align-items:center;gap:5px;padding:7px 10px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 14px 28px rgba(15,23,42,.28),0 4px 0 var(--line);
+  animation:dockIn .22s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes dockIn{from{opacity:0;transform:translateY(14px) scale(.75)}to{opacity:1;transform:translateY(0) scale(1)}}
+.rx-dock button{
+  border:none;background:transparent;font-size:1.55rem;line-height:1;
+  padding:4px;cursor:pointer;border-radius:50%;
+  filter:drop-shadow(0 4px 4px rgba(0,0,0,.22));
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1);
+  animation:emPop .34s cubic-bezier(.34,1.56,.64,1) both;
+}
+.rx-dock button:active{transform:scale(1.45) translateY(-8px) rotate(-8deg)}
+@keyframes emPop{0%{transform:scale(0) translateY(12px)}70%{transform:scale(1.22) translateY(-5px)}100%{transform:scale(1) translateY(0)}}
+.rx-fly{
+  position:fixed;z-index:200;pointer-events:none;font-size:1.95rem;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));
+  animation:rxFly 1.05s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes rxFly{
+  0%{opacity:1;transform:translate(-50%,0) scale(.55) rotate(0deg)}
+  40%{opacity:1;transform:translate(calc(-50% + var(--dx)),-72px) scale(1.45) rotate(var(--dr))}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-160px) scale(.9) rotate(calc(var(--dr)*1.6))}
+}
