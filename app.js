@@ -32,7 +32,8 @@
   const hapticPop=()=>{vib(20);if(!st.snd)return;const ctx=unlockAudio();if(!ctx)return;try{const t=ctx.currentTime;playTick(1450,0,0.26);const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(520,t+0.01);o.frequency.exponentialRampToValueAtTime(1180,t+0.075);g.gain.setValueAtTime(0.22,t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+0.09);o.connect(g);g.connect(ctx.destination);o.start(t+0.01);o.stop(t+0.095);}catch(e){}};
   const burst3D=(em,x,y)=>{for(let i=0;i<7;i++){const s=document.createElement("span");s.className="rx-fly";s.textContent=em;s.style.left=(x||window.innerWidth/2)+"px";s.style.top=(y||window.innerHeight/2)+"px";s.style.setProperty("--dx",Math.round((Math.random()-.5)*140)+"px");s.style.setProperty("--dr",Math.round((Math.random()-.5)*52)+"deg");s.style.animationDelay=(i*0.045)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}};
   const cover=(p,big)=>{if(p.img)return `<img src="${esc(p.img)}" alt="" onerror="this.remove()"/>`;const [c1,c2]=PAL[p.cat]||PAL.TOP;return `<svg viewBox="0 0 ${big?640:200} ${big?360:130}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_${esc(p.id)}_${big?1:0}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g_${esc(p.id)}_${big?1:0})"/><circle cx="85%" cy="22%" r="${big?120:42}" fill="#fff" opacity=".12"/><text x="50%" y="55%" text-anchor="middle" font-size="${big?78:38}">${esc(p.e||"📰")}</text></svg>`;};
-  const openSB=show=>{const sb=$("sb"),bg=$("sbBg");if(!sb||!bg)return;sb.classList.toggle("open",show);bg.classList.toggle("hid",!show);sb.setAttribute("aria-hidden",show?"false":"true");if(show)vib(10);};
+  const openSB=show=>{const sb=$("sb"),bg=$("sbBg");if(!sb||!bg)return;sb.classList.toggle("open",show);bg.classList.toggle("hid",!show);sb.setAttribute("aria-hidden",show?"false":"true");if(show){vib(10);if(!(history.state&&history.state.sb))history.pushState({sb:true},"");}};
+  const closeR=fromPop=>{if("speechSynthesis"in window)window.speechSynthesis.cancel();const rm=$("rMod");if(rm&&!rm.classList.contains("hid")){rm.classList.add("hid");if(!fromPop&&history.state&&history.state.rMod)history.back();}};
   const updateAdmUI=()=>{
     if($("admLoginBox"))$("admLoginBox").classList.toggle("hid",!!admUser);
     if($("admPanelBox"))$("admPanelBox").classList.toggle("hid",!admUser);
@@ -97,6 +98,7 @@
     const im=p.img?`<img src="${esc(p.img)}" style="width:100%;border-radius:12px;margin-bottom:12px;max-height:260px;object-fit:cover"/>`:"";
     $("rCon").innerHTML=`${im}<h2 style="margin:0 0 8px">${esc(p.t)}</h2><div style="font-size:.78rem;color:var(--muted);margin-bottom:10px">${esc(p.by||"डेस्क")} • ${esc(p.loc||"बलरामपुर")} • ${esc(p.tm||"ताज़ा")}</div><button class="hb" data-a="speak" data-id="${esc(p.id)}" style="background:var(--brand);color:#fff;border:none;margin-bottom:12px">🔊 खबर सुनें</button><p style="font-weight:600;line-height:1.6">${esc(p.s)}</p>${pts?`<ul style="background:var(--soft);padding:10px 10px 10px 26px;border-radius:10px;line-height:1.6">${pts}</ul>`:""}${body.map(x=>`<p style="line-height:1.7;color:var(--body)">${esc(x)}</p>`).join("")}`;
     $("rMod").classList.remove("hid");
+    if(!(history.state&&history.state.rMod))history.pushState({rMod:true},"");
   };
   const syncDoc=(id,data)=>{if(db&&String(id).startsWith("live_"))db.collection(COL).doc(id).update(data).catch(()=>{});};
   if(auth){auth.onAuthStateChanged(u=>{admUser=u;updateAdmUI();});}
@@ -129,7 +131,7 @@
     const sc=e.target.closest("[data-sc]");if(sc){aCat=sc.dataset.sc;aTag="";document.querySelectorAll(".cat[data-c]").forEach(x=>x.classList.toggle("on",x.dataset.c===aCat));document.querySelectorAll(".tag").forEach(x=>x.classList.remove("on"));go("home");renderFeed();return openSB(false);}
     const sg=e.target.closest("[data-sg]");if(sg){aCat="TOP";aTag=sg.dataset.sg;document.querySelectorAll(".cat[data-c]").forEach(x=>x.classList.toggle("on",x.dataset.c==="TOP"));document.querySelectorAll(".tag").forEach(x=>x.classList.toggle("on",x.dataset.g===aTag));go("home");renderFeed();return openSB(false);}
     const sba=e.target.closest("[data-sb]");if(sba){
-      const v=sba.dataset.sb;openSB(false);
+      const v=sba.dataset.sb;if(v!=="theme")openSB(false);
       if(v==="profile")return go(v);
       if(v==="saved"||v==="history"){sTab=v;go("saved");$("slist").classList.toggle("hid",v!=="saved");$("hlist").classList.toggle("hid",v!=="history");$("ssb").classList.toggle("on",v==="saved");$("hsb").classList.toggle("on",v==="history");return;}
       if(v==="search"){go("home");setTimeout(()=>{if($("q"))$("q").focus();},250);return;}
@@ -187,11 +189,15 @@
   if($("fm"))$("fm").onclick=()=>{st.fs=Math.max(.9,+(st.fs-.08).toFixed(2));sv();applyPrefs();};
   if($("fp"))$("fp").onclick=()=>{st.fs=Math.min(1.35,+(st.fs+.08).toFixed(2));sv();applyPrefs();};
   if($("q"))$("q").oninput=()=>{qStr=$("q").value;renderFeed();};
-  if($("rCls"))$("rCls").onclick=()=>{if("speechSynthesis"in window)window.speechSynthesis.cancel();$("rMod").classList.add("hid");};
+  if($("rCls"))$("rCls").onclick=()=>closeR(false);
+  window.addEventListener("popstate",()=>{
+    const rm=$("rMod"),sb=$("sb");
+    if(rm&&!rm.classList.contains("hid")){closeR(true);return;}
+    if(sb&&sb.classList.contains("open")){openSB(false);return;}
+  });
   if($("sname"))$("sname").onclick=()=>{st.name=$("uname").value.trim()||"पाठक";sv();applyPrefs();tst("नाम सेव हुआ!");};
   if($("sndbtn"))$("sndbtn").onclick=()=>{st.snd=!st.snd;sv();applyPrefs();};
   if($("rstbtn"))$("rstbtn").onclick=()=>{if(confirm("लोकल डेटा रीसेट करें?")){localStorage.removeItem(K);st=DEF();applyPrefs();renderFeed();tst("रीसेट हो गया");}};
   if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
   applyPrefs();renderFeed();
 })();
-
