@@ -9,7 +9,51 @@
   let aCat="TOP",aTag="",qStr="",sTab="saved",openPick="",openCmt="",pendingImg="",ac=null,lpT=null,lpDone=false;
   const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st));}catch(e){tst("स्टोरेज भर गया, पुरानी फ़ोटो खबर हटाएं");}};
   const tst=m=>{const t=$("toast");if(!t)return;t.textContent=m;t.classList.remove("hid");clearTimeout(tst.t);tst.t=setTimeout(()=>t.classList.add("hid"),2000);};
-  const beep=(f1,f2)=>{if(!st.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type="triangle";o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+.14);g.gain.setValueAtTime(.11,n);g.gain.exponentialRampToValueAtTime(.001,n+.16);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.17);}catch(e){}};
+  const unlockAudio=()=>{
+    try{
+      const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+      if(!ac)ac=new C();
+      if(ac.state==="suspended")ac.resume();
+      return ac;
+    }catch(e){return null;}
+  };
+  const vib=pat=>{try{if(navigator.vibrate)navigator.vibrate(pat);}catch(e){}};
+  const playTick=(freq,delay,vol)=>{
+    if(!st.snd)return;
+    const ctx=unlockAudio();if(!ctx)return;
+    try{
+      const t=ctx.currentTime+(delay||0);
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="sine";
+      o.frequency.setValueAtTime(freq,t);
+      o.frequency.exponentialRampToValueAtTime(freq*0.35,t+0.028);
+      g.gain.setValueAtTime(vol||0.28,t);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.032);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(t);o.stop(t+0.035);
+    }catch(e){}
+  };
+  const hapticKir=()=>{
+    vib([12,26,12,26,12,26,16]);
+    [0,0.038,0.076,0.114,0.152].forEach((d,i)=>playTick(920+(i*115),d,0.22));
+  };
+  const hapticPop=()=>{
+    vib(20);
+    if(!st.snd)return;
+    const ctx=unlockAudio();if(!ctx)return;
+    try{
+      const t=ctx.currentTime;
+      playTick(1450,0,0.26);
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="triangle";
+      o.frequency.setValueAtTime(520,t+0.01);
+      o.frequency.exponentialRampToValueAtTime(1180,t+0.075);
+      g.gain.setValueAtTime(0.22,t+0.01);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.09);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(t+0.01);o.stop(t+0.095);
+    }catch(e){}
+  };
   const burst3D=(em,x,y)=>{
     for(let i=0;i<7;i++){
       const s=document.createElement("span");s.className="rx-fly";s.textContent=em;
@@ -86,13 +130,16 @@
     $("rMod").classList.remove("hid");
   };
   document.addEventListener("pointerdown",e=>{
+    unlockAudio();
     const b=e.target.closest(".fb-left[data-a='pick']");if(!b)return;
     lpDone=false;clearTimeout(lpT);
-    lpT=setTimeout(()=>{lpDone=true;openPick=b.dataset.id;if(navigator.vibrate)navigator.vibrate(25);beep(520,840);renderFeed();},380);
+    vib(8);
+    lpT=setTimeout(()=>{lpDone=true;openPick=b.dataset.id;hapticKir();renderFeed();},360);
   });
   ["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(lpT)));
   document.addEventListener("contextmenu",e=>{if(e.target.closest(".fb-left"))e.preventDefault();});
   document.addEventListener("click",e=>{
+    unlockAudio();
     if(openPick&&!e.target.closest(".rx-dock")&&!e.target.closest(".fb-left")){openPick="";renderFeed();}
     const nb=e.target.closest(".nbtn");if(nb)return go(nb.dataset.t);
     const ct=e.target.closest(".cat[data-c]");if(ct){aCat=ct.dataset.c;document.querySelectorAll(".cat[data-c]").forEach(x=>x.classList.toggle("on",x===ct));return renderFeed();}
@@ -104,17 +151,17 @@
     if(acn==="read")openR(id);
     else if(acn==="pick"){
       if(lpDone){lpDone=false;return;}
-      const r=rxOf(id);r.like=(r.like||0)+1;sv();beep(460,780);
+      const r=rxOf(id);r.like=(r.like||0)+1;sv();hapticPop();
       const rc=a.getBoundingClientRect();burst3D("👍",rc.left+20,rc.top);renderFeed();
     }
     else if(acn==="rx"){
       const k=a.dataset.k||"like",em=a.dataset.em||"👍",r=rxOf(id);
-      r[k]=(r[k]||0)+1;openPick="";sv();beep(520,880);
+      r[k]=(r[k]||0)+1;openPick="";sv();hapticPop();
       const rc=a.getBoundingClientRect();burst3D(em,rc.left+14,rc.top);renderFeed();
     }
     else if(acn==="cmt"){openCmt=openCmt===id?"":id;renderFeed();const inp=document.querySelector(`form[data-cf="${id}"] input`);if(inp)inp.focus();}
     else if(acn==="share"){const p=st.posts.find(x=>x.id===id);const txt=(p?p.t+"\n":"")+location.href;if(navigator.share)navigator.share({text:txt,url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>tst("लिंक कॉपी हो गया!")).catch(()=>{});}
-    else if(acn==="save"){const i=st.saved.indexOf(id);if(i>=0){st.saved.splice(i,1);tst("सेव से हटाया");}else{st.saved.unshift(id);beep(560,860);tst("खबर सेव हुई!");}sv();renderFeed();}
+    else if(acn==="save"){const i=st.saved.indexOf(id);if(i>=0){st.saved.splice(i,1);tst("सेव से हटाया");}else{st.saved.unshift(id);hapticPop();tst("खबर सेव हुई!");}sv();renderFeed();}
     else if(acn==="unsave"){st.saved=st.saved.filter(x=>x!==id);sv();renderSH();renderFeed();}
     else if(acn==="del"){st.posts=st.posts.filter(x=>x!==id);sv();renderAdm();renderFeed();tst("खबर हटाई गई");}
     else if(acn==="speak"){const p=st.posts.find(x=>x.id===id);if(p&&"speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p.t+"। "+p.s);u.lang="hi-IN";window.speechSynthesis.speak(u);tst("ऑडियो शुरू हुआ...");}}
@@ -140,7 +187,7 @@
   };
   if($("aclr"))$("aclr").onclick=resetImg;
   document.addEventListener("submit",e=>{
-    const cf=e.target.closest("[data-cf]");if(cf){e.preventDefault();const inp=cf.querySelector("input"),v=inp.value.trim();if(!v)return;(st.cm[cf.dataset.cf]=st.cm[cf.dataset.cf]||[]).push({u:st.name||"पाठक",x:v});sv();beep(500,760);tst("कमेंट जुड़ गया!");return renderFeed();}
+    const cf=e.target.closest("[data-cf]");if(cf){e.preventDefault();const inp=cf.querySelector("input"),v=inp.value.trim();if(!v)return;(st.cm[cf.dataset.cf]=st.cm[cf.dataset.cf]||[]).push({u:st.name||"पाठक",x:v});sv();hapticPop();tst("कमेंट जुड़ गया!");return renderFeed();}
     if(e.target.id==="aform"){e.preventDefault();const t=$("at").value.trim(),s=$("as").value.trim();if(!t||!s)return;st.posts.unshift({id:"n"+Date.now(),cat:$("ac").value,tags:[$("ag").value],t,s,b:$("ab").value.trim()||s,pts:[],by:"एडमिन डेस्क",loc:"बलरामपुर",tm:"अभी-अभी",e:"📰",img:pendingImg});sv();e.target.reset();resetImg();applyPrefs();renderFeed();renderAdm();tst("नई खबर प्रकाशित!");go("home");}
   });
   if($("brand"))$("brand").onclick=()=>go("home");
