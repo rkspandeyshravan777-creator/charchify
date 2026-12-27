@@ -19,11 +19,11 @@
   const esc=v=>String(v||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const EM=[["like","👍"],["heart","❤️"],["laugh","😂"],["wow","😮"],["sad","😢"],["angry","😡"],["pray","🙏"]];
   const PAL={LOCAL:["#14532D","#3F6212"],NATIONAL:["#1E3A8A","#2563EB"],POLITICS:["#78350F","#D97706"],WORLD:["#4C1D95","#7C3AED"],TOP:["#7F1D1D","#C81E1E"]};
-  const DEF=()=>({posts:(window.CHARCHIFY_NEWS||[]).slice(),saved:["n1"],hist:[],rx:{n1:{like:28,heart:18,wow:8},n2:{like:20,heart:12}},cm:{},name:"पाठक",theme:"light",snd:true,fs:1.06});
+  const DEF=()=>({posts:(window.CHARCHIFY_NEWS||[]).slice(),saved:["n1"],hist:[],rx:{n1:{like:28,heart:18,wow:8},n2:{like:20,heart:12}},cm:{},name:"पाठक",theme:"light",snd:true,noti:true,fs:1.06});
   let st;
   try{st=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)||"{}"));if(!st.posts?.length)st.posts=(window.CHARCHIFY_NEWS||[]).slice();}catch(e){st=DEF();}
-  let aCat="TOP",aTag="",qStr="",sTab="saved",openPick="",openCmt="",pendingImg="",ac=null,lpT=null,lpDone=false,sx=0,vTap=0,vTm=null,admOpen=false;
-  const sv=()=>{try{localStorage.setItem(K,JSON.stringify({saved:st.saved,hist:st.hist,rx:st.rx,cm:st.cm,name:st.name,theme:st.theme,snd:st.snd,fs:st.fs}));}catch(e){}};
+  let aCat="TOP",aTag="",qStr="",sTab="saved",openPick="",openCmt="",pendingImg="",ac=null,lpT=null,lpDone=false,sx=0,vTap=0,vTm=null,admOpen=false,defPrompt=null,initSnap=true,brkId="";
+  const sv=()=>{try{localStorage.setItem(K,JSON.stringify({saved:st.saved,hist:st.hist,rx:st.rx,cm:st.cm,name:st.name,theme:st.theme,snd:st.snd,noti:st.noti,fs:st.fs}));}catch(e){}};
   const tst=m=>{const t=$("toast");if(!t)return;t.textContent=m;t.classList.remove("hid");clearTimeout(tst.t);tst.t=setTimeout(()=>t.classList.add("hid"),2400);};
   const unlockAudio=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!ac)ac=new C();if(ac.state==="suspended")ac.resume();return ac;}catch(e){return null;}};
   const vib=pat=>{try{if(navigator.vibrate)navigator.vibrate(pat);}catch(e){}};
@@ -34,6 +34,33 @@
   const cover=(p,big)=>{if(p.img)return `<img src="${esc(p.img)}" alt="" onerror="this.remove()"/>`;const [c1,c2]=PAL[p.cat]||PAL.TOP;return `<svg viewBox="0 0 ${big?640:200} ${big?360:130}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_${esc(p.id)}_${big?1:0}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g_${esc(p.id)}_${big?1:0})"/><circle cx="85%" cy="22%" r="${big?120:42}" fill="#fff" opacity=".12"/><text x="50%" y="55%" text-anchor="middle" font-size="${big?78:38}">${esc(p.e||"📰")}</text></svg>`;};
   const openSB=show=>{const sb=$("sb"),bg=$("sbBg");if(!sb||!bg)return;sb.classList.toggle("open",show);bg.classList.toggle("hid",!show);sb.setAttribute("aria-hidden",show?"false":"true");if(show){vib(10);if(!(history.state&&history.state.sb))history.pushState({sb:true},"");}};
   const closeR=fromPop=>{if("speechSynthesis"in window)window.speechSynthesis.cancel();const rm=$("rMod");if(rm&&!rm.classList.contains("hid")){rm.classList.add("hid");if(!fromPop&&history.state&&history.state.rMod)history.back();}};
+  const updNoti=()=>{const b=$("sbNoti");if(!b)return;const ok=("Notification"in window)&&Notification.permission==="granted"&&st.noti!==false;b.innerHTML=ok?"<span>🔔</span>ब्रेकिंग अलर्ट: चालू":"<span>🔕</span>ब्रेकिंग अलर्ट: बंद";};
+  const toggleNoti=()=>{
+    if(!("Notification"in window))return tst("इस ब्राउज़र में नोटिफिकेशन सपोर्ट नहीं है");
+    if(Notification.permission==="granted"){st.noti=st.noti===false?true:false;sv();updNoti();return tst(st.noti?"ब्रेकिंग अलर्ट चालू!":"ब्रेकिंग अलर्ट बंद");}
+    Notification.requestPermission().then(p=>{
+      if(p==="granted"){st.noti=true;sv();updNoti();hapticPop();tst("ब्रेकिंग अलर्ट चालू हो गया!");}
+      else tst("नोटिफिकेशन की अनुमति नहीं मिली");
+    });
+  };
+  const doInstall=()=>{
+    if(defPrompt){defPrompt.prompt();defPrompt.userChoice.then(()=>{defPrompt=null;if($("instBar"))$("instBar").classList.add("hid");});}
+    else tst("Chrome मेन्यू (⋮) → Add to Home screen दबाएं");
+  };
+  const showBrk=p=>{
+    brkId=p.id;
+    if($("brkTxt"))$("brkTxt").textContent=p.t;
+    if($("brkBar"))$("brkBar").classList.remove("hid");
+    hapticKir();
+    clearTimeout(showBrk.t);showBrk.t=setTimeout(()=>{if($("brkBar"))$("brkBar").classList.add("hid");},9000);
+    if(("Notification"in window)&&Notification.permission==="granted"&&st.noti!==false){
+      const opt={body:p.s,icon:"./icon-192.png",badge:"./icon-192.png",tag:p.id,vibrate:[120,60,120]};
+      if("serviceWorker"in navigator)navigator.serviceWorker.ready.then(reg=>reg.showNotification("⚡ BREAKING: "+p.t,opt)).catch(()=>{});
+      else{try{new Notification("⚡ BREAKING: "+p.t,opt);}catch(e){}}
+    }
+  };
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();defPrompt=e;if($("instBar"))$("instBar").classList.remove("hid");});
+  window.addEventListener("appinstalled",()=>{defPrompt=null;if($("instBar"))$("instBar").classList.add("hid");tst("Charchify इंस्टॉल हो गया!");});
   const updateAdmUI=()=>{
     if($("admLoginBox"))$("admLoginBox").classList.toggle("hid",!!admUser);
     if($("admPanelBox"))$("admPanelBox").classList.toggle("hid",!admUser);
@@ -48,6 +75,7 @@
     if($("uname"))$("uname").value=nm;
     if($("sndbtn"))$("sndbtn").textContent=st.snd?"🔊 इमोजी आवाज़: चालू":"🔇 इमोजी आवाज़: बंद";
     if($("tk")&&st.posts.length)$("tk").textContent=st.posts.slice(0,3).map(p=>"● "+p.t).join("   |   ");
+    updNoti();
   };
   const rxOf=id=>st.rx[id]||(st.rx[id]={like:0,heart:0,laugh:0,wow:0,sad:0,angry:0,pray:0});
   const topBubs=r=>{const top=EM.filter(([k])=>(r[k]||0)>0).sort((a,b)=>(r[b[0]]||0)-(r[a[0]]||0)).slice(0,3);return (top.length?top:EM.slice(0,3)).map(([,e])=>`<span>${e}</span>`).join("");};
@@ -104,6 +132,15 @@
   if(auth){auth.onAuthStateChanged(u=>{admUser=u;updateAdmUI();});}
   if(db){
     db.collection(COL).orderBy("ts","desc").onSnapshot(snap=>{
+      if(!initSnap){
+        snap.docChanges().forEach(ch=>{
+          if(ch.type==="added"){
+            const d=ch.doc.data();d.id=ch.doc.id;
+            if(d.brk||(d.tags||[]).includes("#ब्रेकिंग"))showBrk(d);
+          }
+        });
+      }
+      initSnap=false;
       const live=[];
       snap.forEach(d=>{const x=d.data();x.id=d.id;live.push(x);if(x.rx)st.rx[d.id]=x.rx;if(x.cm)st.cm[d.id]=x.cm;});
       const base=(window.CHARCHIFY_NEWS||[]).slice();
@@ -175,7 +212,7 @@
       const t=$("at").value.trim(),s=$("as").value.trim();if(!t||!s)return;
       const btn=$("pubBtn");if(btn)btn.textContent="प्रकाशित हो रहा है...";
       const id="live_"+Date.now(),dt=new Date().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"});
-      const post={id,ts:Date.now(),cat:$("ac").value,tags:[$("ag").value],t,s,b:$("ab").value.trim()||s,pts:[],by:"एडमिन डेस्क",loc:"बलरामपुर",tm:"आज, "+dt,e:"📰",img:pendingImg,rx:{like:1,heart:0,laugh:0,wow:0,sad:0,angry:0,pray:0},cm:[]};
+      const post={id,ts:Date.now(),cat:$("ac").value,tags:[$("ag").value],brk:!!($("abrk")&&$("abrk").checked),t,s,b:$("ab").value.trim()||s,pts:[],by:"एडमिन डेस्क",loc:"बलरामपुर",tm:"आज, "+dt,e:"📰",img:pendingImg,rx:{like:1,heart:0,laugh:0,wow:0,sad:0,angry:0,pray:0},cm:[]};
       db.collection(COL).doc(id).set(post).then(()=>{
         e.target.reset();resetImg();if(btn)btn.textContent="लाइव प्रकाशित करें";
         hapticPop();tst("खबर सभी के लिए लाइव हो गई!");go("home");
@@ -185,6 +222,12 @@
   if($("mbtn"))$("mbtn").onclick=()=>openSB(true);
   if($("sbCls"))$("sbCls").onclick=()=>openSB(false);
   if($("sbBg"))$("sbBg").onclick=()=>openSB(false);
+  if($("sbInst"))$("sbInst").onclick=()=>{openSB(false);doInstall();};
+  if($("instNow"))$("instNow").onclick=doInstall;
+  if($("instHide"))$("instHide").onclick=()=>{if($("instBar"))$("instBar").classList.add("hid");};
+  if($("sbNoti"))$("sbNoti").onclick=toggleNoti;
+  if($("brkBar"))$("brkBar").onclick=()=>{if($("brkBar"))$("brkBar").classList.add("hid");if(brkId)openR(brkId);};
+  if($("brkCls"))$("brkCls").onclick=e=>{e.stopPropagation();if($("brkBar"))$("brkBar").classList.add("hid");};
   if($("brand"))$("brand").onclick=()=>go("home");
   if($("fm"))$("fm").onclick=()=>{st.fs=Math.max(.9,+(st.fs-.08).toFixed(2));sv();applyPrefs();};
   if($("fp"))$("fp").onclick=()=>{st.fs=Math.min(1.35,+(st.fs+.08).toFixed(2));sv();applyPrefs();};
