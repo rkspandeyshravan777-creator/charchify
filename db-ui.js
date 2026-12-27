@@ -455,4 +455,12 @@
     nav.querySelectorAll('.chdb-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     videoView.classList.toggle('open', tab === 'video');
     profView.classList.toggle('open', tab === 'profile');
-    if(tab === 'profile') renderProfile
+    if(tab === 'profile') renderProfile();
+    if(tab === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  nav.querySelectorAll('.chdb-tab').forEach(b => {
+    b.onclick = () => switchTab(b.dataset.tab);
+  });
+})();
+
