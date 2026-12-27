@@ -8,8 +8,10 @@
   st.textContent = `
     html, body { overscroll-behavior-y: contain !important; }
     .hdr .acts { gap:6px !important; }
+    .tags, .hashtags, .sbox, .search-wrap, input[placeholder*="खोजें"] { display:none !important; }
     .cp-hbtn { background:rgba(211,47,47,.1); color:#d32f2f; border:1px solid rgba(211,47,47,.25); border-radius:8px; padding:4px 8px; font-size:.74rem; font-weight:800; cursor:pointer; white-space:nowrap; }
     body[data-theme="dark"] .cp-hbtn { background:rgba(239,68,68,.18); color:#f87171; }
+    .cp-act { background:#d32f2f !important; color:#fff !important; border-color:#d32f2f !important; }
     .cp-feed { padding-bottom:84px; font-family:system-ui,-apple-system,sans-serif; }
     .cp-card { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:13px 14px; border-bottom:1px solid #e2e8f0; background:#fff; color:#0f172a; cursor:pointer; }
     body[data-theme="dark"] .cp-card { background:#111827; border-color:#1e293b; color:#f1f5f9; }
@@ -35,30 +37,27 @@
   `;
   document.head.appendChild(st);
 
-  // Android Back Button Fix
+  // Back Button Fix
   let histDepth = 0;
   function pushState(){ history.pushState({ cp: ++histDepth }, ''); }
   window.addEventListener('popstate', () => {
     if(reader.classList.contains('open')){ reader.classList.remove('open'); reader.innerHTML = ''; return; }
     const modal = document.querySelector('.chdb-modal.open');
     if(modal){ modal.classList.remove('open'); return; }
-    const pv = document.getElementById('chdb-profile-view');
-    const vv = document.getElementById('chdb-video-view');
+    const pv = document.getElementById('chdb-profile-view'), vv = document.getElementById('chdb-video-view');
     if((pv && pv.classList.contains('open')) || (vv && vv.classList.contains('open'))){
       const hb = document.querySelector('.chdb-tab[data-tab="home"]');
       if(hb) hb.click();
     }
   });
 
-  // In-App Reader (कोई बाहरी वेबसाइट या Cloudflare नहीं)
-  const reader = document.createElement('div');
-  reader.className = 'cp-reader';
-  document.body.appendChild(reader);
-
-  function stripHtml(html){
+  // HTML Entity Decoder (&#039; जैसी समस्या खत्म)
+  function cleanText(html){
     const d = document.createElement('div');
     d.innerHTML = html || '';
-    return (d.textContent || d.innerText || '').trim();
+    const ta = document.createElement('textarea');
+    ta.innerHTML = d.textContent || d.innerText || '';
+    return ta.value.replace(/\s+/g, ' ').trim();
   }
   function extractImg(it){
     if(it.thumbnail && it.thumbnail.startsWith('http')) return it.thumbnail;
@@ -67,12 +66,17 @@
     return m ? m[1] : '';
   }
 
+  // In-App Reader
+  const reader = document.createElement('div');
+  reader.className = 'cp-reader';
+  document.body.appendChild(reader);
+
   function openReader(item){
     pushState();
     const mediaHtml = item.video
       ? `<video class="cp-rmedia" src="${item.video}" controls autoplay playsinline></video>`
       : (item.img ? `<img class="cp-rmedia" src="${item.img}" onerror="this.style.display='none'"/>` : '');
-    const cleanText = stripHtml(item.body || item.description || item.title);
+    const bodyTxt = cleanText(item.body || item.description || item.title);
     reader.innerHTML = `
       <div class="cp-rhdr">
         <button id="cp-back" style="background:none;border:none;color:inherit;font-size:1rem;font-weight:800;cursor:pointer">← वापस</button>
@@ -83,7 +87,7 @@
       <div class="cp-rbody">
         <h2 style="margin:0 0 10px;font-size:1.18rem;line-height:1.42">${item.title}</h2>
         <div style="font-size:.76rem;color:#64748b;margin-bottom:14px">${item.cat || 'भारत'} • ${item.date || 'ताज़ा अपडेट'}</div>
-        <div style="white-space:pre-line;margin-bottom:20px">${cleanText}</div>
+        <div style="white-space:pre-line;margin-bottom:20px">${bodyTxt}</div>
         ${item.link ? `<a href="${item.link}" target="_blank" style="display:inline-block;font-size:.82rem;color:#d32f2f;font-weight:700;text-decoration:none">मूल स्रोत पर विस्तृत रिपोर्ट देखें ›</a>` : ''}
       </div>`;
     reader.classList.add('open');
@@ -95,22 +99,34 @@
     };
   }
 
-  // Live Feeds (दैनिक भास्कर / आजतक / लोकल Google News)
+  // सही RSS फीड्स (असली फ़ोटो और सही कैटेगरी के साथ)
   const RSS_MAP = {
     'प्रमुख': 'https://www.bhaskar.com/rss-v1--category-1061.xml',
-    'देश': 'https://www.bhaskar.com/rss-v1--category-1051.xml',
-    'राजनीति': 'https://www.aajtak.in/rssfeeds/?id=home',
+    'देश': 'https://navbharattimes.indiatimes.com/india/rssfeedsection/1564454.cms',
+    'राजनीति': 'https://navbharattimes.indiatimes.com/politics/rssfeedsection/2279796.cms',
     'दुनिया': 'https://www.bhaskar.com/rss-v1--category-1125.xml'
   };
 
-  let curCat = 'प्रमुख';
-  let cityTab = null;
+  let curCat = 'प्रमुख', cityTab = null;
   const feedEl = document.createElement('div');
   feedEl.id = 'chpro-feed';
   feedEl.className = 'cp-feed';
 
-  async function loadNews(cat, isCity){
+  function setActiveTab(btn){
+    if(!btn) return;
+    const parent = btn.parentElement;
+    if(parent) parent.querySelectorAll('button, a').forEach(x => { x.classList.remove('active', 'on', 'cp-act'); });
+    btn.classList.add('active', 'cp-act');
+  }
+
+  function updateTicker(items){
+    const tk = document.querySelector('.tkr marquee, .ticker marquee, #ticker, .tkr-txt, .brk-txt');
+    if(tk && items.length) tk.textContent = items.slice(0, 5).map(i => '🔴 ' + cleanText(i.title)).join('   •   ');
+  }
+
+  async function loadNews(cat, isCity, clickedBtn){
     curCat = cat;
+    if(clickedBtn) setActiveTab(clickedBtn);
     const oldFeed = document.querySelector('#feed, #newsList, main, .feed');
     if(oldFeed && !feedEl.parentNode) oldFeed.parentNode.insertBefore(feedEl, oldFeed);
     if(oldFeed) oldFeed.style.display = 'none';
@@ -121,21 +137,19 @@
       const loc = getS('ch_loc', { state:'उत्तर प्रदेश', city:'बलरामपुर' });
       const lang = (getS('ch_lang', { code:'hi' })).code || 'hi';
       const rssUrl = isCity
-        ? `https://news.google.com/rss/search?q=${encodeURIComponent(loc.city + ' ' + loc.state)}&hl=${lang}&gl=IN&ceid=IN:${lang}`
+        ? `https://news.google.com/rss/search?q=${encodeURIComponent(loc.city + ' ' + loc.state + ' news -site:facebook.com -site:instagram.com')}&hl=${lang}&gl=IN&ceid=IN:${lang}`
         : (RSS_MAP[cat] || RSS_MAP['प्रमुख']);
       const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&t=${Date.now()}`);
       const data = await res.json();
-      const items = (data.items || []).slice(0, 20);
+      const items = (data.items || []).filter(i => !/facebook\.com|instagram\.com/i.test(i.link || '')).slice(0, 20);
       if(!items.length) throw new Error('empty');
+      if(cat === 'प्रमुख') updateTicker(items);
 
       feedEl.innerHTML = '';
-      // यूज़र के अपने वीडियो (सिर्फ़ प्रमुख टैब पर सबसे ऊपर)
-      if(cat === 'प्रमुख'){
-        getS('ch_my_vids', []).forEach(v => feedEl.appendChild(makeVideoCard(v)));
-      }
+      if(cat === 'प्रमुख') getS('ch_my_vids', []).forEach(v => feedEl.appendChild(makeVideoCard(v)));
       items.forEach(it => {
         const img = extractImg(it);
-        const obj = { title: it.title, cat, date: (it.pubDate || '').slice(0, 16), img, description: it.description, link: it.link };
+        const obj = { title: cleanText(it.title), cat, date: (it.pubDate || '').slice(0, 16), img, description: it.description, link: it.link };
         const c = document.createElement('div');
         c.className = 'cp-card';
         c.innerHTML = `
@@ -225,12 +239,12 @@
   document.addEventListener('click', (e) => {
     const tab = e.target.closest('.chdb-tab');
     if(tab && tab.dataset.tab !== 'home') pushState();
-    if(e.target.closest('#chdb-save-loc')) setTimeout(() => { syncCity(); loadNews(getS('ch_loc', {city:'बलरामपुर'}).city, true); }, 200);
+    if(e.target.closest('#chdb-save-loc')) setTimeout(() => { syncCity(); loadNews(getS('ch_loc', {city:'बलरामपुर'}).city, true, cityTab); }, 200);
     const b = e.target.closest('button, a');
     if(!b || b.closest('#chdb-nav, #chdb-profile-view, #chdb-video-view, .chdb-modal, .cp-reader, #chpro-feed')) return;
     const txt = (b.textContent || '').trim();
-    if(b.hasAttribute('data-city')) { e.preventDefault(); e.stopImmediatePropagation(); loadNews(txt, true); }
-    else if(RSS_MAP[txt]) { e.preventDefault(); e.stopImmediatePropagation(); loadNews(txt, false); }
+    if(b.hasAttribute('data-city')) { e.preventDefault(); e.stopImmediatePropagation(); loadNews(txt, true, b); }
+    else if(RSS_MAP[txt]) { e.preventDefault(); e.stopImmediatePropagation(); loadNews(txt, false, b); }
   }, true);
 
   window.addEventListener('load', () => {
