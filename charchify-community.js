@@ -314,4 +314,146 @@
       });
     });
   };
-  
+  const shell = document.createElement('div');
+  shell.className = 'chs-shell';
+  const feedWrap = document.createElement('div');
+  feedWrap.className = 'chs-feed';
+
+  function renderShell() {
+    const p = S.getProf();
+    const actSt = S.stories.filter((x) => (Date.now() - (x.createdAt || 0)) < 86400000);
+    const storiesHtml = S.mode === 'news' ? '' :
+      `<div class="chs-strip">
+        <div class="chs-story chs-story-add" id="chs-add-st">
+          ${safeUrl(p.photo) ? `<img src="${esc(safeUrl(p.photo))}" style="height:68%;bottom:auto"/>` : ''}
+          <div class="chs-plus">+</div>
+          <div style="font-size:.7rem;font-weight:800;padding:4px;position:relative;z-index:3">स्टोरी बनाएँ</div>
+        </div>
+        ${actSt.map((x) => `<div class="chs-story" data-sid="${esc(x.id)}"><img src="${esc(safeUrl(x.img))}"/><div class="chs-story-lbl">${esc(x.authorName)}</div></div>`).join('')}
+      </div>`;
+
+    shell.innerHTML =
+      `<div class="chs-bar">
+        <div id="chs-me-av">${avHtml(p.name, p.photo, 36)}</div>
+        <button class="chs-fake" id="chs-op">अपनी ख़बर या बात लिखें...</button>
+        <button class="chs-ico" id="chs-pic">📷</button>
+      </div>
+      <div class="chs-tabs">
+        <button class="chs-tab ${S.mode === 'all' ? 'on' : ''}" data-m="all">मुख्य फ़ीड</button>
+        <button class="chs-tab ${S.mode === 'news' ? 'on' : ''}" data-m="news">Charchify न्यूज़</button>
+        <button class="chs-tab ${S.mode === 'comm' ? 'on' : ''}" data-m="comm">पाठक मंच</button>
+      </div>
+      ${S.mode === 'comm' ? `<div class="chs-chips">${['सभी', ...CATS].map((c) => `<button class="chs-chip ${S.cat === c ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+      ${storiesHtml}`;
+
+    shell.querySelector('#chs-me-av').onclick = () => S.openProfile && S.openProfile(S.me() || '__login__');
+    shell.querySelector('#chs-op').onclick = () => S.openComposer('post', false);
+    shell.querySelector('#chs-pic').onclick = () => S.openComposer('post', true);
+    shell.querySelectorAll('.chs-tab').forEach((b) => { b.onclick = () => { S.mode = b.dataset.m; S.renderAll(); }; });
+    shell.querySelectorAll('.chs-chip').forEach((b) => { b.onclick = () => { S.cat = b.dataset.c; S.renderAll(); }; });
+    shell.querySelector('#chs-add-st')?.addEventListener('click', () => S.openComposer('story', true));
+    shell.querySelectorAll('.chs-story[data-sid]').forEach((el) => {
+      const s = S.stories.find((z) => z.id === el.dataset.sid);
+      if (s) el.onclick = () => S.openStory(s);
+    });
+  }
+
+  function renderFeed() {
+    if (S.nativeFeed) S.nativeFeed.style.display = S.mode === 'comm' ? 'none' : '';
+    const me = S.me(), fr = new Set(S.friendsOf(me));
+    if (S.mode === 'news') {
+      const off = S.posts.filter((x) => x.isOfficial);
+      feedWrap.innerHTML = off.length ? `<div class="chs-sec">Charchify आधिकारिक अपडेट</div>` + off.map(S.renderPostCard).join('') : '';
+      S.bindPostCards(feedWrap);
+      return;
+    }
+    const list = (S.mode === 'comm' && S.cat !== 'सभी') ? S.posts.filter((x) => x.category === S.cat) : S.posts;
+    const ppl = S.users.filter((u) => u.uid && u.uid !== me && !fr.has(u.uid) && !S.dismissed.has(u.uid)).slice(0, 12);
+
+    const reelsHtml = `<div class="chs-sec"><span>🎬 रील्स व शॉर्ट वीडियो</span><button class="chs-btn sm blue" style="width:auto" id="chs-add-rl">+ रील</button></div>
+      <div class="chs-strip">${S.reels.length
+        ? S.reels.slice(0, 10).map((r) => `<div class="chs-reel" data-rid="${esc(r.id)}"><img src="${esc(safeUrl(r.img) || (r.yt ? 'https://img.youtube.com/vi/' + r.yt + '/hqdefault.jpg' : ''))}"/><div class="chs-story-lbl">▶ ${esc(r.caption || r.authorName)}</div></div>`).join('')
+        : '<div class="chs-card" style="width:100%;font-size:.82rem;color:#64748b;margin:0">अभी कोई रील नहीं है। + रील दबाकर जोड़ें।</div>'}</div>`;
+
+    const pplHtml = `<div class="chs-sec"><span>👥 जिन्हें आप जान सकते हैं</span></div>` +
+      (ppl.length
+        ? `<div class="chs-strip">${ppl.map((u) => {
+            const out = S.reqs.find((r) => r.fromUid === me && r.toUid === u.uid && r.status === 'pending');
+            const inc = S.reqs.find((r) => r.toUid === me && r.fromUid === u.uid && r.status === 'pending');
+            const btn = inc
+              ? `<button class="chs-btn sm blue chs-pacc" data-u="${esc(u.uid)}">स्वीकार करें</button>`
+              : (out
+                ? `<button class="chs-btn sm sec" disabled>अनुरोध भेजा</button>`
+                : `<button class="chs-btn sm blue chs-padd" data-u="${esc(u.uid)}">+ दोस्त बनाएँ</button>`);
+            return `<div class="chs-ppl"><div class="chs-ppl-img" data-pu="${esc(u.uid)}">${safeUrl(u.photo) ? `<img src="${esc(safeUrl(u.photo))}"/>` : esc((u.name || 'च')[0].toUpperCase())}</div><div class="chs-ppl-b"><div style="font-weight:800;font-size:.83rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.name || 'पाठक')}</div><div style="font-size:.7rem;color:#64748b">${esc(u.city || '')}</div>${btn}<button class="chs-btn sm sec chs-prem" data-u="${esc(u.uid)}">हटाएँ</button></div></div>`;
+          }).join('')}</div>`
+        : '<div class="chs-card" style="font-size:.82rem;color:#64748b;display:flex;justify-content:space-between;align-items:center"><span>नए सदस्य जुड़ते ही यहाँ दिखेंगे।</span><button class="chs-btn sm blue" style="width:auto" id="chs-inv">शेयर करें</button></div>');
+
+    const top = list.slice(0, 2).map(S.renderPostCard).join('');
+    const rest = list.slice(2).map(S.renderPostCard).join('');
+    feedWrap.innerHTML =
+      (S.mode === 'all' ? '<div class="chs-sec">ताज़ा कम्युनिटी चर्चा</div>' : '') +
+      (top || '<div class="chs-card" style="text-align:center;color:#64748b;font-size:.85rem">अभी कोई पोस्ट नहीं है—ऊपर पट्टी पर टैप करके लिखें।</div>') +
+      reelsHtml + pplHtml + rest;
+
+    S.bindPostCards(feedWrap);
+    feedWrap.querySelector('#chs-add-rl').onclick = () => S.openComposer('reel', false);
+    feedWrap.querySelector('#chs-inv')?.addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent('Charchify पर जुड़ें — ताज़ा ख़बर और कम्युनिटी चर्चा!'), '_blank'));
+    feedWrap.querySelectorAll('.chs-reel[data-rid]').forEach((el) => {
+      const r = S.reels.find((z) => z.id === el.dataset.rid);
+      if (r) el.onclick = () => S.openReel(r);
+    });
+    feedWrap.querySelectorAll('.chs-ppl-img').forEach((el) => { el.onclick = () => S.openProfile && S.openProfile(el.dataset.pu); });
+    feedWrap.querySelectorAll('.chs-padd').forEach((b) => { b.onclick = () => { const u = S.users.find((z) => z.uid === b.dataset.u); if (u) S.sendFriend(u); }; });
+    feedWrap.querySelectorAll('.chs-pacc').forEach((b) => { b.onclick = () => { const r = S.reqs.find((z) => z.toUid === me && z.fromUid === b.dataset.u && z.status === 'pending'); if (r) S.respondFriend(r, true); }; });
+    feedWrap.querySelectorAll('.chs-prem').forEach((b) => { b.onclick = () => { S.dismissed.add(b.dataset.u); renderFeed(); }; });
+  }
+
+  S.renderAll = () => { renderShell(); renderFeed(); if (S.onUpdate) S.onUpdate(); };
+
+  const start = () => setTimeout(() => {
+    S.nativeFeed = document.querySelector('#feed, #newsList, main, .feed');
+    if (S.nativeFeed && S.nativeFeed.parentNode) {
+      S.nativeFeed.parentNode.insertBefore(shell, S.nativeFeed);
+      if (S.nativeFeed.nextSibling) S.nativeFeed.parentNode.insertBefore(feedWrap, S.nativeFeed.nextSibling);
+      else S.nativeFeed.parentNode.appendChild(feedWrap);
+    } else { document.body.appendChild(shell); document.body.appendChild(feedWrap); }
+    S.renderAll();
+    try {
+      if (window.firebase && firebase.apps && firebase.apps.length) {
+        S.auth = firebase.auth();
+        S.db = firebase.firestore();
+        S.auth.onAuthStateChanged(async (u) => {
+          S.user = u;
+          if (u) {
+            try {
+              const snap = await S.db.collection('users').doc(u.uid).get();
+              if (snap.exists) {
+                const d = snap.data();
+                S.setProf({ ...S.getProf(), ...d });
+                if (Array.isArray(d.savedIds)) { S.savedIds = d.savedIds; lsSet('chs_saved_v1', d.savedIds); }
+              }
+            } catch (e) {}
+            S.syncUser();
+          }
+          S.renderAll();
+        });
+        const sub = (col, key, lim) => S.db.collection(col).orderBy('createdAt', 'desc').limit(lim).onSnapshot((sn) => {
+          S[key] = sn.docs.map((d) => ({ id: d.id, ...d.data() }));
+          S.renderAll();
+        }, () => {});
+        sub('community_posts', 'posts', 40);
+        sub('stories', 'stories', 30);
+        sub('reels', 'reels', 20);
+        sub('notifications', 'notifs', 40);
+        S.db.collection('users').limit(50).onSnapshot((sn) => { S.users = sn.docs.map((d) => ({ uid: d.id, ...d.data() })); S.renderAll(); }, () => {});
+        S.db.collection('friend_requests').limit(200).onSnapshot((sn) => { S.reqs = sn.docs.map((d) => ({ id: d.id, ...d.data() })); S.renderAll(); }, () => {});
+        setInterval(() => { if (S.user) S.syncUser(); }, 120000);
+      }
+    } catch (e) {}
+  }, 250);
+
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
+
