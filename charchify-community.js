@@ -104,9 +104,10 @@
     bell: '<path d="M18 15H6l1.5-2.5V9.5a4.5 4.5 0 0 1 9 0v3z"/><path d="M10 18a2 2 0 0 0 4 0"/>',
     user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5"/>',
     cam: '<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6 9.5 4h5L16 6"/>',
-    heart: '<path d="M12 20.5s-7.5-4.7-9.2-9C1.5 8 4 4.5 7.7 4.5c2 0 3.5 1 4.3 2.4.8-1.4 2.3-2.4 4.3-2.4C20 4.5 22.5 8 21.2 11.5c-1.7 4.3-9.2 9-9.2 9z"/>',
-    cmt: '<path d="M4 11.5a7.5 7.5 0 0 1 13.8-4A7.5 7.5 0 0 1 11.5 19H5l-1.5 1.5.8-3.3A7.4 7.4 0 0 1 4 11.5z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/>',
-    share: '<path d="M21 3 10 14"/><path d="m21 3-6.5 18-4-7.5L3 9.5z"/>',
+    heart: '<defs><radialGradient id="chbH" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#ff8fa3"/><stop offset="48%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></radialGradient></defs><path d="M12 20.6s-7.8-4.9-9.5-9.4C1.2 7.6 3.7 3.8 7.6 3.8c2.1 0 3.6 1.1 4.4 2.5.8-1.4 2.3-2.5 4.4-2.5 3.9 0 6.4 3.8 5.1 7.4-1.7 4.5-9.5 9.4-9.5 9.4z" fill="url(#chbH)" stroke="none"/><ellipse cx="8.2" cy="7.9" rx="2.1" ry="1.1" transform="rotate(-28 8.2 7.9)" fill="rgba(255,255,255,.55)" stroke="none"/>',
+    cmt: '<path d="M4 5.5A2 2 0 0 1 6 3.5h9.5l3.5 3.5v11.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" stroke-width="1.9"/><path d="M8 9.5h6M8 13h5M8 16.5h3.5" stroke-width="1.8"/><path d="m14.5 14.5 5-5 1.7 1.7-5 5-2.3.6z" fill="currentColor" stroke="none"/>',
+    share: '<path d="M21.2 3.2 2.8 10.6c-.7.3-.6 1.3.1 1.5l6.8 2.1c.6.2 1.2-.1 1.6-.6l5.4-6.4-4.2 7.7c-.2.5-.1 1.1.3 1.5l4.9 4.2c.6.5 1.5.2 1.7-.6l2.8-15.9c.1-.7-.5-1.2-1-1z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="m9.8 14.3 11-10.7" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>',
+    
     save: '<path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/>',
     more: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>'
   };
