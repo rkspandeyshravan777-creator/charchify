@@ -734,5 +734,40 @@ if (existing) {
       }
     } catch (e) {}
   }
-  document.readyState === 'complete' ? setTimeout(init, 150) : window.addEventListener('load', () => setTimeout(init, 150));
+  document.readyState === 'complete' ? setTimeout(init, 150) : window.addEventListener('load', (
+  const addHomeCatsPatch = () => {
+    if (document.getElementById('chf-home-cats')) return;
+    const feed = document.querySelector('#feed, #newsList, .feed, main');
+    if (!feed || !feed.parentNode) return;
+    const bar = document.createElement('div');
+    bar.id = 'chf-home-cats';
+    bar.className = 'chf-cats';
+    const draw = () => {
+      let city = 'बलरामपुर';
+      try {
+        const lc = JSON.parse(localStorage.getItem('ch_loc') || 'null');
+        if (lc && lc.city) city = lc.city;
+      } catch (e) {}
+      const active = document.querySelector('.cat.on')?.dataset.c || 'TOP';
+      const items = [
+        ['TOP', 'data-sc="TOP"', 'प्रमुख'],
+        ['LOCAL', 'data-sc="LOCAL"', '📍 ' + city],
+        ['NATIONAL', 'data-sc="NATIONAL"', 'देश'],
+        ['POLITICS', 'data-sc="POLITICS"', 'राजनीति'],
+        ['WORLD', 'data-sc="WORLD"', 'दुनिया'],
+        ['#व्यापार', 'data-sg="#व्यापार"', 'व्यापार'],
+        ['#कृषि', 'data-sg="#कृषि"', 'कृषि']
+      ];
+      bar.innerHTML = items
+        .map(([k, a, lbl]) => `<button class="chf-ch ${active === k ? 'on' : ''}" ${a}>${lbl}</button>`)
+        .join('');
+    };
+    draw();
+    feed.parentNode.insertBefore(bar, feed);
+    window.addEventListener('charchify-city-changed', draw);
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-sc], [data-sg], .cat[data-c]')) setTimeout(draw, 50);
+    });
+  };
+  setTimeout(addHomeCatsPatch, 400);
 })();
