@@ -456,11 +456,15 @@
       const hEl = card ? card.querySelector('h2, h3, h4, .title') : null;
       const nid = 'n_' + (hEl ? (hEl.textContent || '').trim().slice(0, 36) : bar.offsetTop);
       const existing = bar.querySelector(':scope > .chf-nbar');
-      if (existing) {
-        const ctS = existing.querySelector('.chf-ct span'); if (ctS) ctS.textContent = cNum || '';
-        const svB = existing.querySelector('.chf-sv'); if (svB) { svB.classList.toggle('on', isSv); svB.innerHTML = svg('save', isSv, 23); }
-        return;
-      }
+if (existing) {
+  const ctS = existing.querySelector('.chf-ct span');
+  const nextC = String(cNum || '');
+  if (ctS && ctS.textContent !== nextC) ctS.textContent = nextC;
+  const svB = existing.querySelector('.chf-sv');
+  if (svB && svB.classList.contains('on') !== isSv) { svB.classList.toggle('on', isSv); svB.innerHTML = svg('save', isSv, 23); }
+  return;
+}
+      
       const rxOrig = Array.from(bar.querySelectorAll('button, span, div')).find((el) => /[👍❤️😮🔥]/.test(el.textContent || '') && el !== bar && !el.contains(cBtn));
       const baseRx = Number(((bar.textContent || '').replace(cBtn.textContent || '', '').match(/\d+/) || [0])[0]) || 0;
       Array.from(bar.children).forEach((ch) => { if (!ch.classList.contains('chf-nbar')) ch.classList.add('chf-oh'); });
