@@ -1,5 +1,469 @@
 window.CHARCHIFY_NEWS = [
   {
+    "id": "n_1798462989493_0",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#इजराइल",
+      "#प्रदर्शन",
+      "#दुनिया"
+    ],
+    "t": "इजराइल में नई सरकार के खिलाफ हिंसक प्रदर्शन, 100 गिरफ्तार",
+    "s": "तेल अवीव में हाईवे पर उतरे हजारों लोग, हिंसक झड़पों के बाद 100 से अधिक गिरफ्तारियां।",
+    "pts": [
+      "तेल अवीव में हजारों लोगों का प्रदर्शन",
+      "पुलिस के साथ झड़प में कई घायल",
+      "सुरक्षा बलों ने 100 लोगों को किया गिरफ्तार"
+    ],
+    "b": [
+      "इजराइल में नई सरकार के फैसलों और नीतियों के खिलाफ जनता का आक्रोश लगातार बढ़ता जा रहा है। राजधानी तेल अवीव समेत कई प्रमुख शहरों में हजारों लोग सड़कों पर उतर आए और हाईवे को जाम कर दिया।",
+      "प्रदर्शनकारियों और पुलिस के बीच हुई हिंसक झड़प के दौरान हालात को काबू में करने के लिए सुरक्षा बलों को बल प्रयोग करना पड़ा। इस दौरान लगभग 100 प्रदर्शनकारियों को गिरफ्तार किया गया है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "तेल अवीव",
+    "tm": "28 दिस॰, 06:26 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🚨",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUHI1a3J4RG5ncTBKRGItcEtKYy1aWlp1RURtdTI4d0ZlbWplTm5xbGYwdW8tTW52VXp5bDl2TWxBZlpWYTlVdnlnVGd0TTU0dUFqbUhBNUtOVENqbVR5c2hRWjdtU1NBVWlVSzVqUjBheXFBWlU3Y3lJQWlJdEJRUVVGVHFxMzFqVFFYUnhFNXdTb0RFYzZlSjNQM1ZrMFN5UVdIQ1dtVC1ZallqV2dWdG5aSG5OQQ?oc=5",
+    "rawTitle": "इजराइल में नई सरकार के खिलाफ हिंसक प्रदर्शन, 100 गिरफ्तार: तेल अवीव में हाईवे पर उतरे हजारों लोग; 31 पुलिसक... - Dainik Bhaskar"
+  },
+  {
+    "id": "n_1798462989493_1",
+    "cat": "NATIONAL",
+    "topic": "उत्तर प्रदेश",
+    "tags": [
+      "#अखिलेशयादव",
+      "#सपा",
+      "#यूपीराजनीति"
+    ],
+    "t": "सुबह से शाम तक... अखिलेश यादव के इस बयान से सियासी हलचल तेज!",
+    "s": "समाजवादी पार्टी प्रमुख अखिलेश यादव के एक ताजा बयान ने उत्तर प्रदेश की राजनीति में सरगर्मी बढ़ा दी है।",
+    "pts": [
+      "अखिलेश यादव का तीखा राजनीतिक बयान",
+      "लखनऊ में सियासी गलियारों में बढ़ी हलचल",
+      "विपक्ष के निशाने पर आई सरकार"
+    ],
+    "b": [
+      "उत्तर प्रदेश की राजनीति में एक बार फिर बयानबाजी का दौर तेज हो गया है। समाजवादी पार्टी के राष्ट्रीय अध्यक्ष अखिलेश यादव द्वारा दिए गए एक बयान ने राजनीतिक गलियारों में हलचल पैदा कर दी है।",
+      "सपा प्रमुख के इस बयान के बाद विरोधी दलों के नेताओं की प्रतिक्रियाएं भी सामने आने लगी हैं, जिससे आने वाले दिनों में सियासी पारा और चढ़ने के आसार हैं।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "लखनऊ",
+    "tm": "28 दिस॰, 06:25 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🗳️",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMiqgVBVV95cUxOT1FsVldkcUN5akdZSFBkZ1VGaTZGTTNUSnpuc2ItaUxIYVZNbEdJUmhrS1FaNnBWSEVVVlpwenQwVGVnQTZVdXpqdXBCcHV2VmJySExrWkNTX04tV3Z1Yk00SVBTalpmZlZyV3AyQTdTb2JBOGdLWUtzUy1MQ21yeUxKMWNpbmtma2VvU1ZyZVNwRE5yQ3JhR0RHdG13S0VwMThzVk1IMlRFaFhFQ2pic0YxZ2hObXRVSlpxa3BGUDdUbXBYaGxwY0dtQUhEVnVpMXU2WHNKZTZNSnFyZ1ZQTXhCdjlBbGtHcl9KUjNBTm9EZlUxdXYxM2M4cjNTZm05NjdFU25Gejh6bi1rdDA4bzFnbUFObDFIa190UWdXMXdWVjhsZzItQmZ1d012NVA0Zm5OeUtnR212QVRiSVY4UmgwVDAtaWNFUjJzS3pWSkhibnozZEZLSTBHZE94VGprVmdJZjNEMDE3OUYwN0VnQ19KVDQwMEc2QVpCd1dPRm9VZHNjUXVkWW1KeERFVUwwMkNpMUVHclo1VU05NVh0Ulo5Uy1WZXhCYjRSd1dOQVp0YlZjYy0yUTZyQ3VzTlE0Y3RySGtYbko5cGZubklHLWREUHBlcTRtdGI0QTBFSmdxTUdWcGxoU0JQY0ZkZEFNamQtYTI5VVlOamZaNXBkOFZjVHJodG5NYklxbjZ1TFFiOU5nUzZyZEhfX2xCWXVfUXZzbWc1ZjRmNHk4Ql91WlYwRzBGRHVoY2w1V2tPM3ZHYjA5aGhvaWNaUFlyd0hwbl9iR1d3R3lKSHVFeHlUUE9XUkJyel9HTC1rcjRBWElJS0xVZ1ltZTVQUHJhcVhxVXJSdmJXeW1FOE9rSVdIbER0OXplYVJhMzFoQjJWYjIzc3l4Q05SSFh3?oc=5",
+    "rawTitle": "SP Chief Akhilesh Yadav: 'सुबह से शाम तक...' अखिलेश यादव के इस बयान से सियासी हलचल तेज!\n\n#AkhileshYadav #SamajwadiParty #UPPolitics #LucknowNews #dynamitenews - Facebook"
+  },
+  {
+    "id": "n_1798462989493_2",
+    "cat": "NATIONAL",
+    "topic": "देश",
+    "tags": [
+      "#स्पाइसजेट",
+      "#कर्मचारी",
+      "#वायरलवीडियो"
+    ],
+    "t": "'हम किराया नहीं दे पा रहे, बच्चे भूखे हैं...' स्पाइसजेट कर्मचारी का छलका दर्द",
+    "s": "स्पाइसजेट एयरलाइन के एक कर्मचारी का वीडियो सोशल मीडिया पर वायरल हो रहा है, जिसमें वह अपनी आर्थिक तंगी बयां कर रहा है।",
+    "pts": [
+      "वेतन न मिलने से कर्मचारी परेशान",
+      "वायरल वीडियो में छलका दर्द",
+      "कर्मचारियों के सामने आई गंभीर आर्थिक समस्या"
+    ],
+    "b": [
+      "दिग्गज एयरलाइन कंपनी स्पाइसजेट से जुड़ी एक बेहद परेशान करने वाली खबर सामने आई है। कंपनी के एक कर्मचारी का वीडियो तेजी से वायरल हो रहा है, जिसमें वह रोते हुए अपनी बदतर आर्थिक हालत के बारे में बता रहा है।",
+      "कर्मचारी का कहना है कि उसे समय पर सैलरी नहीं मिल रही है, जिससे मकान का किराया देने और बच्चों का पेट भरने तक के लाले पड़े हुए हैं। इस वीडियो ने एविएशन सेक्टर की कार्यप्रणाली पर सवाल खड़े कर दिए हैं।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "नई दिल्ली",
+    "tm": "28 दिस॰, 06:09 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "😢",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNYUlqRG5CY2h5YWU3Mkp1Ni12Qk1YQlZFbUtUVllZSm1yLVVzclBITkVobHFnNjJlRFI3R3FiZ0UxZ2RTSUxyLVF0LUlKckZIUFpVY2FJWkxrcjFQcERCQWJTeFU2ZExfSnVMTm15cktxS1pMUkxMWXdzYnkwV21ydlJvaEdWS0pJTGxhZGxjVEg3R08tOXE3TlFWVWFOWWlQb19VMnJtcTV4M2FDUGZqTTM5YnBxcGQwZTVCcnZWYU9BMkFXU1BxMXIwNm9Qd3VFTXRjMDZLc21tMDZfdnJ0b3k2SC10d9IB6wFBVV95cUxQT2tsZFVvTEJuUHRfbERaUElqdS1vTXAzOGpfNHRMcWtJeE1nZC01bVlBeDlFMzNwLUdEZTdKMEx0VEN4a0QwYzIwbTgydkxfRk56OU96QVUtODNsc2p0RTY0d2gtMWVodmk5Q1h0S0hpMTZKRzJvczdxRHMyVGZNdEpvek8tcWpLQmZuNmFmWHE4ZHZxclJGOHpBZlNDa3h6UWZKb1BZdlY1b0g0cDFZUXQtaFNvb0xfWjJaWnlWVHVybWtXZ1hOWXpwb2F6MU5DMm5wM1FPNmFIM2ZsUVM4bDJDS0w5SXBpelo4?oc=5",
+    "rawTitle": "'हम किराया नहीं दे पा रहे, बच्चे भूखे हैं... हमारी जिंदगी बर्बाद कर दी', SpiceJet कर्मचारी का छलका दर्द, VIDEO - AajTak"
+  },
+  {
+    "id": "n_1798462989493_3",
+    "cat": "NATIONAL",
+    "topic": "व्यापार",
+    "tags": [
+      "#महिंद्रा",
+      "#ऑटोमोबाइल",
+      "#व्यापार"
+    ],
+    "t": "Baby Scorpio: सामने आया नया वीडियो, रोड पर दिखी Mahindra Vision S",
+    "s": "महिंद्रा की आने वाली नई गाड़ी 'विजन एस' (बेबी स्कॉर्पियो) का नया वीडियो सड़क पर टेस्टिंग के दौरान सामने आया है।",
+    "pts": [
+      "सड़क पर टेस्टिंग के दौरान दिखी गाड़ी",
+      "ऑटो बाजार में बेबी स्कॉर्पियो की चर्चा",
+      "शानदार लुक और फीचर्स की उम्मीद"
+    ],
+    "b": [
+      "भारतीय बाजार में महिंद्रा की गाड़ियों का क्रेज हमेशा से देखने को मिलता है। हाल ही में कंपनी की नई एसयूवी 'महिंद्रा विजन एस', जिसे लोग 'बेबी स्कॉर्पियो' भी कह रहे हैं, उसका नया वीडियो सामने आया है।",
+      "यह गाड़ी सड़क पर टेस्टिंग के दौरान स्पॉट की गई है, जिससे इसके जल्द ही बाजार में लॉन्च होने की अटकलें तेज हो गई हैं। कार प्रेमियों को इसके लुक और कीमत का बेसब्री से इंतजार है।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "मुंबई",
+    "tm": "28 दिस॰, 05:53 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🚙",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSzN3MjE0Y0tCbmlCM3h4NVIzdmRoQ2hqZU1KN2Y3M1JlcE1vd0tiX09wVU13YUNlWWkzR1kzYlZMT3BfS1huc2QtaGJHdDd4VHNiUi1IU0x4XzlZRFRGSl9aLXpmMjhCVEhKeHdNWjExX0lCeW9LZWJRS1kyb2FTSE9JcUhfV2JiZ2RZWHZFZERoWnBZaG9xQ3UwaG9vUnNUbElCMnRlWXhMOEdGdGxoWTFuWWIySnM2Tm1xONIBwgFBVV95cUxOVWxUOXdlZThnMlZfVl9WdEtpdEg0NkdNSTlQMDl0eGJ6Z214dUE4NUQwSU81ZUxELWgxbTZJWF9vaDN3cXh1U0JRTzliUjZwUmNtR1YxVjE5NDBMemRUOHBMOEhYalpYZjduY2RGWkJrdGVfWUU3VlZnNlFpbXpHQnFjanZMZ1JRUWpLRHBtd2RqRnJnd2h3MzZqR3ByMUo0bEhEcFdJM0huSFNPUDQ2My1DaVctaTJLZjJvZnJNX1BKUQ?oc=5",
+    "rawTitle": "Baby Scorpio: सामने आया नया वीडियो, रोड पर दिखी Mahindra Vision S - AajTak"
+  },
+  {
+    "id": "n_1798462989493_4",
+    "cat": "NATIONAL",
+    "topic": "राजनीति",
+    "tags": [
+      "#राहुलगांधी",
+      "#संसद",
+      "#राजनीति"
+    ],
+    "t": "राहुल गांधी ने आदिवासी सांसदों को कहा 'वनवासी', किरेन रिजिजू का पलटवार",
+    "s": "लोकसभा में राहुल गांधी के बयान पर केंद्रीय मंत्री किरेन रिजिजू ने कड़ी आपत्ति जताई और कहा कि सर्टिफिकेट न दें।",
+    "pts": [
+      "लोकसभा में राहुल गांधी का संबोधन",
+      "बीजेपी सांसदों को 'वनवासी' कहने पर विवाद",
+      "किरेन रिजिजू ने दी तीखी प्रतिक्रिया"
+    ],
+    "b": [
+      "संसद के सत्र के दौरान पक्ष और विपक्ष के बीच तीखी नोकझोक देखने को मिली। कांग्रेस नेता राहुल गांधी द्वारा लोकसभा में बीजेपी के आदिवासी सांसदों को लेकर दिए गए एक बयान पर सियासत गरमा गई है।",
+      "इस बयान पर केंद्रीय मंत्री किरेन रिजिजू ने कड़ा ऐतराज जताते हुए कहा कि किसी को भी इस तरह का सर्टिफिकेट देने का अधिकार नहीं है। सदन में इस मुद्दे को लेकर काफी हंगामा हुआ।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "नई दिल्ली",
+    "tm": "28 दिस॰, 05:17 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🏛️",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUDVQNWFqeG56RmlHYWNVcHc4RWkzMFo1eXNOOGFoUnpSMHhjeUdhYVFOQnhNZDFnWEFXa21QOFdHRkI4VU1iWUxsOWlmZ2dLdTRybTBNWXdmOE51S2lvMlBlT2xXbnRLcTlRY2Iya0NlbnRzU01LcVpvQVhkWVRlOGlhdzdfclVObUZMclNQeFRMZW96UmhQdkxscHY0WlFtWnJCaDNCX09rS2lrejAw?oc=5",
+    "rawTitle": "राहुल गांधी ने लोकसभा में BJP के आदिवासी सांसदों को कहा 'वनवासी', किरेन रिजिजू ने कहा- 'आप सर्टिफिकेट मत दी - India TV Hindi"
+  },
+  {
+    "id": "n_1798462989493_5",
+    "cat": "NATIONAL",
+    "topic": "उत्तर प्रदेश",
+    "tags": [
+      "#चिरागपासवान",
+      "#यूपीचुनाव",
+      "#राजनीति"
+    ],
+    "t": "उत्तर प्रदेश की सभी 403 सीट पर चुनाव लड़ने की तैयारी में चिराग पासवान",
+    "s": "लोक जनशक्ति पार्टी (रामविलास) के प्रमुख चिराग पासवान ने यूपी की सभी विधानसभा सीटों पर चुनाव लड़ने के संकेत दिए हैं।",
+    "pts": [
+      "LJP (रामविलास) का यूपी चुनाव पर फोकस",
+      "सभी 403 सीटों पर संगठन विस्तार की तैयारी",
+      "एनडीए गठबंधन में हलचल"
+    ],
+    "b": [
+      "बिहार की राजनीति में मजबूत पकड़ बनाने के बाद अब चिराग पासवान की पार्टी लोक जनशक्ति पार्टी (रामविलास) ने उत्तर प्रदेश का रुख किया है। पार्टी ने यूपी की सभी 403 विधानसभा सीटों पर अपने दम पर चुनाव लड़ने की तैयारी शुरू कर दी है।",
+      "पार्टी कार्यकर्ताओं को मजबूत करने और संगठन का विस्तार करने के लिए बैठकों का दौर शुरू हो चुका है। चिराग के इस कदम से आगामी चुनावों के समीकरणों पर असर पड़ सकता है।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "लखनऊ",
+    "tm": "28 दिस॰, 05:16 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "📈",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNc1k4eWZGSXRhWnJLN3VTMm5ma2NQb215dE5sZmpMaldPbG8zN3ZBeWhpQ09rV2pzU1pxSFBVWlcxc0I4a1h5RWtRUG1Na2lQQ3Q0eXBDckxuMV83YUpBUmsteGdQNW5qOUdZS3BURWIybWU4d0t0dHR0VHNCRlcyVFZ2TktqYWpJdEZDUFNteXlaanllbERKTFhGeW9JNnFIekpjVzhDOEtzU2NGNFVWeVpXQnM3ZnNMcjRlYW1zT2o1Z1JZLW5yVU9qZEdGSndablJVT3FXMG40NU1VOWfSAeMBQVVfeXFMTmlmTWhCWVdzOFFwODZ0aE5QOG9kX1Fxbmxha25MckxwVlltS2I1Q3FPMk44V1RjRHlVT0E1VERUdmZENGw3emdMUXhrbUJ4RWl6ZEN1MFM5dmR3eDdYVzhzQzVsZzBMX3l3anpnRmM2Y1pScFAtYlhzLWRCODhnajYyTHRFZC11d1FpdW5MdTJNX1pERzVoRTZrM1BTVy11bmtEZ1pLSVl5M3gxRDIwbVluUFdHbGxhN19OYzFmYzZYUTZqck9MQzU4V0Z5eHh2eWQ1b3Y1bG91STk5RkRIdF91aFE?oc=5",
+    "rawTitle": "उत्तर प्रदेश की सभी 403 सीट पर चुनाव लड़ने की तैयारी में चिराग पासवान - ETV Bharat"
+  },
+  {
+    "id": "n_1798462989493_6",
+    "cat": "NATIONAL",
+    "topic": "देश",
+    "tags": [
+      "#रेलवे",
+      "#उत्तरप्रदेश",
+      "#विकास"
+    ],
+    "t": "लखनऊ के रेलवे स्टेशनों का होगा आधुनिकीकरण, 350 करोड़ से संवरेंगे 147 स्टेशन",
+    "s": "उत्तर प्रदेश में रेलवे इन्फ्रास्ट्रक्चर को बढ़ावा देते हुए 350 करोड़ रुपये की लागत से 147 स्टेशनों का आधुनिकीकरण होगा।",
+    "pts": [
+      "350 करोड़ रुपये का भारी बजट आवंटित",
+      "प्रदेश के 147 रेलवे स्टेशनों का होगा कायाकल्प",
+      "यात्रियों को मिलेंगी आधुनिक सुविधाएं"
+    ],
+    "b": [
+      "भारतीय रेलवे लगातार यात्रियों को विश्वस्तरीय सुविधाएं देने के प्रयास में जुटा है। इसी कड़ी में उत्तर प्रदेश के रेलवे स्टेशनों की तस्वीर बदलने के लिए एक बड़ा प्लान तैयार किया गया है।",
+      "लगभग 350 करोड़ रुपये की लागत से लखनऊ समेत यूपी के कुल 147 स्टेशनों का आधुनिकीकरण किया जाएगा। इससे यात्रियों को आधुनिक प्रतीक्षालय, वाई-फाई और बेहतर सुरक्षा जैसी सुविधाएं मिलेंगी।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "लखनऊ",
+    "tm": "28 दिस॰, 04:59 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🚂",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNG9qUjRZQndROFRray1XQ3cxMS1BZ3hOeTRVMy14WDF0Ym9Ya2dOVDgyMmR4VGM2TnhUalNrUl9fVERJc0QxM0NnSngtZ2lpbjc5Xzc4UlJHZDZvRzB3SzFtZUhnejR5ZDdldWxOcWlaN01XQjdsMWlIWllGZGlTU3htWElCRkR2cENEeDZxcG12WHE1T0ZodDdDeHBYX2d3bjd1MHlaSU56eFhpa2t6cjhCWXMyS3ZwWUVjTHNpV3FTSGRuNFBJ0gHUAUFVX3lxTFBoeC1VT1pKVnh6WDMwT2JWU1AxTWN2NmNSdjZvdEY4VEZrX1lBblZKWUVtOHRKWTVKNUt2V1hPRWdtN0VMQ2gyZ3ZheTdNR3VtXzhxWUJVZWNtclJiVHltMG9KNzd2QUJWajFUaE1kc0tISnJlX2NxT0M0QjJYT0gxMXI5SVdNejNKUDZtSEtSbFRWVi1maVBrNDhKdUh6ZUstSWRmQ0JaMzVwdnp0LUFYdzhxSnEtZlU5UUJ2dFVLQ0poTml4TGFDZ0JoVGZ4dk9LWmcy?oc=5",
+    "rawTitle": "लखनऊ के रेलवे स्टेशनों का होगा आधुनिकीकरण, 350 करोड़ रुपये से संवरेंगे यूपी के 147 स्टेशन - Navbharat Live"
+  },
+  {
+    "id": "n_1798462989493_7",
+    "cat": "NATIONAL",
+    "topic": "मनोरंजन",
+    "tags": [
+      "#मामिताबैजू",
+      "#साउथसिनेमा",
+      "#मनोरंजन"
+    ],
+    "t": "पांच फिल्में, पांच सुपरस्टार और 1000 करोड़ की चर्चा: कौन हैं मामिता बैजू?",
+    "s": "साउथ सिनेमा की नई सनसनी मामिता बैजू अपनी बैक-टू-बैक फिल्मों और शानदार सफलता के चलते सुर्खियों में हैं।",
+    "pts": [
+      "साउथ सिनेमा की उभरती हुई स्टार",
+      "कई बड़े सुपरस्टार्स के साथ काम",
+      "1000 करोड़ के क्लब की चर्चा में नाम"
+    ],
+    "b": [
+      "साउथ फिल्म इंडस्ट्री में इन दिनों एक नए चेहरे की जबरदस्त चर्चा है, जिनका नाम मामिता बैजू है। बहुत कम समय में उन्होंने अपनी एक्टिंग के दम पर दर्शकों के दिलों में एक खास जगह बना ली है।",
+      "मामिता ने कुछ ही फिल्मों में बड़े-बड़े सुपरस्टार्स के साथ स्क्रीन शेयर की है और उनकी फिल्मों की कुल कमाई ने बॉक्स ऑफिस पर धमाल मचा दिया है, जिससे वह इंडस्ट्री की नई सनसनी बन गई हैं।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "चेन्नई",
+    "tm": "28 दिस॰, 04:52 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🌟",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMHFzU2pSZkg3OXI4S3VsWV9VQ3l4aWh3ZF9mMzA3ano1d1YxT2R0UzlyZDdnTEhGTlMyeXdMZWNNalVMVWY3Q3JmeHlaa3l2RjZLY1ZfaU9qaVB4QUlBV0hiZ2F6eDlJVXZHVEw0c2tfamtRalhqRV9qaXlBZUE2eGszMHpST3BFa1RCWS15allYUnlLQUlPYV9abWEyMXJ0MGQ3ck92V3N2OG5EdmZScmxlQ1FtODFVelRodG02RUp5ZzdIV1BnVm9TdHJmOVVxS0R30gHYAUFVX3lxTE9jN2d3NkstUVIzM0JhejdwYk5weHVSQzFpdzVrdGZ1Z3VfZ0ZnZWpjQVdoQ1JVYnJQRGVvSGk4RUxaUUJTdWs5aTZhVXNyVWhYUXp4ZE05bHZ3S2FqMDN0dk9VRVlWX2JyRmoxVHpWV3R3STNiTEVoMVpKa3NDSFkxUExhU0V5T2JvT2E3eUplZVBEU0IzdFNuSVgtdV9qdkJYekxNZ1JFa3dwTjFYdDMyekVLWG1mVW5DamY0ejUxS0E3MUlxTzZJejllQkFya2F4ZUNNSk5aNQ?oc=5",
+    "rawTitle": "India's Biggest Female Superstar Mamitha Baiju: पांच फिल्में, पांच सुपरस्टार और 1000 करोड़ की चर्चा, कौन है साउथ की नई सनसनी मामिता बैजू? - AajTak"
+  },
+  {
+    "id": "n_1798462989493_16",
+    "cat": "NATIONAL",
+    "topic": "विज्ञान",
+    "tags": [
+      "#विज्ञान",
+      "#अंतरिक्ष",
+      "#तारा"
+    ],
+    "t": "तारे का चुंबकीय क्षेत्र खींच रहा है ग्रह का हाइड्रोजन",
+    "s": "वैज्ञानिकों ने एक ऐसे तारे का पता लगाया है जिसका चुंबकीय क्षेत्र उसके पास के ग्रह से हाइड्रोजन खींच रहा है।",
+    "pts": [
+      "तारे और ग्रह के बीच अनोखी अंतःक्रिया देखी गई।",
+      "चुंबकीय क्षेत्र के प्रभाव से ग्रह की गैस बाहर आ रही है।",
+      "अंतरिक्ष विज्ञान में इसे एक महत्वपूर्ण खोज माना जा रहा है।"
+    ],
+    "b": [
+      "हाल ही में वैज्ञानिकों ने अंतरिक्ष में एक ऐसा दुर्लभ मामला दर्ज किया है जिसमें एक तारे का शक्तिशाली चुंबकीय क्षेत्र उसके परिक्रमा कर रहे ग्रह से हाइड्रोजन गैस को अपनी ओर खींच रहा है।",
+      "यह खोज खगोल विज्ञान के क्षेत्र में ग्रहों के वायुमंडल और उनके विकास को समझने में एक नया मील का पत्थर साबित हो सकती है।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "नई दिल्ली",
+    "tm": "28 दिस॰, 03:33 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🌌",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMixgJBVV95cUxORS1EMmZqVHVKVU04S2J0b0YzdExka1Vick0xRWFUQ0NZQldfU2ZoM1Q4R2hiSkdCLUQyajNoX2QtWDhJRV92YUh0MGNJY3V3V2NOenVoM25vdXZOWGxGTEtMN213aVE3dkNWVGFYaFpvTTdzR29PZF9BLW8wQmx0UmFEQ3hCWjk2SXpTZzVVRnlEenF0NlA4M3AwMXNOdVZUa01hTHAtTFZ2MElxeFZpV3V3cTFqYzhKS2k1cFhaNTRTMmFPUGxmYnV6MXlKZ1RaUHBnZzdfZS1tZU95NGI1aG9LSE8yV0U0NHg4N0E0M0Nnd2lReUhzU0lVb296ZDRBenJyS19SYW9WaXlicUpMZVdIMXlHdVlINFp0UkNQYTBNR0tyLUFEXzNFbW1tQjhaS1FlcEpMYkFVXzZWRm1rUmZxVVN5QQ?oc=5",
+    "rawTitle": "तारे का चुंबकीय क्षेत्र ग्रह का हाइड्रोजन वापस खींच रहा है - GK Today"
+  },
+  {
+    "id": "n_1798462989493_17",
+    "cat": "NATIONAL",
+    "topic": "उत्तर प्रदेश",
+    "tags": [
+      "#उत्तरप्रदेश",
+      "#IAS",
+      "#प्रशासन"
+    ],
+    "t": "उत्तर प्रदेश में तीन आईएएस अफसरों का हुआ ट्रांसफर, कामिनी रतन चौहान को मिला अतिरिक्त प्रभार",
+    "s": "यूपी सरकार ने प्रशासनिक फेरबदल करते हुए तीन वरिष्ठ आईएएस अधिकारियों के तबादले किए हैं।",
+    "pts": [
+      "तीन आईएएस अधिकारियों की नई तैनाती की गई है।",
+      "कामिनी रतन चौहान को महत्वपूर्ण अतिरिक्त प्रभार सौंपा गया है।",
+      "प्रशासनिक व्यवस्था को बेहतर बनाने के लिए यह कदम उठाया गया है।"
+    ],
+    "b": [
+      "उत्तर प्रदेश शासन ने प्रशासनिक अमले में फेरबदल करते हुए तीन आईएएस अधिकारियों के तबादले कर दिए हैं। इस फेरबदल के तहत वरिष्ठ अधिकारी कामिनी रतन चौहान को महत्वपूर्ण अतिरिक्त प्रभार सौंपा गया है।",
+      "शासन का मानना है कि इन बदलावों से राज्य में प्रशासनिक कार्यों में और अधिक तेजी और पारदर्शिता आएगी।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "लखनऊ",
+    "tm": "28 दिस॰, 03:23 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🏛️",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQT0xSVlY0NWdEZk13dm5oYXhyQmdkZHl5TVpRTWpBemxrY0lucGZWbUg1Vl9MdjY0UzJWRXBZTG5SNVE0UDZKZkFxdDREaVJ1Mkt0bzQxd085eVBIZEkyVENMV2w0SU9Vb1dTVkJRdkZXTEJIYXpxNkNrcmlKbUdyTEVGQnFSMXByQlZHU0ZzMzE5b2dsaThFNzdISzVTTThQOFJBbC0zMXRJaUx6RGFxaVhwdExKWFJoOGIwcDJqMDJfcXpIVmtuc1EyT1FxZ3hrMmsxcVBpTXgzMGNzUXREaGIzV1JkSEJ5VWY2ZllOdGs?oc=5",
+    "rawTitle": "उत्तर प्रदेश में तीन आईएएस अफसरों का ट्रांसफर, कामिनी रतन चौहान को सौंपा गया अतिरिक्त प्रभार - Jagran"
+  },
+  {
+    "id": "n_1798462989493_18",
+    "cat": "WORLD",
+    "topic": "टेक",
+    "tags": [
+      "#माइक्रोसॉफ्ट",
+      "#सत्यनडेला",
+      "#AI"
+    ],
+    "t": "AI से दुनिया बदलने वाले माइक्रोसॉफ्ट के सीईओ सत्य नडेला को क्यों सता रही है चिंता?",
+    "s": "सत्य नडेला ने आर्टिफिशियल इंटेलिजेंस के प्रभाव पर चिंता जताई है और पूछा है कि क्या इससे इंसानों की जिंदगी सचमुच बेहतर हुई है।",
+    "pts": [
+      "माइक्रोसॉफ्ट के सीईओ सत्य नडेला ने AI के भविष्य पर विचार रखा।",
+      "उन्होंने तकनीक के मानवीय जीवन पर पड़ने वाले असर पर सवाल उठाए।",
+      "तकनीकी दिग्गजों के बीच AI की नैतिकता को लेकर चर्चा तेज हो गई है।"
+    ],
+    "b": [
+      "आर्टिफिशियल इंटेलिजेंस (AI) की दुनिया में क्रांति लाने वाले माइक्रोसॉफ्ट के मुख्य कार्यकारी अधिकारी (CEO) सत्य नडेला ने अब इस तकनीक के प्रभावों को लेकर कुछ गंभीर चिंताएं व्यक्त की हैं।",
+      "उन्होंने एक साक्षात्कार में सवाल उठाया है कि क्या वास्तव में AI के आने से इंसानों की दैनिक जिंदगी बेहतर हुई है या यह मानवता के लिए नए खतरे पैदा कर रहा है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "वाशिंगटन",
+    "tm": "28 दिस॰, 03:22 pm",
+    "rt": "3 मिनट पढ़ें",
+    "e": "💻",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORzB0Q0tFVDVrLXFlMjhCcmlRaTdERGFsd0ZmZVlwZGZrRS1ENHR0dWpCb2pHc2t6dE85aFk4RnI5MzMxdWhrdmVSS3NINUI1dThlOVBWcl9RYnpJTlZHQzljclRpMWtGY20tVnNYUXlfWmRFMWRVcjRmdE9zc3lLOTBxSFBGeWlPRlNSMjNoTFNuXzVDdWp6MXhGNzlKamU4UDFMZXlSY2lnNFVMOGtZbUs1ekdCZWlaQ2o1cHYtV2RpdUFrVF92ZURUZ2VCX3RL0gHWAUFVX3lxTE1BR1BxUXhlT3pNYk1WeVBQZW9xYUdhR1lTSTVmVmZEeHRIRXI3YzBfU3NNNmxxU0VyYjJJVVZkMzJHUUtFbW03OTJxUW1xMnludDdLY3BZeTZTbFhwMFRoTmtDVXZVbHFfYjIzSTFaNTRzRVJBdHVLQnZXTXhYd0dwNy1uWVQ0OUdjUWdjeDRBZkM1Nm9uNTNJQTR5bDlPNTg0WVI2dG4xdmtZQk9MS3ZGbGcxdzcwWU1FRXNDdWplZjdfaXdOWjgxcFNkTHlCUi1VOGlyeHc?oc=5",
+    "rawTitle": "AI से दुनिया बदलने निकले Microsoft CEO सत्य नडेला को ही होने लगी चिंता, बोले- क्या इंसानों की जिंदगी बेहतर हुई? - AajTak"
+  },
+  {
+    "id": "n_1798462989493_19",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#बांग्लादेश",
+      "#शेखहसीना",
+      "#राजनीति"
+    ],
+    "t": "'शेख हसीना की लाश को भी बांग्लादेश में नहीं दफनाने देंगे', पीएम के सहायक की धमकी",
+    "s": "बांग्लादेश में राजनीतिक तनाव जारी है, जहाँ एक शीर्ष अधिकारी ने शेख हसीना के खिलाफ कड़ी टिप्पणी की है।",
+    "pts": [
+      "बांग्लादेश से शेख हसीना को लेकर तीखी प्रतिक्रिया सामने आई।",
+      "राजनीतिक गलियारों में इस बयान के बाद हलचल तेज हो गई है।",
+      "देश में सुरक्षा और कानून व्यवस्था की स्थिति नाजुक बनी हुई है।"
+    ],
+    "b": [
+      "बांग्लादेश में जारी राजनीतिक उथल-पुथल के बीच देश से बेहद आक्रामक बयान सामने आ रहे हैं। प्रधानमंत्री के एक करीबी सहायक ने शेख हसीना को लेकर विवादित और कड़ी टिप्पणी करते हुए तीखी धमकी दी है।",
+      "इस बयान के बाद दोनों देशों के बीच कूटनीतिक और राजनीतिक स्तर पर तनाव बढ़ने की आशंका जताई जा रही है, जबकि स्थिति लगातार गंभीर बनी हुई है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "ढाका",
+    "tm": "28 दिस॰, 03:20 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "⚠️",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPcl9peUNDOUltR0F1RnJjUExubFI1SnNwSDRZNG5qV2U5a3FmQ3NEVW9JQWtYdFd2VHpmSFZYdDNiYnBjaE1OVU1nVDdHNXhlTkZrdVFqTjF4TEtxeDE1YnFXckdNRXBlMEswUlFZWTBTd3VETDFkRXI1NVRvMU5IRy1GSlg3UVFoUmdySHgyZWxHUzRIazRwNVFjOUF3YWNOamtSdXJhSkFEN1ZWUm51a1ZRd05vbDNjVVFhOXVzZGpQeFFKeEk3bnBuOGU4R2dvYThjbHQ3VWRHV1NHVVZXRW9PQ2RsN1QyTDFlRS1Kd3NkQnVoLTB0Y1hQd203NWlLQi15MEp2dDJvRm5ET1E?oc=5",
+    "rawTitle": "'शेख हसीना की लाश को भी बांग्लादेश में नहीं दफनाने देंगे', PM तारिक रहमान के सहायक ने दी धमकी - India TV Hindi"
+  },
+  {
+    "id": "n_1798462989493_20",
+    "cat": "WORLD",
+    "topic": "स्वास्थ्य",
+    "tags": [
+      "#स्वास्थ्य",
+      "#केंसर",
+      "#वियतनाम"
+    ],
+    "t": "17 वर्षीय कैंसर रोगी को डॉक्टरों ने दी वियतनामी खान-पान की आदतों को लेकर चेतावनी",
+    "s": "वियतनाम में एक युवा कैंसर मरीज को डॉक्टरों ने खान-पान की खास आदतों को बदलने की सलाह दी है।",
+    "pts": [
+      "17 वर्षीय कैंसर पीड़ित की डाइट पर डॉक्टरों ने ध्यान केंद्रित किया।",
+      "पारंपरिक वियतनामी खान-पान को लेकर विशेष निर्देश दिए गए।",
+      "कैंसर के इलाज के दौरान पोषण और आहार की भूमिका अहम बताई गई।"
+    ],
+    "b": [
+      "वियतनाम में एक 17 वर्षीय कैंसर रोगी को चिकित्सा विशेषज्ञों ने उनकी खान-पान की आदतों को लेकर आगाह किया है। डॉक्टरों का मानना है कि कुछ विशेष खाद्य पदार्थ इस स्थिति में मरीज के स्वास्थ्य पर प्रतिकूल प्रभाव डाल सकते हैं।",
+      "इस मामले के बाद स्वास्थ्य विशेषज्ञों ने युवाओं में खान-पान की आदतों और जीवनशैली में सुधार करने की आवश्यकता पर जोर दिया है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "हनोई",
+    "tm": "28 दिस॰, 03:04 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🏥",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONnlrWTZzaWhEWnA0aTJ1a2hkU3NPTHgzUG8xU0t1YlZVVkx5ME5NSldCM053UHFUbVZGWUVIcWFyb2J3Y21RODJDNF8yY01kbmZIV0FFV1ZrUWRUTkNjRVI4LTVIdDMzcGxjbldxUGtFQ3pRbzcwTFBCTE5uU1p2djJ6a2E1MldacTFHcHFMNGpUSHJYWTkySkQzR3o?oc=5",
+    "rawTitle": "एक 17 वर्षीय कैंसर रोगी को डॉक्टरों से वियतनामी खान-पान की आदतों के बारे में चेतावनी मिलती है। - Vietnam.vn"
+  },
+  {
+    "id": "n_1798462989493_21",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#बांग्लादेश",
+      "#शेखहसीना",
+      "#हिंसा"
+    ],
+    "t": "बांग्लादेश में हालात बेकाबू: शेख हसीना को रोका गया, ढाका में हिंसा और कई लोगों की मौत",
+    "s": "ढाका में बिगड़ते हालातों के बीच शेख हसीना को बांग्लादेश जाने से रोक दिया गया है और वे वापस दिल्ली लौटेंगी।",
+    "pts": [
+      "ढाका में हिंसक प्रदर्शनों के बाद स्थिति तनावपूर्ण बनी हुई है।",
+      "शेख हसीना की यात्रा को रद्द कर उन्हें वापस दिल्ली लौटना पड़ रहा है।",
+      "हिंसा में कई लोगों के मारे जाने की खबर से हड़कंप मच गया है।"
+    ],
+    "b": [
+      "बांग्लादेश की राजधानी ढाका में हालात लगातार बद से बदतर होते जा रहे हैं। हिंसक प्रदर्शनों और खराब सुरक्षा व्यवस्था के चलते शेख हसीना को बांग्लादेश में प्रवेश करने से रोक दिया गया है, जिसके बाद वे अब वापस नई दिल्ली लौट रही हैं।",
+      "इस भयंकर हिंसा में कई लोगों के हताहत होने की खबर है, जिससे अंतरराष्ट्रीय समुदाय भी चिंतित नजर आ रहा है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "ढाका",
+    "tm": "28 दिस॰, 02:55 pm",
+    "rt": "3 मिनट पढ़ें",
+    "e": "🔥",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNVk9YaHc3QnlSdlNaV201M25LQVJmTTB0b2lwbjlMVTBZWVhZSzNUcVgxSldkSm1sb21iYUkwUkdEUlVfZzdzOXlNbWtmUUJ6S1E5ZDFyMk9xUi1xaXFoVUtkV3VRMjdxNVJqcS12SnlvU1Z2dDJ3RVBUNGt4NGtqWE5LVTFIWG1rMTE3cVFXVzktYjEyRkxRVkRDdHc5eEhlSmstS2ZaQmcxOVpRSmJybS1ScVhILXRzRGZpOEhnLTVoSEdPTEt2UlozRHdhVkNvS2dmbC04OHI1UmhaLWJBU3R5UkNuT0tZb0dQeVBB?oc=5",
+    "rawTitle": "LIVE: शेख हसीना को बांग्लादेश जाने से रोका गया, अब वापस लौटेंगी दिल्ली, ढाका में बिगड़े हालात, कई के मारे ज - India TV Hindi"
+  },
+  {
+    "id": "n_1798462989493_22",
+    "cat": "WORLD",
+    "topic": "खेल",
+    "tags": [
+      "#क्रिकेट",
+      "#MCG",
+      "#ऑर्स्ट्रेलिया"
+    ],
+    "t": "MCG टेस्ट में टॉम ब्लंडेल ने रचा इतिहास, ऑस्ट्रेलियाई गेंदबाजों के छुड़ाए छक्के",
+    "s": "टॉम ब्लंडेल ने शानदार प्रदर्शन करते हुए मेलबर्न टेस्ट में रिकॉर्ड्स की झड़ी लगा दी है और ऑस्ट्रेलियाई टीम को मुश्किल में डाल दिया।",
+    "pts": [
+      "टॉम ब्लंडेल ने शानदार बल्लेबाजी का मुजायरा पेश किया।",
+      "MCG टेस्ट मैच में कई नए रिकॉर्ड अपने नाम किए।",
+      "ऑस्ट्रेलियाई गेंदबाजों को विकेट के लिए कड़ी मशक्कत करनी पड़ी।"
+    ],
+    "b": [
+      "मेलबर्न क्रिकेट ग्राउंड (MCG) पर खेले जा रहे मुकाबले में कीवी बल्लेबाज टॉम ब्लंडेल ने अपने खेल से सभी को हैरान कर दिया है। उन्होंने बेहतरीन बल्लेबाजी करते हुए ऑस्ट्रेलियाई गेंदबाजों के पसीने छुड़ा दिए और मैदान पर रिकॉर्ड्स का अंबार लगा दिया।",
+      "इस शानदार पारी की बदौलत उनकी टीम ने मैच में मजबूत पकड़ बना ली है और कंगारू टीम पर दबाव साफ नजर आ रहा है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "मेलबर्न",
+    "tm": "28 दिस॰, 02:29 pm",
+    "rt": "3 मिनट पढ़ें",
+    "e": "🏏",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQSzh4WEl6TzJwamx6dEZtZXFhMm5vTFFuNDNXc3RmNFd3eFAwRWFkN0ZPWkVGMGZ1XzhsWkVnVV9NUWFVb3AwcDU3OXdnNTFlRzN3TWFrRm5Ub2MxODlHRnNVSlRDWTZXS1ptWFR3dTdOVlNzM0ZualdfNDFmVl9ySWJwWENVb1ZmMzcydDlxbGoxRkljYnFUOVlkSWx5NVlvVVBEazFjZE0tS1pHcGtUcm5fYjJQTE5fYmVfQk1QaWZjbXJPdUVhak8zOWtydFhvRDVqclFHcEMyY045NDYwZDgySldpOFN6M0Y4MTExMGhBclk0MHpJODVzLWYxUdIBgwJBVV95cUxPZTc3Wm1yRWVPbHpvZEE3TkdYdV95UllrSUxheXctNVNVakhZTHNFN2lKY25rSzRjVkIxZGxub2VoX1hnM1dCQldIQ0cyY3otZlYwdjFVT1dxZVhLWTVZa01mRXFQZVFoTUkyNk56S29zUURFZlFZTnJ6cFhQRFlFRFRmWDk4OU00LTdwTUw0bk13NHU3VzZoVW4zajNzVThQeDgyRC1aNEtWbDFGVWpHQXdSV21XWmY2cmlVR2JCRXZYeVNjcEhpRnphT2hqZXdEZ0VwNG1LTUxCVU4xSHI3aW1nbTFtVEI0bzdqOTJrcmVTSHJETVRhM09RSVY1WWEwcFlR?oc=5",
+    "rawTitle": "'टॉवेल लहराया, इतिहास बनाया...', टॉम ब्लंडेल के सामने ऑस्ट्रेलियाई टीम की हवा टाइट, MCG टेस्ट में लगाई रिकॉर्ड्स की झड़ी - AajTak"
+  },
+  {
+    "id": "n_1798462989493_23",
+    "cat": "NATIONAL",
+    "topic": "उत्तर प्रदेश",
+    "tags": [
+      "#UPPolice",
+      "#IPS",
+      "#तबादला"
+    ],
+    "t": "यूपी में 8 IPS अधिकारियों के तबादले, अपर्णा गुप्ता को लखनऊ से भेजा गया मुरादाबाद",
+    "s": "उत्तर प्रदेश सरकार ने बड़े पैमाने पर प्रशासनिक फेरबदल करते हुए 8 आईपीएस अधिकारियों के ट्रांसफर किए हैं।",
+    "pts": [
+      "उत्तर प्रदेश में 8 आईपीएस अधिकारियों के तबादले किए गए।",
+      "अपर्णा गुप्ता को लखनऊ से मुरादाबाद स्थानांतरित किया गया।",
+      "कानून व्यवस्था को दुरुस्त करने के लिए यह प्रशासनिक कदम उठाया गया है।"
+    ],
+    "b": [
+      "उत्तर प्रदेश सरकार ने कानून व्यवस्था को और अधिक सुदृढ़ बनाने के लिए 8 आईपीएस अधिकारियों के तबादले कर दिए हैं। इस सूची में कई अहम जिलों के अधिकारी शामिल हैं।",
+      "प्रमुख फेरबदल के तहत अपर्णा गुप्ता को लखनऊ से हटाकर मुरादाबाद भेजा गया है। शासन ने सभी अधिकारियों को जल्द से जल्द नए कार्यभार ग्रहण करने के निर्देश दिए हैं।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "लखनऊ",
+    "tm": "28 दिस॰, 02:26 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "👮‍♂️",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNVVR1WUNISzhRMVdSSmlBNm12Y2hEa3g3ZEc1RXhKNzJld19udmVEbjdOYXFPczJ4X05peTVrbE0zc2tQWjRjR0FEZm9TelpMekdYUkFnRG41TEZJcmRpREg2dFJmNVJzdjVqZ3RJRGFDcUEzaFpsODkydXhyWUpRbHZhOUFJTFR0dlVxNm9yTdIBnAFBVV95cUxPdzAxbGVLUTI4c3p5dTEtVzE3YmtlRTVjYlQ0NXdVVVFfdTVGN28wQ0FWbWhUbmVtX1l3Nm5vR0tUV2haMmNWZVBXNmxsYXF0eUR6VUdpdU4zTzlBaVRlWG5mX2hiOTg0TDBPXy1YVVVlb1FDS2lESmtLWE1PcWgxY05aOGpXT2hVU1hWMDhsOHRaeXJhX3plaHYyVUM?oc=5",
+    "rawTitle": "यूपी में 8 IPS अधिकारियों के तबादले; अपर्णा गुप्ता को लखनऊ से मुरादाबाद भेजा गया, देखें पूरी लिस्ट - Navbharat Live"
+  },
+  {
     "id": "n1",
     "cat": "NATIONAL",
     "tags": [
