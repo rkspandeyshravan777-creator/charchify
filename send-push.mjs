@@ -59,7 +59,7 @@ async function run() {
       },
       webpush: {
         notification: {
-          icon: `${BASE_URL}icon-192.png`
+          icon: `${BASE_URL}icon-192.png.png`
         },
         fcmOptions: {
           link: `${BASE_URL}?story=${encodeURIComponent(latest.id)}`
