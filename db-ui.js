@@ -25,9 +25,11 @@
     .chdb-view.open { display:block; }
     body[data-theme="dark"] .chdb-view { background:#090d16; color:#f1f5f9; }
     body[data-theme="sepia"] .chdb-view { background:#fbf6e9; color:#3b2f1e; }
-    .chdb-hdr { position:sticky; top:0; z-index:10; background:#fff; padding:14px 16px; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; }
+    .chdb-hdr { position:sticky; top:0; z-index:10; background:#fff; padding:12px 16px; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; }
     body[data-theme="dark"] .chdb-hdr { background:#0f172a; border-color:#1e293b; }
     body[data-theme="sepia"] .chdb-hdr { background:#f4ecd8; border-color:#e2d5b5; }
+    .chdb-hdr-l { display:flex; align-items:center; gap:10px; }
+    .chdb-back { border:none; background:rgba(100,116,139,.14); color:inherit; width:34px; height:34px; border-radius:50%; font-size:1.1rem; font-weight:800; cursor:pointer; display:grid; place-items:center; }
     .chdb-hdr h2 { margin:0; font-size:1.05rem; font-weight:800; }
     .chdb-sec { padding:12px 14px; }
     .chdb-card { background:#fff; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; margin-bottom:12px; }
@@ -78,6 +80,8 @@
   document.body.appendChild(toastEl);
   let tTimer;
   function showToast(msg){
+    const nativeT = document.getElementById('toast');
+    if (nativeT) nativeT.classList.add('hid');
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(tTimer);
@@ -87,7 +91,7 @@
   const videoView = document.createElement('div');
   videoView.id = 'chdb-video-view';
   videoView.className = 'chdb-view';
-  videoView.innerHTML = `<div class="chdb-hdr"><h2>🎬 वीडियो न्यूज़</h2></div><div class="chdb-sec"><div class="chdb-card" style="padding:28px 18px;text-align:center"><div style="font-size:2.4rem;margin-bottom:8px">📺</div><div style="font-weight:800;font-size:1rem;margin-bottom:6px">Charchify वीडियो सेक्शन तैयार है</div><div class="chdb-sub" style="font-size:.82rem;line-height:1.5">यहाँ आपके ताज़ा शॉर्ट्स और वीडियो न्यूज़ दिखेंगे। अभी होम टैब पर जाकर ताज़ा ख़बरें पढ़ें।</div></div></div>`;
+  videoView.innerHTML = `<div class="chdb-hdr"><div class="chdb-hdr-l"><button class="chdb-back" id="chdb-vid-back" aria-label="वापस">←</button><h2>🎬 वीडियो न्यूज़</h2></div></div><div class="chdb-sec"><div class="chdb-card" style="padding:28px 18px;text-align:center"><div style="font-size:2.4rem;margin-bottom:8px">📺</div><div style="font-weight:800;font-size:1rem;margin-bottom:6px">Charchify वीडियो सेक्शन तैयार है</div><div class="chdb-sub" style="font-size:.82rem;line-height:1.5">यहाँ आपके ताज़ा शॉर्ट्स और वीडियो न्यूज़ दिखेंगे। अभी होम टैब पर जाकर ताज़ा ख़बरें पढ़ें।</div></div></div>`;
   document.body.appendChild(videoView);
 
   const profView = document.createElement('div');
@@ -98,8 +102,65 @@
   const modal = document.createElement('div');
   modal.className = 'chdb-modal';
   modal.innerHTML = `<div class="chdb-sheet" id="chdb-sheet"></div>`;
-  modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('open'); });
   document.body.appendChild(modal);
+
+  let modalPushed = false, viewPushed = false, ignoreNextPop = false, ignoreTimer = null;
+  function markIgnorePop(){
+    ignoreNextPop = true;
+    clearTimeout(ignoreTimer);
+    ignoreTimer = setTimeout(() => { ignoreNextPop = false; }, 400);
+  }
+  function openModalUI(){
+    modal.classList.add('open');
+    if(!modalPushed){
+      try { history.pushState({ chdb: 'modal' }, ''); modalPushed = true; } catch(e){}
+    }
+  }
+  function closeModalUI(fromPop){
+    if(!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    if(!fromPop && modalPushed){
+      modalPushed = false;
+      markIgnorePop();
+      try { history.back(); } catch(e){}
+    } else {
+      modalPushed = false;
+    }
+  }
+  modal.addEventListener('click', e => { if(e.target === modal) closeModalUI(false); });
+
+  function syncCityUI(loc, emit){
+    const cur = loc || getStore('ch_loc', { state: 'उत्तर प्रदेश', city: 'बलरामपुर' });
+    if(!cur || !cur.city) return;
+    document.querySelectorAll('[data-c="LOCAL"], [data-cat="LOCAL"]').forEach(el => {
+      el.textContent = cur.city;
+    });
+    if(emit){
+      window.dispatchEvent(new CustomEvent('charchify-city-changed', { detail: cur }));
+    }
+  }
+
+  window.addEventListener('charchify-city-changed', (e) => {
+    const d = e.detail;
+    if(d && d.city){
+      const prev = getStore('ch_loc', { state: 'उत्तर प्रदेश', city: 'बलरामपुर' });
+      if(prev.city !== d.city){
+        const next = { state: d.state || prev.state || 'उत्तर प्रदेश', city: d.city };
+        setStore('ch_loc', next);
+        syncCityUI(next, false);
+        if(profView.classList.contains('open')) renderProfile();
+      }
+    }
+  });
+
+  function getPushState(){
+    const btn = document.getElementById('sbNoti');
+    const txt = btn ? (btn.textContent || '') : '';
+    const granted = (typeof Notification !== 'undefined' && Notification.permission === 'granted');
+    if(txt.includes('सेट हो रहा')) return { on: false, busy: true };
+    if(txt.includes('चालू') || granted) return { on: true, busy: false };
+    return { on: false, busy: false };
+  }
 
   function getSavedCount(){
     try { const bm = JSON.parse(localStorage.getItem('ch_bm') || localStorage.getItem('bookmarks') || localStorage.getItem('saved') || '[]'); return Array.isArray(bm) ? bm.length : 0; } catch(e){ return 0; }
@@ -113,7 +174,6 @@
 
   const savedLang = getStore('ch_lang', { code: 'hi', name: 'हिन्दी', sub: 'Hindi' });
   document.documentElement.lang = savedLang.code || 'hi';
-
   function renderProfile(){
     const loc = getStore('ch_loc', { state: 'उत्तर प्रदेश', city: 'बलरामपुर' });
     const lang = getStore('ch_lang', { code: 'hi', name: 'हिन्दी', sub: 'Hindi' });
@@ -121,9 +181,10 @@
     const isDark = document.body.getAttribute('data-theme') === 'dark';
     const fscale = getStore('ch_fscale', 'md');
     const savedCnt = getSavedCount();
+    const ps = getPushState();
 
     profView.innerHTML = `
-      <div class="chdb-hdr"><h2>प्रोफ़ाइल व सेटिंग्स</h2><span style="font-size:.75rem;color:#d32f2f;font-weight:800">Charchify</span></div>
+      <div class="chdb-hdr"><div class="chdb-hdr-l"><button class="chdb-back" id="chdb-prof-back" aria-label="वापस">←</button><h2>प्रोफ़ाइल व सेटिंग्स</h2></div><span style="font-size:.75rem;color:#d32f2f;font-weight:800">Charchify</span></div>
       <div class="chdb-sec">
         <div class="chdb-card">
           <div class="chdb-row" id="chdb-r-saved"><div class="chdb-row-l"><div class="chdb-ico">🔖</div><div><div class="chdb-title">सेव की गई ख़बरें</div><div class="chdb-sub">आपकी बुकमार्क की हुई ख़बरें</div></div></div><div style="display:flex;align-items:center;gap:8px"><span class="chdb-badge">${savedCnt}</span><span class="chdb-arr">›</span></div></div>
@@ -132,6 +193,7 @@
           <div class="chdb-row" id="chdb-r-topics"><div class="chdb-row-l"><div class="chdb-ico">⭐</div><div><div class="chdb-title">मेरे पसंदीदा विषय</div><div class="chdb-sub">${topics.length} विषय चुने गए</div></div></div><span class="chdb-arr">›</span></div>
         </div>
         <div class="chdb-card">
+          <div class="chdb-row" id="chdb-r-push"><div class="chdb-row-l"><div class="chdb-ico">${ps.busy ? '⏳' : (ps.on ? '🔔' : '🔕')}</div><div><div class="chdb-title">ब्रेकिंग न्यूज़ अलर्ट</div><div class="chdb-sub">${ps.busy ? 'सेट हो रहा है...' : (ps.on ? 'चालू है — ताज़ा अलर्ट मिलेंगे' : 'बंद है — चालू करने के लिए टैप करें')}</div></div></div><div class="chdb-sw ${ps.on ? 'on' : ''}"></div></div>
           <div class="chdb-row" id="chdb-r-dark"><div class="chdb-row-l"><div class="chdb-ico">🌙</div><div><div class="chdb-title">डार्क मोड</div><div class="chdb-sub">${isDark ? 'चालू है' : 'बंद है'}</div></div></div><div class="chdb-sw ${isDark ? 'on' : ''}"></div></div>
           <div class="chdb-row"><div class="chdb-row-l"><div class="chdb-ico">AA</div><div><div class="chdb-title">आर्टिकल फ़ॉन्ट साइज़</div><div class="chdb-sub">पढ़ने का आकार बदलें</div></div></div><div class="chdb-fbtns"><button class="chdb-fbtn ${fscale==='sm'?'on':''}" data-fs="sm">A-</button><button class="chdb-fbtn ${fscale==='md'?'on':''}" data-fs="md">A</button><button class="chdb-fbtn ${fscale==='lg'?'on':''}" data-fs="lg">A+</button></div></div>
         </div>
@@ -141,14 +203,26 @@
         </div>
       </div>`;
 
+    document.getElementById('chdb-prof-back').onclick = () => switchTab('home', false);
     document.getElementById('chdb-r-saved').onclick = () => {
       const bmBtn = document.querySelector('[data-sb="saved"], [data-c="SAVED"], #bmBtn');
-      if(bmBtn){ switchTab('home'); bmBtn.click(); }
+      if(bmBtn){ switchTab('home', false); bmBtn.click(); }
       else showToast(savedCnt ? `${savedCnt} सेव ख़बरें उपलब्ध हैं` : 'अभी कोई ख़बर सेव नहीं की गई है');
     };
     document.getElementById('chdb-r-loc').onclick = openLocModal;
     document.getElementById('chdb-r-lang').onclick = openLangModal;
     document.getElementById('chdb-r-topics').onclick = openTopicsModal;
+    document.getElementById('chdb-r-push').onclick = () => {
+      const btn = document.getElementById('sbNoti');
+      if(btn){
+        btn.click();
+        setTimeout(renderProfile, 350);
+        setTimeout(renderProfile, 1600);
+        setTimeout(renderProfile, 3200);
+      } else {
+        showToast('ब्रेकिंग अलर्ट लोड हो रहा है, कृपया पेज रिफ्रेश करें');
+      }
+    };
     document.getElementById('chdb-r-dark').onclick = () => {
       const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.body.setAttribute('data-theme', next);
@@ -183,25 +257,26 @@
         <div style="font-size:.76rem;font-weight:700;color:#64748b;margin-bottom:6px">राज्य / केंद्र शासित प्रदेश (${stList.length})</div>
         <div class="chdb-chips" style="max-height:130px">${stList.map(s => `<button class="chdb-chip ${s===selState?'on':''}" data-s="${s}">${s}</button>`).join('')}</div>
         <div style="font-size:.76rem;font-weight:700;color:#64748b;margin-bottom:6px">${selState} के जिले (${(STATES[selState]||[]).length})</div>
-        <input class="chdb-inp" id="chdb-dsearch" placeholder="जिला खोजें..." value="${query}"/>
+        <input class="chdb-inp" id="chdb-dsearch" placeholder="जिला खोजें..." value="${query.replace(/"/g, '&quot;')}"/>
         <div class="chdb-chips">${ctList.length ? ctList.map(c => `<button class="chdb-chip ${c===selCity?'on':''}" data-c="${c}">${c}</button>`).join('') : '<span class="chdb-sub">कोई जिला नहीं मिला</span>'}</div>
         <button class="chdb-btn" id="chdb-save-loc">सेव करें (${selCity})</button>`;
-      sheet.querySelector('#chdb-close').onclick = () => modal.classList.remove('open');
+      sheet.querySelector('#chdb-close').onclick = () => closeModalUI(false);
       const inp = sheet.querySelector('#chdb-dsearch');
       inp.oninput = (e) => { query = e.target.value; draw(); const el = sheet.querySelector('#chdb-dsearch'); el.focus(); el.setSelectionRange(query.length, query.length); };
       sheet.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { selState = b.dataset.s; selCity = STATES[selState][0]; query = ''; draw(); });
       sheet.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { selCity = b.dataset.c; draw(); });
       sheet.querySelector('#chdb-save-loc').onclick = () => {
-        setStore('ch_loc', { state: selState, city: selCity });
-        modal.classList.remove('open');
+        const nextLoc = { state: selState, city: selCity };
+        setStore('ch_loc', nextLoc);
+        syncCityUI(nextLoc, true);
+        closeModalUI(false);
         renderProfile();
         showToast(`सेव हुआ: ${selCity}, ${selState}`);
       };
     }
     draw();
-    modal.classList.add('open');
+    openModalUI();
   }
-
   function openLangModal(){
     let cur = getStore('ch_lang', LANGS[0]);
     const sheet = document.getElementById('chdb-sheet');
@@ -210,18 +285,18 @@
         <h3>न्यूज़ की भाषा चुनें <button class="chdb-x" id="chdb-close">✕</button></h3>
         <div class="chdb-lgrid">${LANGS.map(l => `<button class="chdb-lcard ${l.code===cur.code?'on':''}" data-lc="${l.code}"><div style="font-weight:800;font-size:.95rem">${l.name}</div><div class="chdb-sub">${l.sub}</div></button>`).join('')}</div>
         <button class="chdb-btn" id="chdb-save-lang">भाषा सेव करें (${cur.name})</button>`;
-      sheet.querySelector('#chdb-close').onclick = () => modal.classList.remove('open');
+      sheet.querySelector('#chdb-close').onclick = () => closeModalUI(false);
       sheet.querySelectorAll('[data-lc]').forEach(b => b.onclick = () => { cur = LANGS.find(x => x.code === b.dataset.lc) || LANGS[0]; draw(); });
       sheet.querySelector('#chdb-save-lang').onclick = () => {
         setStore('ch_lang', cur);
         document.documentElement.lang = cur.code;
-        modal.classList.remove('open');
+        closeModalUI(false);
         renderProfile();
         showToast(`भाषा सेव हुई: ${cur.name}`);
       };
     }
     draw();
-    modal.classList.add('open');
+    openModalUI();
   }
 
   function openTopicsModal(){
@@ -232,12 +307,12 @@
         <h3>मेरे पसंदीदा विषय <button class="chdb-x" id="chdb-close">✕</button></h3>
         <div class="chdb-chips">${TOPICS.map(t => `<button class="chdb-chip ${selected.has(t)?'on':''}" data-t="${t}">${t}</button>`).join('')}</div>
         <button class="chdb-btn" id="chdb-save-tp">सेव करें (${selected.size} चुने गए)</button>`;
-      sheet.querySelector('#chdb-close').onclick = () => modal.classList.remove('open');
+      sheet.querySelector('#chdb-close').onclick = () => closeModalUI(false);
       sheet.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = b.dataset.t; if(selected.has(t)) selected.delete(t); else selected.add(t); draw(); });
-      sheet.querySelector('#chdb-save-tp').onclick = () => { setStore('ch_topics', Array.from(selected)); modal.classList.remove('open'); renderProfile(); showToast('पसंदीदा विषय सेव हो गए'); };
+      sheet.querySelector('#chdb-save-tp').onclick = () => { setStore('ch_topics', Array.from(selected)); closeModalUI(false); renderProfile(); showToast('पसंदीदा विषय सेव हो गए'); };
     }
     draw();
-    modal.classList.add('open');
+    openModalUI();
   }
 
   function openFeedbackModal(){
@@ -246,17 +321,17 @@
       <h3>अपना फीडबैक दें <button class="chdb-x" id="chdb-close">✕</button></h3>
       <textarea class="chdb-ta" id="chdb-fb-txt" placeholder="Charchify के बारे में अपना सुझाव या अनुभव लिखें..."></textarea>
       <button class="chdb-btn" id="chdb-fb-send">फीडबैक भेजें</button>`;
-    sheet.querySelector('#chdb-close').onclick = () => modal.classList.remove('open');
+    sheet.querySelector('#chdb-close').onclick = () => closeModalUI(false);
     sheet.querySelector('#chdb-fb-send').onclick = () => {
       const txt = sheet.querySelector('#chdb-fb-txt').value.trim();
       if(!txt){ showToast('कृपया पहले अपना संदेश लिखें'); return; }
       const list = getStore('ch_feedbacks', []);
       list.push({ text: txt, time: new Date().toISOString() });
       setStore('ch_feedbacks', list);
-      modal.classList.remove('open');
+      closeModalUI(false);
       showToast('धन्यवाद! आपका फीडबैक मिल गया है');
     };
-    modal.classList.add('open');
+    openModalUI();
   }
 
   const nav = document.createElement('nav');
@@ -268,12 +343,68 @@
     <button class="chdb-tab" data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>प्रोफ़ाइल</span></button>`;
   document.body.appendChild(nav);
 
-  function switchTab(tab){
+  function closeExternalSettings(){
+    if(window.CHF && window.CHF.inAppSettings){
+      if(typeof window.CHF.closeNativeSettings === 'function') window.CHF.closeNativeSettings();
+      else {
+        window.CHF.inAppSettings = false;
+        if(typeof window.CHF.setTab === 'function') window.CHF.setTab('home');
+      }
+    }
+  }
+
+  function switchTab(tab, fromPop){
+    if(modal.classList.contains('open')){
+      modal.classList.remove('open');
+      modalPushed = false;
+    }
+    const isSub = (tab === 'video' || tab === 'profile');
+    if(isSub && !fromPop && !viewPushed){
+      try { history.pushState({ chdb: tab }, ''); viewPushed = true; } catch(e){}
+    } else if(!isSub){
+      if(!fromPop && viewPushed){
+        viewPushed = false;
+        markIgnorePop();
+        try { history.back(); } catch(e){}
+      } else {
+        viewPushed = false;
+      }
+    }
     nav.querySelectorAll('.chdb-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     videoView.classList.toggle('open', tab === 'video');
     profView.classList.toggle('open', tab === 'profile');
     if(tab === 'profile') renderProfile();
-    if(tab === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+    if(tab === 'home'){
+      closeExternalSettings();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
-  nav.querySelectorAll('.chdb-tab').forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
+
+  nav.querySelectorAll('.chdb-tab').forEach(b => { b.onclick = () => switchTab(b.dataset.tab, false); });
+  videoView.querySelector('#chdb-vid-back').onclick = () => switchTab('home', false);
+
+  window.addEventListener('popstate', (e) => {
+    if(ignoreNextPop){ ignoreNextPop = false; return; }
+    if(modal.classList.contains('open')){
+      closeModalUI(true);
+      e.stopImmediatePropagation();
+      return;
+    }
+    if(profView.classList.contains('open') || videoView.classList.contains('open')){
+      switchTab('home', true);
+      e.stopImmediatePropagation();
+    }
+  });
+
+  if(typeof MutationObserver !== 'undefined'){
+    new MutationObserver(() => {
+      if((profView.classList.contains('open') || videoView.classList.contains('open')) && !viewPushed){
+        try { history.pushState({ chdb: profView.classList.contains('open') ? 'profile' : 'video' }, ''); viewPushed = true; } catch(e){}
+        if(profView.classList.contains('open')) renderProfile();
+      }
+    }).observe(profView, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  syncCityUI(null, false);
+  setTimeout(() => syncCityUI(null, false), 600);
 })();
