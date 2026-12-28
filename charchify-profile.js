@@ -25,6 +25,11 @@
     .chp-pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px}
     .chp-pgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
     .chp-note{background:var(--ch-soft);color:var(--ch-ac);border-radius:10px;padding:8px 10px;font-size:.82rem;font-weight:600;margin-bottom:10px}
+    .chp-pcard{margin:10px 10px 6px;padding:12px 14px;background:var(--ch-card);border:1.5px solid var(--ch-bd);border-radius:14px;display:flex;align-items:center;gap:12px}
+    .chp-pcard.on{border-color:#16a34a;background:rgba(22,163,74,.08)}
+    .chp-pbadge{margin-left:auto;font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:99px}
+    .chp-pbadge.on{background:rgba(22,163,74,.15);color:#16a34a}
+    .chp-pbadge.off{background:var(--ch-pill);color:var(--ch-mt)}
   `;
   document.head.appendChild(st);
 
@@ -34,6 +39,51 @@
     const { esc, safeUrl, av, ago, pgEl: pg } = S;
     const t = (k) => S.t(k);
     let viewUid = '', pTab = 'all', sx = 0, sy = 0;
+
+    function getPushState() {
+      const btn = document.getElementById('sbNoti');
+      const txt = btn ? (btn.textContent || '') : '';
+      const granted = (typeof Notification !== 'undefined' && Notification.permission === 'granted');
+      if (txt.includes('सेट हो रहा')) return { on: false, busy: true };
+      if (txt.includes('चालू') || granted) return { on: true, busy: false };
+      return { on: false, busy: false };
+    }
+
+    function renderPushCard() {
+      const ps = getPushState();
+      return `<div class="chp-pcard ${ps.on ? 'on' : ''}" id="nt-push-box"><div style="font-size:1.5rem;line-height:1">${ps.busy ? '⏳' : (ps.on ? '🔔' : '🔕')}</div><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:.92rem">⚡ ब्रेकिंग न्यूज़ अलर्ट</div><div style="font-size:.74rem;color:var(--ch-mt);margin-top:2px">${ps.on ? 'ताज़ा ख़बरें सीधे आपके फ़ोन पर आएँगी' : 'बिना लॉगिन किए ताज़ा ख़बरों का अलर्ट पाएँ'}</div></div><button class="chf-btn sm ${ps.on ? 'sec' : ''}" id="nt-push-btn" style="width:auto;padding:7px 12px;white-space:nowrap">${ps.busy ? 'रुकें...' : (ps.on ? 'चालू ✓' : 'चालू करें')}</button></div>`;
+    }
+
+    function refreshPushUI() {
+      const ps = getPushState();
+      const mdBtn = drw.querySelector('#md-push');
+      if (mdBtn) {
+        mdBtn.innerHTML = `${ps.busy ? '⏳' : (ps.on ? '🔔' : '🔕')} <b>ब्रेकिंग न्यूज़ अलर्ट</b> <span class="chp-pbadge ${ps.on ? 'on' : 'off'}">${ps.busy ? 'सेट हो रहा...' : (ps.on ? 'चालू' : 'बंद')}</span>`;
+      }
+      const ntBox = pg.querySelector('#nt-push-box');
+      if (ntBox) {
+        ntBox.outerHTML = renderPushCard();
+        const nb = pg.querySelector('#nt-push-btn');
+        if (nb) nb.onclick = () => triggerPushToggle();
+      }
+    }
+
+    function triggerPushToggle() {
+      const btn = document.getElementById('sbNoti');
+      if (btn) {
+        btn.click();
+      } else {
+        alert('ब्रेकिंग अलर्ट सिस्टम अभी लोड हो रहा है, कृपया पेज रिफ्रेश करें।');
+      }
+      setTimeout(refreshPushUI, 300);
+      setTimeout(refreshPushUI, 1500);
+      setTimeout(refreshPushUI, 3200);
+    }
+
+    const sbNotiEl = document.getElementById('sbNoti');
+    if (sbNotiEl && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => refreshPushUI()).observe(sbNotiEl, { childList: true, subtree: true, characterData: true });
+    }
 
     const ov = document.createElement('div'); ov.className = 'chp-ov'; ov.innerHTML = '<div class="chp-drw"></div>';
     document.body.appendChild(ov);
@@ -46,7 +96,6 @@
       const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       if (dx < -55 && Math.abs(dx) > Math.abs(dy)) S.closeLayer('drawer');
     }, { passive: true });
-
     function openLogin(note) {
       const m = S.openModal(`<div class="chf-mh"><span>Charchify ${t('login')}</span><button class="chf-ib" data-x>✕</button></div>${note ? `<div class="chp-note">${esc(note)}</div>` : ''}<button class="chf-btn" id="pl-gg" style="margin-bottom:10px">${t('gLog')}</button><input class="chf-inp" id="pl-em" type="email" placeholder="${t('emPh')}"/><input class="chf-inp" id="pl-pw" type="password" placeholder="${t('pwPh')}"/><div class="chf-row"><button class="chf-btn" id="pl-li">${t('liBtn')}</button><button class="chf-btn sec" id="pl-su">${t('suBtn')}</button></div>`);
       m.querySelector('#pl-gg').onclick = async () => { try { await S.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); S.closeModal(); } catch (e) { alert(e.message); } };
@@ -72,7 +121,9 @@
         const b = m.querySelector('#ep-sv'); b.disabled = true; b.textContent = t('saving');
         try {
           const pf = m.querySelector('#ep-p').files[0], cf = m.querySelector('#ep-c').files[0];
-          S.setProf({ ...p, name: m.querySelector('#ep-n').value.trim() || t('guest'), city: m.querySelector('#ep-ct').value.trim(), homeCity: m.querySelector('#ep-hm').value.trim(), work: m.querySelector('#ep-wk').value.trim(), family: m.querySelector('#ep-fm').value.trim(), bio: m.querySelector('#ep-b').value.trim(), photo: pf ? await S.comp(pf, 360, 0.6) : (p.photo || ''), cover: cf ? await S.comp(cf, 720, 0.56) : (p.cover || '') });
+          const newCity = m.querySelector('#ep-ct').value.trim();
+          S.setProf({ ...p, name: m.querySelector('#ep-n').value.trim() || t('guest'), city: newCity, homeCity: m.querySelector('#ep-hm').value.trim(), work: m.querySelector('#ep-wk').value.trim(), family: m.querySelector('#ep-fm').value.trim(), bio: m.querySelector('#ep-b').value.trim(), photo: pf ? await S.comp(pf, 360, 0.6) : (p.photo || ''), cover: cf ? await S.comp(cf, 720, 0.56) : (p.cover || '') });
+          if (newCity) window.dispatchEvent(new CustomEvent('charchify-city-changed', { detail: { city: newCity } }));
           await S.syncUser(); S.closeModal(); S.renderAll();
         } catch (e) { alert(e.message); b.disabled = false; b.textContent = t('save'); }
       };
@@ -92,6 +143,7 @@
         } catch (e) { alert(e.message); b.disabled = false; b.textContent = t('save'); }
       };
     }
+
     function openDash() {
       const me = S.me(), myP = S.posts.filter((x) => x.uid === me), myR = S.reels.filter((x) => x.uid === me), lk = myP.reduce((s, x) => s + Object.keys(S.rxMap(x)).length, 0);
       const rep = S.isAdmin() ? S.posts.filter((x) => (x.reports || 0) > 0) : [];
@@ -118,8 +170,9 @@
     };
 
     S.openMenu = (isRef) => {
-      const p = S.getProf(), me = S.me(), fr = S.friendsOf(me), th = S.theme;
-      drw.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px 10px"><b style="font-size:1.22rem">${t('menu')}</b><button class="chf-ib" id="md-x">✕</button></div><button class="chf-tile" id="md-pr">${av(p.name, p.photo, 44)}<div><div style="font-size:1rem;font-weight:800">${esc(p.name)}</div><div style="font-size:.74rem;color:var(--ch-mt)">${t('vProf')}</div></div></button><div style="font-size:.72rem;font-weight:800;color:var(--ch-mt);padding:4px 14px 5px">${t('theme')}</div><div class="chp-th"><button class="chp-thb ${th === 'light' ? 'on' : ''}" data-th="light">☀️ ${t('lt')}</button><button class="chp-thb ${th === 'dark' ? 'on' : ''}" data-th="dark">🌙 ${t('dk')}</button><button class="chp-thb ${th === 'sepia' ? 'on' : ''}" data-th="sepia">👁️ ${t('sp')}</button></div><button class="chf-tile" id="md-nw">📰 <b>${t('nCats')}</b></button><button class="chf-tile" id="md-fr">👥 <b>${t('frLbl')}</b> <span style="margin-left:auto;color:var(--ch-ac);font-size:.8rem;font-weight:800">${fr.length}</span></button><button class="chf-tile" id="md-db">📊 <b>${t('dash')}</b></button><button class="chf-tile" id="md-sv">🔖 <b>${t('saved')}</b> <span style="margin-left:auto;color:var(--ch-mt);font-size:.8rem">${S.savedIds.length}</span></button><button class="chf-tile" id="md-lg">🌐 <b>${t('lang')}</b> <span style="margin-left:auto;color:var(--ch-ac);font-size:.78rem;font-weight:800">${esc(S.langName())} ›</span></button><button class="chf-tile" id="md-st">⚙️ <b>${t('appSt')}</b></button>${S.user ? `<button class="chf-tile" id="md-out">🚪 <b>${t('logout')}</b></button>` : `<button class="chf-tile" id="md-in">🔑 <b>${t('login')}</b></button>`}`;
+      const p = S.getProf(), me = S.me(), fr = S.friendsOf(me), th = S.theme, ps = getPushState();
+      const profSub = S.user ? t('vProf') : `${t('login')} • ${t('vProf')}`;
+      drw.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px 10px"><b style="font-size:1.22rem">${t('menu')}</b><button class="chf-ib" id="md-x">✕</button></div><button class="chf-tile" id="md-pr">${av(p.name, p.photo, 44)}<div><div style="font-size:1rem;font-weight:800">${esc(S.user ? p.name : t('guest'))}</div><div style="font-size:.74rem;color:var(--ch-mt)">${esc(profSub)}</div></div></button><div style="font-size:.72rem;font-weight:800;color:var(--ch-mt);padding:4px 14px 5px">${t('theme')}</div><div class="chp-th"><button class="chp-thb ${th === 'light' ? 'on' : ''}" data-th="light">☀️ ${t('lt')}</button><button class="chp-thb ${th === 'dark' ? 'on' : ''}" data-th="dark">🌙 ${t('dk')}</button><button class="chp-thb ${th === 'sepia' ? 'on' : ''}" data-th="sepia">👁️ ${t('sp')}</button></div><button class="chf-tile" id="md-nw">📰 <b>${t('nCats')}</b></button><button class="chf-tile" id="md-fr">👥 <b>${t('frLbl')}</b> <span style="margin-left:auto;color:var(--ch-ac);font-size:.8rem;font-weight:800">${fr.length}</span></button><button class="chf-tile" id="md-db">📊 <b>${t('dash')}</b></button><button class="chf-tile" id="md-sv">🔖 <b>${t('saved')}</b> <span style="margin-left:auto;color:var(--ch-mt);font-size:.8rem">${S.savedIds.length}</span></button><button class="chf-tile" id="md-lg">🌐 <b>${t('lang')}</b> <span style="margin-left:auto;color:var(--ch-ac);font-size:.78rem;font-weight:800">${esc(S.langName())} ›</span></button><button class="chf-tile" id="md-push">${ps.busy ? '⏳' : (ps.on ? '🔔' : '🔕')} <b>ब्रेकिंग न्यूज़ अलर्ट</b> <span class="chp-pbadge ${ps.on ? 'on' : 'off'}">${ps.busy ? 'सेट हो रहा...' : (ps.on ? 'चालू' : 'बंद')}</span></button><button class="chf-tile" id="md-st">⚙️ <b>${t('appSt')}</b></button>${S.user ? `<button class="chf-tile" id="md-out">🚪 <b>${t('logout')}</b></button>` : `<button class="chf-tile" id="md-in">🔑 <b>${t('login')}</b></button>`}`;
       if (!isRef) { ov.classList.add('open'); S.lockScroll(); S.pushLayer('drawer'); }
       drw.querySelector('#md-x').onclick = () => S.closeLayer('drawer');
       drw.querySelectorAll('[data-th]').forEach((b) => { b.onclick = () => { S.setTheme(b.dataset.th); S.openMenu(true); }; });
@@ -129,6 +182,7 @@
       drw.querySelector('#md-db').onclick = () => { S.closeMenuUI(); openDash(); };
       drw.querySelector('#md-sv').onclick = () => { S.closeMenuUI(); openSaved(); };
       drw.querySelector('#md-lg').onclick = () => { S.closeMenuUI(); openLangPicker(); };
+      drw.querySelector('#md-push').onclick = () => { triggerPushToggle(); };
       drw.querySelector('#md-st').onclick = () => { S.closeMenuUI(); S.openNativeSettings(); };
       drw.querySelector('#md-in')?.addEventListener('click', () => { S.closeMenuUI(); openLogin(); });
       drw.querySelector('#md-out')?.addEventListener('click', () => { S.closeMenuUI(); S.auth.signOut(); });
@@ -146,7 +200,7 @@
         const inc = S.reqs.filter((r) => r.toUid === me && r.status === 'pending');
         const frs = frIds.map((id) => S.users.find((u) => u.uid === id) || { uid: id, name: t('guest'), city: '' });
         const ppl = S.users.filter((u) => u.uid && u.uid !== me && !frSet.has(u.uid) && !S.dismissed.has(u.uid)).slice(0, 20);
-        pg.innerHTML = `${!me ? `<div style="padding:10px"><button class="chf-btn" id="fr-li">${t('logFr')}</button></div>` : ''}${inc.length ? `<div class="chf-sec">${t('fReq')} (${inc.length})</div>` + inc.map((r) => `<div class="chf-tile" style="cursor:default">${av(r.fromName, r.fromPhoto, 44)}<div style="flex:1"><b>${esc(r.fromName)}</b><div style="font-size:.72rem;color:var(--ch-mt)">${esc(r.fromCity || '')}</div><div class="chf-row"><button class="chf-btn sm fa" data-id="${esc(r.id)}">${t('acc')}</button><button class="chf-btn sm sec fd" data-id="${esc(r.id)}">${t('rem')}</button></div></div></div>`).join('') : ''}<div class="chf-sec">${t('friends')} (${frs.length})</div>${frs.length ? frs.map((u) => `<button class="chf-tile" data-u="${esc(u.uid)}">${av(u.name, u.photo, 40)}<div style="flex:1"><b>${esc(u.name)}</b><div style="font-size:.72rem;color:${S.isOnline(u) ? '#16a34a' : 'var(--ch-mt)'}">${S.isOnline(u) ? '● Online' : esc(u.city || '')}</div></div><span>›</span></button>`).join('') : `<div style="padding:6px 12px 10px;font-size:.84rem;color:var(--ch-mt)">${t('noFr')}</div>`}<div class="chf-sec">${t('pymk')}</div>${ppl.length ? ppl.map((u) => { const out = S.reqs.find((r) => r.fromUid === me && r.toUid === u.uid && r.status === 'pending'); return `<div class="chf-tile" style="cursor:default">${av(u.name, u.photo, 44)}<div style="flex:1" data-u="${esc(u.uid)}"><b>${esc(u.name || t('guest'))}</b><div style="font-size:.72rem;color:var(--ch-mt)">${esc(u.city || '')}</div><div class="chf-row">${out ? `<button class="chf-btn sm sec" disabled>${t('rSent')}</button>` : `<button class="chf-btn sm fadd" data-u="${esc(u.uid)}">${t('addFr')}</button>`}<button class="chf-btn sm sec frem" data-u="${esc(u.uid)}">${t('rem')}</button></div></div></div>`; }).join('') : `<div style="padding:6px 12px;font-size:.84rem;color:var(--ch-mt)">${t('noUsr')} <button class="chf-rb" id="fr-inv">${t('shApp')}</button></div>`}`;
+        pg.innerHTML = `${!me ? `<div style="padding:10px"><button class="chf-btn" id="fr-li">${t('logFr')}</button></div>` : ''}${inc.length ? `<div class="chf-sec">${t('fReq')} (${inc.length})</div>` + inc.map((r) => `<div class="chf-tile" style="cursor:default">${av(r.fromName, r.fromPhoto, 44)}<div style="flex:1"><b>${esc(r.fromName)}</b><div style="font-size:.72rem;color:var(--ch-mt)">${esc(r.fromCity || '')}</div><div class="chf-row"><button class="chf-btn sm fa" data-id="${esc(r.id)}">${t('acc')}</button><button class="chf-btn sm sec fd" data-id="${esc(r.id)}">${t('rem')}</button></div></div></div>`).join('') : ''}<div class="chf-sec">${t('friends')} (${frs.length})</div>${frs.length ? frs.map((u) => `<button class="chf-tile" data-u="${esc(u.uid)}">${av(u.name, u.photo, 40)}<div style="flex:1"><b>${esc(u.name)}</b><div style="font-size:.72rem;color:${S.isOnline(u) ? '#16a34a' : 'var(--ch-mt)'}">${S.isOnline(u) ? '● Online' : esc(u.city || '')}</div></div><span>›</span></button>`).join('') : `<div style="padding:6px 12px 10px;font-size:.84rem;color:var(--ch-mt)">${t('noFr')}</div>`}<div class="chf-sec">${t('pymk')}</div>${ppl.length ? ppl.map((u) => { const out = S.reqs.find((r) => r.fromUid === me && r.toUid === u.uid && r.status === 'pending'); return `<div class="chf-tile" style="cursor:default">${av(u.name, u.photo, 44)}<div style="flex:1" data-u="${esc(u.uid)}"><b>${esc(u.name || t('guest'))}</b><div style="font-size:.72rem;color:var(--ch-mt)">${esc(u.city || '')}</div><div class="chf-row">${out ? `<button class="chf-btn sm sec" disabled>${t('rSent')}</button>` : `<button class="chf-btn sm fadd" data-u="${esc(u.uid)}">${t('addFr')}</button>`}<button class="chf-btn sm sec frem" data-u="${esc(u.uid)}">${t('rem')}</button></div></div></div>`; }).join('') : `<div style="padding:6px 12px 10px;font-size:.84rem;color:var(--ch-mt)">${t('noUsr')} <button class="chf-rb" id="fr-inv">${t('shApp')}</button></div>`}`;
         pg.querySelector('#fr-li')?.addEventListener('click', () => openLogin());
         pg.querySelector('#fr-inv')?.addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent('Charchify — News. Views. Conversations.'), '_blank'));
         pg.querySelectorAll('.fa').forEach((b) => { b.onclick = () => S.respondFriend(S.reqs.find((z) => z.id === b.dataset.id), true); });
@@ -159,14 +213,20 @@
         pg.querySelector('#rl-add').onclick = () => S.openComposer('reel');
         pg.querySelectorAll('.chf-rl').forEach((el) => { const r = S.reels.find((z) => z.id === el.dataset.rid); if (r) el.onclick = () => S.openReel(r); });
       } else if (S.tab === 'notifs') {
-        if (!me) { pg.innerHTML = `<div style="padding:18px;text-align:center"><button class="chf-btn" id="nt-li">${t('logNt')}</button></div>`; pg.querySelector('#nt-li').onclick = () => openLogin(); return; }
+        const pushHtml = renderPushCard();
+        if (!me) {
+          pg.innerHTML = `${pushHtml}<div style="padding:18px;text-align:center"><div style="font-size:.82rem;color:var(--ch-mt);margin-bottom:10px">कम्युनिटी नोटिफ़िकेशन (लाइक, कमेंट, फ़्रेंड रिक्वेस्ट) के लिए:</div><button class="chf-btn" id="nt-li">${t('logNt')}</button></div>`;
+          pg.querySelector('#nt-li').onclick = () => openLogin();
+          pg.querySelector('#nt-push-btn').onclick = () => triggerPushToggle();
+          return;
+        }
         const inc = S.reqs.filter((r) => r.toUid === me && r.status === 'pending'), nt = S.notifs.filter((n) => n.toUid === me);
-        pg.innerHTML = `${inc.length ? `<div class="chf-sec">${t('fReq')} (${inc.length})</div>` + inc.map((r) => `<div class="chf-tile" style="cursor:default">${av(r.fromName, r.fromPhoto, 40)}<div style="flex:1"><b>${esc(r.fromName)}</b><div class="chf-row"><button class="chf-btn sm fa" data-id="${esc(r.id)}">${t('acc')}</button><button class="chf-btn sm sec fd" data-id="${esc(r.id)}">${t('rem')}</button></div></div></div>`).join('') : ''}<div class="chf-sec">${t('recNt')}</div>${nt.length ? nt.map((n) => `<div class="chf-tile" style="cursor:default;display:block"><b>${esc(n.fromName || '')}</b> ${esc(n.text)}<div style="font-size:.72rem;color:var(--ch-mt)">${ago(n.createdAt)}</div></div>`).join('') : `<div style="padding:12px;color:var(--ch-mt);font-size:.86rem">${t('noNt')}</div>`}`;
+        pg.innerHTML = `${pushHtml}${inc.length ? `<div class="chf-sec">${t('fReq')} (${inc.length})</div>` + inc.map((r) => `<div class="chf-tile" style="cursor:default">${av(r.fromName, r.fromPhoto, 40)}<div style="flex:1"><b>${esc(r.fromName)}</b><div class="chf-row"><button class="chf-btn sm fa" data-id="${esc(r.id)}">${t('acc')}</button><button class="chf-btn sm sec fd" data-id="${esc(r.id)}">${t('rem')}</button></div></div></div>`).join('') : ''}<div class="chf-sec">${t('recNt')}</div>${nt.length ? nt.map((n) => `<div class="chf-tile" style="cursor:default;display:block"><b>${esc(n.fromName || '')}</b> ${esc(n.text)}<div style="font-size:.72rem;color:var(--ch-mt)">${ago(n.createdAt)}</div></div>`).join('') : `<div style="padding:12px;color:var(--ch-mt);font-size:.86rem">${t('noNt')}</div>`}`;
+        pg.querySelector('#nt-push-btn').onclick = () => triggerPushToggle();
         pg.querySelectorAll('.fa').forEach((b) => { b.onclick = () => S.respondFriend(S.reqs.find((z) => z.id === b.dataset.id), true); });
         pg.querySelectorAll('.fd').forEach((b) => { b.onclick = () => S.respondFriend(S.reqs.find((z) => z.id === b.dataset.id), false); });
         nt.filter((n) => !n.read).forEach((n) => S.db.collection('notifications').doc(n.id).update({ read: true }).catch(() => {}));
-      }
-      else {
+      } else {
         const uid = viewUid || me;
         if (!uid) {
           pg.innerHTML = `<div style="padding:32px 16px;text-align:center"><div class="chf-av" style="width:70px;height:70px;margin:0 auto 12px">${S.svg('user', false, 34)}</div><div style="font-weight:800;font-size:1.08rem;margin-bottom:6px">${t('guest')}</div><div style="font-size:.86rem;color:var(--ch-mt);margin-bottom:16px">${t('logPr')}</div><button class="chf-btn" id="pr-li" style="max-width:260px;margin:0 auto 10px">${t('login')}</button><button class="chf-btn sec" id="pr-sv" style="max-width:260px;margin:0 auto">🔖 ${t('saved')} (${S.savedIds.length})</button></div>`;
