@@ -2,7 +2,7 @@ name: Auto Update Charchify News
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '0 */3 * * *' # Runs at 0 minutes past the hour, every 3 hours
   workflow_dispatch:
 
 permissions:
@@ -27,4 +27,10 @@ jobs:
           git add news.js
           git diff --staged --quiet || git commit -m "Auto update AI news"
           git push
-          
+      - name: Install Firebase Admin
+        run: npm install --no-save firebase-admin
+      - name: Send Push Notification
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node send-push.mjs
+        
