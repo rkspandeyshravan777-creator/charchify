@@ -1,0 +1,30 @@
+name: Auto Update Charchify News
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Fetch and Generate AI News
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node fetch-news.mjs
+      - name: Save Updated news.js
+        run: |
+          git config user.name "Charchify AI Bot"
+          git config user.email "bot@charchify.local"
+          git add news.js
+          git diff --staged --quiet || git commit -m "Auto update AI news"
+          git push
+          
