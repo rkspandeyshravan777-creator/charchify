@@ -38,14 +38,40 @@
   const postTxt=p=>((p.t||"")+" "+(p.s||"")+" "+(p.loc||"")+" "+(p.tags||[]).join(" ")+" "+(Array.isArray(p.b)?p.b.join(" "):p.b||"")).toLowerCase();
   const hasKw=(txt,term)=>{if(!term)return false;const kws=LOC_MAP[term]||[term.trim()];return kws.some(k=>txt.includes(String(k).toLowerCase()));};
 
-  const DEF=()=>({posts:(window.CHARCHIFY_NEWS||[]).slice(),saved:["n1"],hist:[],rx:{n1:{like:28,heart:18,wow:8},n2:{like:20,heart:12}},cm:{},name:"पाठक",theme:"light",snd:true,noti:true,fs:1.06});
+  const DEF_FOLDERS=()=>[
+    {id:"f_imp",name:"⭐ ज़रूरी",ids:[]},
+    {id:"f_biz",name:"💼 व्यापार",ids:[]},
+    {id:"f_agri",name:"🌾 कृषि",ids:[]},
+    {id:"f_later",name:"🕒 बाद में पढ़ें",ids:[]}
+  ];
+  const DEF=()=>({posts:(window.CHARCHIFY_NEWS||[]).slice(),saved:["n1"],folders:DEF_FOLDERS(),hist:[],rx:{n1:{like:28,heart:18,wow:8},n2:{like:20,heart:12}},cm:{},name:"पाठक",theme:"light",snd:true,noti:true,fs:1.06});
   let st;
   try{st=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)||"{}"));if(!st.posts?.length)st.posts=(window.CHARCHIFY_NEWS||[]).slice();}catch(e){st=DEF();}
-  let aCat="TOP",aTag="",qStr="",sTab="saved",curTab="home",openPick="",openCmt="",pendingImg="",ac=null,lpT=null,lpDone=false,sx=0,vTap=0,vTm=null,admOpen=false,defPrompt=null,initSnap=true,brkId="",skipPop=false,skipPopT=null;
+
+  const syncSaved=()=>{
+    const set=new Set();
+    (st.folders||[]).forEach(f=>(f.ids||[]).forEach(id=>set.add(id)));
+    st.saved=Array.from(set);
+  };
+  const ensureFolders=()=>{
+    if(!Array.isArray(st.folders)||!st.folders.length)st.folders=DEF_FOLDERS();
+    const inAny=new Set();
+    st.folders.forEach(f=>{if(!Array.isArray(f.ids))f.ids=[];f.ids=Array.from(new Set(f.ids));f.ids.forEach(id=>inAny.add(id));});
+    const orphan=(st.saved||[]).filter(id=>!inAny.has(id));
+    if(orphan.length){
+      const lat=st.folders.find(f=>f.id==="f_later")||st.folders[0];
+      lat.ids=Array.from(new Set(orphan.concat(lat.ids)));
+    }
+    syncSaved();
+  };
+  ensureFolders();
+
+  let aCat="TOP",aTag="",qStr="",sTab="saved",curTab="home",actF="ALL",fldMode="",fldPostId="",openPick="",openCmt="",pendingImg="",ac=null,lpT=null,lpDone=false,sx=0,vTap=0,vTm=null,admOpen=false,defPrompt=null,initSnap=true,brkId="",skipPop=false,skipPopT=null;
   const safeBack=()=>{skipPop=true;clearTimeout(skipPopT);skipPopT=setTimeout(()=>{skipPop=false;},350);try{history.back();}catch(e){}};
   const sv=()=>{
     try{
-      localStorage.setItem(K,JSON.stringify({saved:st.saved,hist:st.hist,rx:st.rx,cm:st.cm,name:st.name,theme:st.theme,snd:st.snd,noti:st.noti,fs:st.fs}));
+      syncSaved();
+      localStorage.setItem(K,JSON.stringify({saved:st.saved,folders:st.folders,hist:st.hist,rx:st.rx,cm:st.cm,name:st.name,theme:st.theme,snd:st.snd,noti:st.noti,fs:st.fs}));
       localStorage.setItem("ch_bm",JSON.stringify(st.saved||[]));
     }catch(e){}
   };
@@ -62,6 +88,43 @@
   const hapticPop=()=>{vib(20);if(!st.snd)return;const ctx=unlockAudio();if(!ctx)return;try{const t=ctx.currentTime;playTick(1450,0,0.26);const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(520,t+0.01);o.frequency.exponentialRampToValueAtTime(1180,t+0.075);g.gain.setValueAtTime(0.22,t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+0.09);o.connect(g);g.connect(ctx.destination);o.start(t+0.01);o.stop(t+0.095);}catch(e){}};
   const burst3D=(em,x,y)=>{for(let i=0;i<7;i++){const s=document.createElement("span");s.className="rx-fly";s.textContent=em;s.style.left=(x||window.innerWidth/2)+"px";s.style.top=(y||window.innerHeight/2)+"px";s.style.setProperty("--dx",Math.round((Math.random()-.5)*140)+"px");s.style.setProperty("--dr",Math.round((Math.random()-.5)*52)+"deg");s.style.animationDelay=(i*0.045)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}};
   const cover=(p,big)=>{if(p.img)return `<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.style.display='none'"/>`;const [c1,c2]=PAL[p.cat]||PAL.TOP;return `<svg viewBox="0 0 ${big?640:200} ${big?360:130}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g_${esc(p.id)}_${big?1:0}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g_${esc(p.id)}_${big?1:0})"/><circle cx="85%" cy="22%" r="${big?120:42}" fill="#fff" opacity=".12"/><text x="50%" y="55%" text-anchor="middle" font-size="${big?78:38}">${esc(p.e||"📰")}</text></svg>`;};
+
+  if(!$("ch-fld-css")){
+    const fst=document.createElement("style");
+    fst.id="ch-fld-css";
+    fst.textContent=`
+      .chf-bm-ov{position:fixed;inset:0;z-index:1350;background:rgba(15,23,42,.58);display:none;align-items:flex-end;justify-content:center;font-family:system-ui,-apple-system,sans-serif}
+      .chf-bm-ov.open{display:flex}
+      .chf-bm-sh{width:100%;max-width:520px;max-height:84vh;overflow-y:auto;background:#fff;color:#0f172a;border-radius:20px 20px 0 0;padding:16px 16px 24px;box-sizing:border-box}
+      body[data-theme="dark"] .chf-bm-sh{background:#111827;color:#f8fafc}
+      body[data-theme="sepia"] .chf-bm-sh{background:#fbf6e9;color:#3b2f1e}
+      .chf-bm-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+      .chf-bm-hd b{font-size:1rem}
+      .chf-bm-x{border:none;background:rgba(100,116,139,.15);color:inherit;width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer}
+      .chf-bm-sub{font-size:.78rem;color:#64748b;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .chf-bm-row{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:8px;cursor:pointer;background:transparent;color:inherit;width:100%;text-align:left;font-size:.9rem;font-weight:700}
+      body[data-theme="dark"] .chf-bm-row{border-color:#1f2937}
+      .chf-bm-row.on{border-color:#d32f2f;background:rgba(211,47,47,.08)}
+      .chf-bm-chk{width:22px;height:22px;border-radius:6px;border:2px solid #94a3b8;display:grid;place-items:center;font-size:.82rem;font-weight:900;flex-shrink:0}
+      .chf-bm-row.on .chf-bm-chk{background:#d32f2f;border-color:#d32f2f;color:#fff}
+      .chf-bm-add{display:flex;gap:8px;margin-top:10px}
+      .chf-bm-add input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;background:transparent;color:inherit;font-size:.86rem}
+      .chf-bm-add button{padding:10px 14px;border:none;border-radius:10px;background:#d32f2f;color:#fff;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap}
+      .chf-bm-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+      .chf-bm-chip{flex:0 0 auto;padding:6px 12px;border-radius:99px;border:1px solid #cbd5e1;background:transparent;color:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+      .chf-bm-chip.on{background:#d32f2f;color:#fff;border-color:#d32f2f}
+      .chf-bm-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px;background:rgba(148,163,184,.12);border-radius:12px;margin-bottom:8px}
+      .chf-bm-ftags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+      .chf-bm-ftag{font-size:.68rem;padding:2px 7px;border-radius:99px;background:rgba(211,47,47,.12);color:#d32f2f;font-weight:700}
+    `;
+    document.head.appendChild(fst);
+  }
+  const fldMod=document.createElement("div");
+  fldMod.id="chFldMod";
+  fldMod.className="chf-bm-ov";
+  fldMod.innerHTML='<div class="chf-bm-sh" id="chFldSh"></div>';
+  document.body.appendChild(fldMod);
+
   const openSB=(show,fromPop)=>{
     const sb=$("sb"),bg=$("sbBg");if(!sb||!bg)return;
     const wasOpen=sb.classList.contains("open");
@@ -114,6 +177,100 @@
     syncLocBtn();
     updNoti();
   };
+  const closeFld=fromPop=>{
+    if(!fldMod.classList.contains("open"))return;
+    fldMod.classList.remove("open");
+    fldMode="";
+    if(!fromPop&&history.state&&history.state.fldMod)safeBack();
+  };
+  const openFldOverlay=()=>{
+    fldMod.classList.add("open");
+    if(!(history.state&&history.state.fldMod))try{history.pushState({fldMod:true},"");}catch(e){}
+  };
+  const createFolder=(rawName,autoId)=>{
+    const nm=String(rawName||"").trim().slice(0,24);
+    if(!nm){tst("कृपया फ़ोल्डर का नाम लिखें");return null;}
+    const clean=nm.toLowerCase();
+    const ex=st.folders.find(f=>f.name.replace(/^[^\p{L}\p{N}]+/u,"").trim().toLowerCase()===clean||f.name.toLowerCase()===clean);
+    if(ex){
+      if(autoId&&!ex.ids.includes(autoId)){ex.ids.unshift(autoId);sv();renderFeed();renderSH();}
+      tst("यह फ़ोल्डर पहले से मौजूद है");
+      return ex;
+    }
+    const nf={id:"f_"+Date.now(),name:"📁 "+nm,ids:autoId?[autoId]:[],custom:true};
+    st.folders.push(nf);
+    hapticPop();sv();renderFeed();renderSH();
+    tst(autoId?`"${nm}" फ़ोल्डर बना और ख़बर सेव हुई!`:`नया फ़ोल्डर "${nm}" बन गया!`);
+    return nf;
+  };
+  const toggleInFolder=(fid,pid)=>{
+    const f=st.folders.find(x=>x.id===fid);if(!f)return;
+    const i=f.ids.indexOf(pid);
+    if(i>=0){f.ids.splice(i,1);tst(`"${f.name}" से हटाया`);}
+    else{f.ids.unshift(pid);hapticPop();tst(`"${f.name}" में सेव हुई!`);}
+    sv();renderFeed();renderSH();
+  };
+  const deleteFolder=fid=>{
+    const f=st.folders.find(x=>x.id===fid&&x.custom);if(!f)return;
+    if(!confirm(`क्या "${f.name}" फ़ोल्डर हटाना चाहते हैं?`))return;
+    st.folders=st.folders.filter(x=>x.id!==fid);
+    if(actF===fid)actF="ALL";
+    sv();renderFeed();renderSH();tst("फ़ोल्डर हटा दिया गया");
+  };
+  const renderFolderPicker=()=>{
+    const sh=$("chFldSh");if(!sh)return;
+    const p=st.posts.find(x=>x.id===fldPostId);
+    sh.innerHTML=`
+      <div class="chf-bm-hd"><b>🔖 फ़ोल्डर में सेव करें</b><button class="chf-bm-x" data-a="f-close">✕</button></div>
+      ${p?`<div class="chf-bm-sub">${esc(p.t)}</div>`:""}
+      ${st.folders.map(f=>{
+        const on=f.ids.includes(fldPostId);
+        return `<button class="chf-bm-row ${on?"on":""}" data-a="f-tog" data-fid="${esc(f.id)}" data-id="${esc(fldPostId)}">
+          <span>${esc(f.name)} <small style="opacity:.65;font-weight:600">(${f.ids.length})</small></span>
+          <span class="chf-bm-chk">${on?"✓":""}</span>
+        </button>`;
+      }).join("")}
+      <form class="chf-bm-add" id="chFldForm" data-auto="${esc(fldPostId)}">
+        <input id="chFldInp" maxlength="24" placeholder="नया फ़ोल्डर नाम (जैसे: सरकारी योजना)..."/>
+        <button type="submit">+ बनाएँ</button>
+      </form>
+      <button class="chf-bm-row" data-a="f-open-all" style="margin-top:10px;justify-content:center;border-style:dashed;color:#d32f2f">📂 सभी सेव फ़ोल्डर देखें (${st.saved.length})</button>
+    `;
+  };
+  const buildSavedBlock=()=>{
+    const chips=`<div class="chf-bm-chips">
+      <button class="chf-bm-chip ${actF==="ALL"?"on":""}" data-a="f-tab" data-fid="ALL">सभी (${st.saved.length})</button>
+      ${st.folders.map(f=>`<button class="chf-bm-chip ${actF===f.id?"on":""}" data-a="f-tab" data-fid="${esc(f.id)}">${esc(f.name)} (${f.ids.length})</button>`).join("")}
+    </div>`;
+    const curObj=actF==="ALL"?null:st.folders.find(f=>f.id===actF);
+    const idList=curObj?curObj.ids:st.saved;
+    const sp=idList.map(id=>st.posts.find(p=>p.id===id)).filter(Boolean);
+    const delBtn=curObj&&curObj.custom?`<div style="text-align:right;margin-bottom:8px"><button class="hb" data-a="f-del" data-fid="${esc(curObj.id)}" style="font-size:.76rem;color:#d32f2f">🗑️ यह फ़ोल्डर हटाएँ</button></div>`:"";
+    const items=sp.length?sp.map(p=>{
+      const ftags=st.folders.filter(f=>f.ids.includes(p.id)).map(f=>`<span class="chf-bm-ftag">${esc(f.name)}</span>`).join("");
+      return `<div class="chf-bm-item">
+        <div style="flex:1;min-width:0">
+          <div data-a="read" data-id="${esc(p.id)}" style="cursor:pointer;font-weight:700;font-size:.88rem;line-height:1.4">${esc(p.t)}</div>
+          ${ftags?`<div class="chf-bm-ftags">${ftags}</div>`:""}
+        </div>
+        <button class="hb" data-a="unsave" data-id="${esc(p.id)}" data-fid="${esc(actF)}" style="flex-shrink:0">हटाएं</button>
+      </div>`;
+    }).join(""):'<p style="color:var(--muted,#64748b);text-align:center;padding:18px 8px;font-size:.86rem">इस फ़ोल्डर में अभी कोई खबर सेव नहीं है।</p>';
+    const addForm=`<form class="chf-bm-add" id="chFldForm" style="margin-bottom:10px">
+      <input id="chFldInp" maxlength="24" placeholder="+ नया फ़ोल्डर बनाएँ..."/>
+      <button type="submit">जोड़ें</button>
+    </form>`;
+    return chips+addForm+delBtn+items;
+  };
+  const renderSavedModal=()=>{
+    const sh=$("chFldSh");if(!sh)return;
+    sh.innerHTML=`<div class="chf-bm-hd"><b>📂 सेव की गई ख़बरें (${st.saved.length})</b><button class="chf-bm-x" data-a="f-close">✕</button></div>${buildSavedBlock()}`;
+  };
+  const openFolderPicker=pid=>{fldPostId=pid;fldMode="pick";renderFolderPicker();openFldOverlay();};
+  const openSavedFolders=()=>{fldMode="list";renderSavedModal();openFldOverlay();};
+  fldMod.onclick=e=>{if(e.target===fldMod)closeFld(false);};
+  window.openCharchifyFolders=openSavedFolders;
+
   const rxOf=id=>st.rx[id]||(st.rx[id]={like:0,heart:0,laugh:0,wow:0,sad:0,angry:0,pray:0});
   const topBubs=r=>{const top=EM.filter(([k])=>(r[k]||0)>0).sort((a,b)=>(r[b[0]]||0)-(r[a[0]]||0)).slice(0,3);return (top.length?top:EM.slice(0,3)).map(([,e])=>`<span>${e}</span>`).join("");};
   const renderFeed=()=>{
@@ -163,9 +320,9 @@
     }).join("");
   };
   const renderSH=()=>{
-    const sp=st.saved.map(id=>st.posts.find(p=>p.id===id)).filter(Boolean);
-    if($("ssb"))$("ssb").textContent="सेव ("+sp.length+")";if($("hsb"))$("hsb").textContent="हिस्ट्री ("+st.hist.length+")";
-    if($("slist"))$("slist").innerHTML=sp.length?sp.map(p=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:9px;background:var(--soft);border-radius:10px;margin-bottom:8px"><span data-a="read" data-id="${esc(p.id)}" style="cursor:pointer;font-weight:700">${esc(p.t)}</span><button class="hb" data-a="unsave" data-id="${esc(p.id)}">हटाएं</button></div>`).join(""):'<p style="color:var(--muted)">अभी कोई खबर सेव नहीं है।</p>';
+    if($("ssb"))$("ssb").textContent="सेव ("+st.saved.length+")";
+    if($("hsb"))$("hsb").textContent="हिस्ट्री ("+st.hist.length+")";
+    if($("slist"))$("slist").innerHTML=buildSavedBlock();
     const hi=st.hist.map(h=>st.posts.find(p=>p.id===h.id)).filter(Boolean);
     if($("hlist"))$("hlist").innerHTML=hi.length?hi.map(p=>`<div data-a="read" data-id="${esc(p.id)}" style="padding:9px;background:var(--soft);border-radius:10px;margin-bottom:8px;cursor:pointer;font-weight:700">${esc(p.t)}</div>`).join(""):'<p style="color:var(--muted)">अभी कोई हिस्ट्री नहीं है।</p>';
   };
@@ -183,6 +340,7 @@
   };
   const openR=id=>{
     const p=st.posts.find(x=>x.id===id);if(!p)return;
+    if(fldMod.classList.contains("open")){fldMod.classList.remove("open");fldMode="";}
     st.hist=[{id}].concat(st.hist.filter(x=>x.id!==id)).slice(0,25);sv();
     const body=Array.isArray(p.b)?p.b:[p.b||p.s],pts=(p.pts||[]).map(x=>`<li>${esc(x)}</li>`).join("");
     const im=p.img?`<img src="${esc(p.img)}" style="width:100%;border-radius:12px;margin-bottom:12px;max-height:260px;object-fit:cover" onerror="this.style.display='none'"/>`:"";
@@ -235,7 +393,12 @@
     const sba=e.target.closest("[data-sb]");if(sba){
       const v=sba.dataset.sb;if(v!=="theme")openSB(false,false);
       if(v==="profile")return go(v);
-      if(v==="saved"||v==="history"){sTab=v;go("saved");$("slist").classList.toggle("hid",v!=="saved");$("hlist").classList.toggle("hid",v!=="history");$("ssb").classList.toggle("on",v==="saved");$("hsb").classList.toggle("on",v==="history");return;}
+      if(v==="saved"){
+        go("saved");
+        if(!$("v-saved")||$("v-saved").offsetParent===null){openSavedFolders();return;}
+        sTab="saved";$("slist").classList.toggle("hid",false);$("hlist").classList.toggle("hid",true);$("ssb").classList.toggle("on",true);$("hsb").classList.toggle("on",false);return;
+      }
+      if(v==="history"){sTab="history";go("saved");$("slist").classList.toggle("hid",true);$("hlist").classList.toggle("hid",false);$("ssb").classList.toggle("on",false);$("hsb").classList.toggle("on",true);return;}
       if(v==="search"){go("home");setTimeout(()=>{if($("q"))$("q").focus();},250);return;}
       if(v==="theme"){const order=["light","sepia","dark"];st.theme=order[(order.indexOf(st.theme||"light")+1)%3];sv();applyPrefs();return tst("थीम: "+st.theme);}
       if(v==="talk")return tst("सुझाव के लिए Charchify डेस्क से जुड़ें!");
@@ -252,8 +415,18 @@
     else if(acn==="rx"){const k=a.dataset.k||"like",em=a.dataset.em||"👍",r=rxOf(id);r[k]=(r[k]||0)+1;openPick="";sv();syncDoc(id,{rx:r});hapticPop();const rc=a.getBoundingClientRect();burst3D(em,rc.left+14,rc.top);renderFeed();}
     else if(acn==="cmt"){openCmt=openCmt===id?"":id;renderFeed();const inp=document.querySelector(`form[data-cf="${id}"] input`);if(inp)inp.focus();}
     else if(acn==="share"){const p=st.posts.find(x=>x.id===id);const txt=(p?p.t+"\n":"")+location.href;if(navigator.share)navigator.share({text:txt,url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>tst("लिंक कॉपी हो गया!")).catch(()=>{});}
-    else if(acn==="save"){e.stopPropagation();const i=st.saved.indexOf(id);if(i>=0){st.saved.splice(i,1);tst("सेव से हटाया");}else{st.saved.unshift(id);hapticPop();tst("खबर सेव हुई!");}sv();renderFeed();}
-    else if(acn==="unsave"){st.saved=st.saved.filter(x=>x!==id);sv();renderSH();renderFeed();}
+    else if(acn==="save"){e.stopPropagation();openFolderPicker(id);}
+    else if(acn==="f-close"){closeFld(false);}
+    else if(acn==="f-tog"){toggleInFolder(a.dataset.fid,id);renderFolderPicker();}
+    else if(acn==="f-open-all"){openSavedFolders();}
+    else if(acn==="f-tab"){actF=a.dataset.fid||"ALL";if(fldMode==="list")renderSavedModal();renderSH();}
+    else if(acn==="f-del"){deleteFolder(a.dataset.fid);if(fldMode==="list")renderSavedModal();}
+    else if(acn==="unsave"){
+      const fid=a.dataset.fid||"ALL";
+      if(fid==="ALL"){st.folders.forEach(f=>{f.ids=f.ids.filter(x=>x!==id);});}
+      else{const f=st.folders.find(x=>x.id===fid);if(f)f.ids=f.ids.filter(x=>x!==id);}
+      sv();renderSH();renderFeed();if(fldMode==="list")renderSavedModal();tst("खबर हटाई गई");
+    }
     else if(acn==="del"){
       if(!admUser)return;
       if(db&&String(id).startsWith("live_")){db.collection(COL).doc(id).delete().then(()=>tst("लाइव खबर डिलीट हुई")).catch(()=>tst("डिलीट नहीं हो सका"));}
@@ -265,6 +438,18 @@
   if($("aimg"))$("aimg").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const max=720,sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);pendingImg=c.toDataURL("image/jpeg",0.72);if($("aprev"))$("aprev").src=pendingImg;if($("apwrap"))$("apwrap").classList.remove("hid");tst("फ़ोटो तैयार है!");};im.src=rd.result;};rd.readAsDataURL(f);};
   if($("aclr"))$("aclr").onclick=resetImg;
   document.addEventListener("submit",e=>{
+    if(e.target.id==="chFldForm"){
+      e.preventDefault();
+      const inp=e.target.querySelector("input");
+      const autoId=e.target.dataset.auto||"";
+      const created=createFolder(inp?inp.value:"",autoId);
+      if(created){
+        if(inp)inp.value="";
+        if(fldMode==="pick")renderFolderPicker();
+        else if(fldMode==="list"){actF=created.id;renderSavedModal();}
+      }
+      return;
+    }
     const cf=e.target.closest("[data-cf]");
     if(cf){e.preventDefault();const inp=cf.querySelector("input"),v=inp.value.trim();if(!v)return;const arr=(st.cm[cf.dataset.cf]=st.cm[cf.dataset.cf]||[]);arr.push({u:st.name||"पाठक",x:v});sv();syncDoc(cf.dataset.cf,{cm:arr});hapticPop();tst("कमेंट जुड़ गया!");return renderFeed();}
     if(e.target.id==="lform"){
@@ -300,14 +485,15 @@
   if($("rCls"))$("rCls").onclick=()=>closeR(false);
   window.addEventListener("popstate",()=>{
     if(skipPop){skipPop=false;return;}
-    const rm=$("rMod"),sb=$("sb");
+    const fm=$("chFldMod"),rm=$("rMod"),sb=$("sb");
+    if(fm&&fm.classList.contains("open")){closeFld(true);return;}
     if(rm&&!rm.classList.contains("hid")){closeR(true);return;}
     if(sb&&sb.classList.contains("open")){openSB(false,true);return;}
     if(curTab!=="home"){go("home",true);return;}
   });
   if($("sname"))$("sname").onclick=()=>{st.name=$("uname").value.trim()||"पाठक";sv();applyPrefs();tst("नाम सेव हुआ!");};
   if($("sndbtn"))$("sndbtn").onclick=()=>{st.snd=!st.snd;sv();applyPrefs();};
-  if($("rstbtn"))$("rstbtn").onclick=()=>{if(confirm("लोकल डेटा रीसेट करें?")){localStorage.removeItem(K);localStorage.removeItem("ch_bm");st=DEF();applyPrefs();renderFeed();tst("रीसेट हो गया");}};
+  if($("rstbtn"))$("rstbtn").onclick=()=>{if(confirm("लोकल डेटा रीसेट करें?")){localStorage.removeItem(K);localStorage.removeItem("ch_bm");st=DEF();ensureFolders();applyPrefs();renderFeed();tst("रीसेट हो गया");}};
   if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
   sv();applyPrefs();renderFeed();
 })();
