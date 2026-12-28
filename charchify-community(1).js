@@ -117,7 +117,8 @@
     body[data-theme="sepia"]{--ch-ac:#be123c;--ch-bg:#f4ecd8;--ch-card:#fbf6ea;--ch-bd:#e5d7b8;--ch-tx:#2c2218;--ch-mt:#6e5d4b;--ch-pill:#efe4c8;--ch-soft:rgba(190,18,60,.12);background:#f4ecd8!important;color:#2c2218!important}
     body[data-theme="sepia"] #feed,body[data-theme="sepia"] main{background:#f4ecd8!important;color:#2c2218!important}
     body[data-theme="sepia"] #feed>*,body[data-theme="sepia"] article{background:#fbf6ea!important;color:#2c2218!important;border-color:#e5d7b8!important}
-    body{overscroll-behavior-y:contain}
+html,body{overflow-y:auto!important;overflow-x:hidden!important;height:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
+
     #chdb-profile-view{padding-top:14px!important;padding-bottom:70px!important;min-height:100vh!important;background:var(--ch-bg)!important;position:relative!important;z-index:20!important}
     .chf-oh{display:none!important}
     .chf-ncard{overflow:visible!important}
