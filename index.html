@@ -137,6 +137,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script src="./news.js"></script>
 <script src="./app.js"></script>
 <script src="./india-data.js"></script>
@@ -144,14 +145,168 @@
   <script src="./db-ui.js"></script>
 <script src="./charchify-community(1).js?v=19"></script>
 <script src="./charchify-profile.js?v=5"></script>
-  
 
+<script>
+(function () {
+  // यहाँ अपनी कॉपी की हुई VAPID Key डबल कोट्स के अंदर पेस्ट करें:
+  const CHARCHIFY_VAPID_KEY = "BCYxm-XKGvGU3YyQs-K7akLeWlZA6OP9ImL0jGyx0Zzi2Xwi56XfCOHROtnFm5ubZtR3sxKHuaXAr2MWBQDXsP4";
 
-  
-  
-  
-  
-  
-  
+  const SW_PATH = "./firebase-messaging-sw.js";
+  const notiBtn = document.getElementById("sbNoti");
+  let pushReady = false;
+  let msgBound = false;
+
+  function showMsg(txt) {
+    const t = document.getElementById("toast");
+    if (t) {
+      t.textContent = txt;
+      t.classList.remove("hid");
+      clearTimeout(window.__chPushToastTimer);
+      window.__chPushToastTimer = setTimeout(() => t.classList.add("hid"), 3200);
+    } else {
+      alert(txt);
+    }
+  }
+
+  function setBtnState(isOn, busy) {
+    if (!notiBtn) return;
+    if (busy) {
+      notiBtn.innerHTML = '<span>⏳</span>ब्रेकिंग अलर्ट: सेट हो रहा है...';
+    } else if (isOn) {
+      notiBtn.innerHTML = '<span>🔔</span>ब्रेकिंग अलर्ट: चालू';
+    } else {
+      notiBtn.innerHTML = '<span>🔕</span>ब्रेकिंग अलर्ट: बंद';
+    }
+  }
+
+  async function makeTokenId(token) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  async function checkMessagingSupported() {
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) return false;
+    if (typeof firebase === "undefined" || !firebase.messaging) return false;
+    if (typeof firebase.messaging.isSupported === "function") {
+      try {
+        return await firebase.messaging.isSupported();
+      } catch {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function bindForegroundMessage(messaging) {
+    if (msgBound) return;
+    msgBound = true;
+    messaging.onMessage((payload) => {
+      const title = payload?.notification?.title || "Charchify ब्रेकिंग";
+      const body = payload?.notification?.body || "";
+      const brkBar = document.getElementById("brkBar");
+      const brkTxt = document.getElementById("brkTxt");
+      if (brkBar && brkTxt) {
+        brkTxt.textContent = body ? title + ": " + body : title;
+        brkBar.classList.remove("hid");
+      }
+      showMsg(body ? title + " — " + body : title);
+    });
+  }
+
+  async function saveFcmToken(interactive) {
+    if (!CHARCHIFY_VAPID_KEY || CHARCHIFY_VAPID_KEY.includes("यहाँ_अपनी")) {
+      if (interactive) showMsg("कृपया पहले index.html में VAPID Key पेस्ट करें।");
+      return false;
+    }
+
+    if (typeof firebase === "undefined" || !firebase.apps || !firebase.apps.length) {
+      if (interactive) showMsg("Firebase अभी लोड नहीं हुआ, कृपया पेज रिफ्रेश करें।");
+      return false;
+    }
+
+    const supported = await checkMessagingSupported();
+    if (!supported) {
+      if (interactive) showMsg("यह ब्राउज़र या डिवाइस वेब नोटिफ़िकेशन सपोर्ट नहीं करता।");
+      return false;
+    }
+
+    if (interactive) {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") {
+        setBtnState(false, false);
+        showMsg("नोटिफ़िकेशन पाने के लिए ब्राउज़र सेटिंग में Allow चुनें।");
+        return false;
+      }
+    } else if (Notification.permission !== "granted") {
+      setBtnState(false, false);
+      return false;
+    }
+
+    const swReg = await navigator.serviceWorker.register(SW_PATH, { scope: "./" });
+    await navigator.serviceWorker.ready;
+
+    const messaging = firebase.messaging();
+    bindForegroundMessage(messaging);
+
+    const token = await messaging.getToken({
+      vapidKey: CHARCHIFY_VAPID_KEY,
+      serviceWorkerRegistration: swReg
+    });
+
+    if (!token) {
+      if (interactive) showMsg("नोटिफ़िकेशन टोकन नहीं बन पाया, दोबारा कोशिश करें।");
+      return false;
+    }
+
+    const tokenId = await makeTokenId(token);
+    await firebase.firestore().collection("fcm_tokens").doc(tokenId).set({
+      token: token,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    pushReady = true;
+    setBtnState(true, false);
+    if (interactive) showMsg("Charchify ब्रेकिंग अलर्ट चालू हो गए हैं!");
+    return true;
+  }
+
+  if (notiBtn) {
+    notiBtn.addEventListener(
+      "click",
+      async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (pushReady && Notification.permission === "granted") {
+          setBtnState(true, false);
+          showMsg("ब्रेकिंग अलर्ट पहले से चालू हैं।");
+          return;
+        }
+        setBtnState(false, true);
+        try {
+          await saveFcmToken(true);
+        } catch (err) {
+          console.error("FCM setup error:", err);
+          setBtnState(false, false);
+          showMsg("अलर्ट सेट नहीं हो पाए: " + (err && err.message ? err.message : "त्रुटि"));
+        }
+      },
+      true
+    );
+  }
+
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        saveFcmToken(false).catch((err) => console.warn("FCM refresh skipped:", err));
+      } else {
+        setBtnState(false, false);
+      }
+    }, 1200);
+  });
+})();
+</script>
+
 </body>
 </html>
