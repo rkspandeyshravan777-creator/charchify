@@ -1,5 +1,469 @@
 window.CHARCHIFY_NEWS = [
   {
+    "id": "n_1798472527517_0",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#शेख़हसीना",
+      "#बांग्लादेश",
+      "#राजनीति"
+    ],
+    "t": "शेख़ हसीना बोलीं, 'फिर बांग्लादेश जाने की कोशिश करूंगी', बेटे ने असहमति जताते हुए क्या कहा?",
+    "s": "अपदस्थ प्रधानमंत्री शेख़ हसीना के दोबारा बांग्लादेश लौटने के बयान पर उनके बेटे ने जताई असहमति।",
+    "pts": [
+      "शेख़ हसीना ने एक बार फिर बांग्लादेश लौटने की इच्छा जताई है।",
+      "उनके बेटे सजीव वाजेद ने इस फैसले से असहमति जताई है।",
+      "परिवार का मानना है कि मौजूदा हालात में यह सुरक्षित नहीं है।"
+    ],
+    "b": [
+      "बांग्लादेश की पूर्व प्रधानमंत्री शेख़ हसीना ने हाल ही में दिए एक बयान में कहा है कि वह जल्द ही वापस बांग्लादेश जाने की कोशिश करेंगी। उनके इस बयान के बाद राजनीतिक हलकों में चर्चाएं तेज़ हो गई हैं।",
+      "हालांकि, उनके बेटे सजीव वाजेद जोय ने इस योजना पर असहमति जताई है। उनका कहना है कि सुरक्षा कारणों से फिलहाल वहां लौटना सही नहीं होगा और स्थिति बेहद संवेदनशील बनी हुई है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "ढाका",
+    "tm": "28 दिस॰, 07:59 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🇧🇩",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hbzFwNkJfd0JKcGFqbVpueUNmeU9JVlhhNXc3cnpDdUdSMThlWWp6WnZ3aWUyczRrbFVQa2lLb2VQd0tRejg2RUJETkZ1Yi1lcTMtdjdOYXhiZDh10gFiQVVfeXFMT0dET0RTUjFxQW5sUkx1YlpRSnBfWjFKUkp0cHMtRTNxQzhjd2NrbWhkS19xak1DM0dtN3RSa3RaNmVDSXZRZEpvcXBoTWRhVUVmUDVOVEpVek45OElJcTV3SkE?oc=5",
+    "rawTitle": "शेख़ हसीना बोलीं, 'फिर बांग्लादेश जाने की कोशिश करूंगी', बेटे ने असहमति जताते हुए क्या कहा? - BBC"
+  },
+  {
+    "id": "n_1798472527517_1",
+    "cat": "NATIONAL",
+    "topic": "उत्तर प्रदेश",
+    "tags": [
+      "#यूपीराजनीति",
+      "#एमएलसीचुनाव",
+      "#भाजपा"
+    ],
+    "t": "उत्तर प्रदेश विधान परिषद चुनाव में क्रास वोटिंग का डर, भाजपा के साथ सपा ने भी टाला शक्ति परीक्षण",
+    "s": "यूपी एमएलसी चुनाव में क्रास वोटिंग के डर से भाजपा और सपा दोनों ने फिलहाल शक्ति परीक्षण टाल दिया है।",
+    "pts": [
+      "उत्तर प्रदेश विधान परिषद चुनाव को लेकर राजनीतिक सरगर्मी तेज है।",
+      "क्रास वोटिंग के संभावित खतरे को भांपते हुए दलों ने रणनीति बदली है।",
+      "सत्ताधारी दल और विपक्ष दोनों फूंक-फूंक कर कदम रख रहे हैं।"
+    ],
+    "b": [
+      "उत्तर प्रदेश विधान परिषद चुनाव के दौरान क्रास वोटिंग का बड़ा डर राजनीतिक दलों को सता रहा है। इसी के चलते भारतीय जनता पार्टी और समाजवादी पार्टी दोनों ने ही अपने शक्ति परीक्षण को टालने का निर्णय लिया है।",
+      "राजनीतिक जानकारों का मानना है कि संख्या बल के समीकरणों को दुरुस्त करने के लिए दोनों ही प्रमुख दल अभी इंतजार की मुद्रा में हैं और अंतिम समय में ही पत्ते खोले जाएंगे।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "लखनऊ",
+    "tm": "28 दिस॰, 07:35 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🗳️",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQb2Rmei1LcnhPOGtEN2I3aUk1cm5zR1plNDRmTmVoQTF6SVRxNXlOTjNwaHZzSHhhSWVHbTJMbTB6SWRXMWs0cjIxXzBzcEJBUUNSMG1EbXFvMFRxZGJneGNYY3c5QkZ4ekNDUTZpQ0lFdjlGR3FLeFF0d1BELS1mM2pHYXJpeVgtTE1COWRzQzJuSFk5U0JPcmJkRGRxQjNPS3JiVzNMWThZYks3UFJfMWZVX3pjYjhmQ2M4QkdhYzRCVzV0SjJQR2JkYjhXSkcyTHRVT21qR203Ni1feE05NnFIbUFiWHU4QVluUzZPMGVuQQ?oc=5",
+    "rawTitle": "उत्तर प्रदेश विधान परिषद चुनाव में क्रास वोटिंग का डर, भाजपा के साथ सपा ने भी टाला शक्ति परीक्षण - Jagran"
+  },
+  {
+    "id": "n_1798472527517_2",
+    "cat": "NATIONAL",
+    "topic": "मनोरंजन",
+    "tags": [
+      "#एसएसराजामौली",
+      "#वाराणसीमूवी",
+      "#बॉलीवुड"
+    ],
+    "t": "SS Rajamouli Varanasi: 1000 करोड़ की 'वाराणसी' की रिलीज पर सस्पेंस, 2028 में आएगी राजामौली की फिल्म?",
+    "s": "एसएस राजामौली की मेगा बजट फिल्म 'वाराणसी' की रिलीज को लेकर नए कयास लगाए जा रहे हैं।",
+    "pts": [
+      "राजामौली की आने वाली फिल्म 'वाराणसी' का बजट करीब 1000 करोड़ है।",
+      "फिल्म की रिलीज डेट को लेकर अटकलों का बाजार गर्म है।",
+      "संभावना जताई जा रही है कि यह फिल्म 2028 तक सिनेमाघरों में आ सकती है।"
+    ],
+    "b": [
+      "बाहुबली फेम निर्देशक एसएस राजामौली की अगली बड़ी फिल्म 'वाराणसी' अपने विशाल बजट और भव्यता को लेकर चर्चा में है। लगभग 1000 करोड़ रुपये की लागत से बनने वाली इस फिल्म पर फैंस की पैनी नजर है।",
+      "फिल्म के निर्माण में काफी समय लगने की बात सामने आ रही है, जिसके चलते इसकी रिलीज डेट को लेकर सस्पेंस गहरा गया है। कयास लगाए जा रहे हैं कि यह बहुप्रतीक्षित प्रोजेक्ट साल 2028 तक ही पर्दे पर आ पाएगा।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "मुंबई",
+    "tm": "28 दिस॰, 07:30 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🎬",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOcjgwTzFwWm1TVF9xd3gydFNCOVhvRFotUEVmYzlsUFUweGtQWlVmb08xcC1sZ0M3R0RKeF9GZXVkZGU5RUxBbFVJRUVnaVlOOXRtSmNlWUd3eVI0UGljdXdWSjE3N3o2dXlHQ3VfLVpncHc3c3Awb3hGMUJFNm9FTmxZbXVSMEVnQkJlQVR5M3V3N19Ed3RhVWUxSHlod0xSRWVER2FwRlU3eU05SzhicUZicmNjcnFyb1BxN1NzT0FzUGVxdHEzSnBjaVA0SHRhVmtVUHhlVmQtWktfQ3RPeXpKdGdFTE1peTV2SWh3Z3BMWVhNeEJrQmY2STVYOEJT0gGGAkFVX3lxTFBZYzJWMXJaY29ZNjdIRUN4S2xzVVNsbGk1OXBEdnRNaUtXT1pQcEpfUkhIbldrdE5sdDhiZkFUZHd4bmtmbXRERUljSmxIeWxvZEp5YWVTSTdiZ2J4TWtQdXhZZVRGY3FVYV81eUdrUi1pRVZ6X2d3bVRoSFJEYnZtYUpVaDQxc191VHRCYlJobkppTUM5Qm1id2xfb2NibDFCS1Zrc19mV3Bvek5CSGdISElGMmhSbzRadmVNYW9hVUdpUTRCdzV5emJoeGVISTVHVTBzYnFPZjFlMHJOdjJqSm9oM2FZNUFFMV9LcEYzaUVxUFlKM2dqSkVQNTNBTHhlZGRseEE?oc=5",
+    "rawTitle": "SS Rajamouli Varanasi: 1000 करोड़ की 'वाराणसी' की रिलीज पर सस्पेंस, 2028 में आएगी राजामौली की फिल्म? - AajTak"
+  },
+  {
+    "id": "n_1798472527517_3",
+    "cat": "NATIONAL",
+    "topic": "उत्तर प्रदेश",
+    "tags": [
+      "#यूपीन्यूज",
+      "#बसपा",
+      "#कांग्रेस"
+    ],
+    "t": "UP Top 10 News: MLC चुनाव में भाजपा-सपा का नामांकन, बसपा की नई सूची जारी, कांग्रेस को सपा के जवाब का इंतजार",
+    "s": "उत्तर प्रदेश की आज की बड़ी खबरों में एमएलसी चुनाव, बसपा की सूची और कांग्रेस-सपा गठबंधन शामिल है।",
+    "pts": [
+      "एमएलसी चुनाव के लिए भाजपा और सपा ने नामांकन प्रक्रिया शुरू की।",
+      "बहुजन समाज पार्टी ने उम्मीदवारों की अपनी नई सूची जारी की है।",
+      "कांग्रेस पार्टी अभी भी समाजवादी पार्टी के आधिकारिक जवाब का इंतजार कर रही है।"
+    ],
+    "b": [
+      "उत्तर प्रदेश की राजनीति में आज कई हलचलें देखने को मिलीं। विधान परिषद चुनाव के मद्देनजर भाजपा और सपा दोनों ने अपने उम्मीदवारों के नामांकन पर जोर दिया है।",
+      "दूसरी ओर, बसपा ने अपनी राजनीतिक जमीन मजबूत करने के लिए नई सूची जारी कर दी है, जबकि कांग्रेस पार्टी आगामी रणनीतियों के लिए सपा के रुख का इंतजार कर रही है।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "उत्तर प्रदेश",
+    "tm": "28 दिस॰, 07:28 pm",
+    "rt": "3 मिनट पढ़ें",
+    "e": "📰",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbzF1c2JZU054VzZzY3RNRHQyZjJqeDloVG1QS0tITVdOVVdhd3B5OUZMN1FhMnpQWnY2WmVPRWE4OVUtX2haNnRZUWdxQWt2bmNyR1djbmhyWEdCZF9ibkRQa1R4eFB3SkVnQTljV0t0LU9RMlotMmU1SGlVRVZyV0piSGJVWHltZkxWNlp0T2FaUGV0QThxTHlvbkdrN2U3T0dtc1RMWFZsbG40V3l3OXRrbDgxWkhkUGdmQXM0VFZWN1hf0gHSAUFVX3lxTFBQOVo2elkwTHFna2k0aXAyZU1iWWJrWDg4QzY4TEFBWHEwYXBVdkRMb3Q4RG9tY2tXZzM5eHlfazN3cm56Sm5SLVFwaFFCTmdxcFdTcUhxeW4yeWhZOHYwbC1CUFFQYjctQXFWTTlaYWNoTXFDMWRaU1dzQUFHMEdIbVJSYWgyeWpzdDRodHNMaWRFRS1RV2cxeUVaRk84ZlRVdlFhNlVDNDlJbk9Kc0kwdURyN1Jqd0dEcmR3XzR6cUhzemhNSXJ6MWIzRGxFbm9wQQ?oc=5",
+    "rawTitle": "UP Top 10 News: MLC चुनाव में भाजपा-सपा का नामांकन, बसपा की नई सूची जारी, कांग्रेस को सपा के जवाब का इंतजार - Navbharat Live"
+  },
+  {
+    "id": "n_1798472527517_4",
+    "cat": "NATIONAL",
+    "topic": "टेक",
+    "tags": [
+      "#गूगल",
+      "#एंड्रॉयड",
+      "#टेकन्यूज"
+    ],
+    "t": "दो मोबाइल पर चलेगा एक सिम: एंड्रॉयड पर फास्ट स्विच लाने की तैयारी में गूगल, क्या है ये फीचर और कैसे करेगा काम?",
+    "s": "गूगल एंड्रॉयड यूजर्स के लिए एक नया 'फास्ट स्विच' फीचर लाने की तैयारी कर रहा है।",
+    "pts": [
+      "गूगल एंड्रॉयड ऑपरेटिंग सिस्टम में नया फीचर लाने वाला है।",
+      "इसकी मदद से एक ही नंबर या सिम को आसानी से मैनेज किया जा सकेगा।",
+      "यूजर अनुभव को बेहतर बनाने के लिए फास्ट स्विच पर काम चल रहा है।"
+    ],
+    "b": [
+      "स्मार्टफोन यूजर्स के लिए तकनीक की दुनिया से बड़ी खबर सामने आ रही है। गूगल एंड्रॉयड प्लेटफॉर्म पर एक नया 'फास्ट स्विच' फीचर पेश करने की तैयारी में है, जो डिवाइस बदलने की प्रक्रिया को बेहद आसान बना देगा।",
+      "इस फीचर के आने से यूजर्स को मल्टीपल डिवाइसेस पर कनेक्टिविटी बनाए रखने में काफी आसानी होगी। हालांकि, यह तकनीक आधिकारिक रूप से कैसे काम करेगी, इस पर अभी और खुलासे होना बाकी हैं।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "नई दिल्ली",
+    "tm": "28 दिस॰, 07:08 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "📱",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPLXNhZ0FYaFVOT0dVQk5VdHdnVmVseEdaRW5FUkFwQXFOMEs4NnFab3psSVdGdVdEcDlJZGRlNE1BTnItMEdDZUItVE5xOVlsV3NqNGdmQU5YU1hwVTh2a05hLTFIZ0pfLWNrQkZJUUNQTF9qUkNqaVpaWXJFT21mbTV1cklGdWhsbVlYUndRS09UQXdvaUJ4ZU5RX202OHJrT2xMU29hTzRKLUJ5bG4yU3c0S3Y1cUVPUDNrWmNDWWcyUVFS?oc=5",
+    "rawTitle": "दो मोबाइल पर चलेगा एक सिम: एंड्रॉयड पर फास्ट स्विच लाने की तैयारी में गूगल, क्या है ये फीचर और कैसे करेगा काम? - Amar Ujala"
+  },
+  {
+    "id": "n_1798472527517_5",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#नेपाल",
+      "#हेलिकाप्टरक्रैश",
+      "#दुर्घटना"
+    ],
+    "t": "नेपाल में हेलिकॉप्टर क्रैश, पायलट समेत 4 लोगों की मौत: हाइड्रोपावर प्रोजेक्ट का सामान लेकर जा रहा था; शव बरामद",
+    "s": "नेपाल में हुए एक दर्दनाक हेलिकॉप्टर हादसे में पायलट समेत 4 लोगों की मौत हो गई है।",
+    "pts": [
+      "नेपाल में हाइड्रोपावर प्रोजेक्ट का सामान ले जा रहा हेलिकॉप्टर दुर्घटनाग्रस्त हुआ।",
+      "इस हादसे में पायलट समेत कुल 4 लोगों की जान चली गई है।",
+      "राहत और बचाव दल ने सभी शवों को मौके से बरामद कर लिया है।"
+    ],
+    "b": [
+      "नेपाल से एक बड़ी और दुखद दुर्घटना की खबर सामने आई है, जहां एक हेलिकॉप्टर क्रैश हो गया। यह हेलिकॉप्टर एक स्थानीय हाइड्रोपावर प्रोजेक्ट के लिए निर्माण सामग्री लेकर जा रहा था।",
+      "दुर्घटना की सूचना मिलते ही रेस्क्यू टीमें मौके पर पहुंचीं। हादसे में पायलट सहित चार लोगों के मारे जाने की पुष्टि हुई है और सभी के शव बरामद कर लिए गए हैं। मामले की जांच शुरू कर दी गई है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "काठमांडू",
+    "tm": "28 दिस॰, 06:53 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🚁",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQd1Eyc0RvRjQyN3FFelF5ZExWRFV2NHZ4X1BITVJnY2FIdHg0Ry1GZ2hCeEN1ZFEzbUx2d041MXJtTVd6aFZWb2hkeUFPbmd1QzVXY3dUT0lDeXRSNHlUeXE5bGRFQ1BCU3M4Wk5tVHljSjQxNkhQNkk2aGh1VEo0LXBKdWxQYXRaM0VncWVuR0RuNkl0VDdGV2dWWE5WaHZGTTNYUVBLN1lvcVlPN05xdFRuRTdES0N0SnpEbg?oc=5",
+    "rawTitle": "नेपाल में हेलिकॉप्टर क्रैश, पायलट समेत 4 लोगों की मौत: हाइड्रोपावर प्रोजेक्ट का सामान लेकर जा रहा था; शव बु... - Dainik Bhaskar"
+  },
+  {
+    "id": "n_1798472527517_6",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#अमेरिका",
+      "#क्यूबा",
+      "#अंतरराष्ट्रीयसंबंध"
+    ],
+    "t": "अमेरिका ने क्यूबा पर किया क्यों हमला, दोनों के बीच कितनी पुरानी है दुश्मनी? जानें अहम सवालों के जवाब",
+    "s": "अमेरिका और क्यूबा के बीच ऐतिहासिक तनाव और भू-राजनीतिक समीकरणों पर एक नजर।",
+    "pts": [
+      "अमेरिका और क्यूबा के बीच दशकों पुराना भू-राजनीतिक तनाव रहा है।",
+      "दोनों देशों के बीच शीत युद्ध के समय से ही कड़वाहट चली आ रही है।",
+      "आर्थिक प्रतिबंधों और नीतियों के चलते संबंध हमेशा से संवेदनशील रहे हैं।"
+    ],
+    "b": [
+      "अमेरिका और क्यूबा के बीच के संबंध दुनिया के सबसे जटिल और तनावपूर्ण रिश्तों में गिने जाते हैं। शीत युद्ध के दौर से ही दोनों देशों के बीच वैचारिक और राजनीतिक दूरियां बनी हुई हैं।",
+      "समय-समय पर अमेरिकी नीतियों और क्यूबा पर लगाए गए प्रतिबंधों के कारण हालात और भी गंभीर हुए हैं। दोनों देशों का यह इतिहास आपसी अविश्वास और कूटनीतिक संघर्षों से भरा रहा है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "वाशिंगटन",
+    "tm": "28 दिस॰, 06:45 pm",
+    "rt": "3 मिनट पढ़ें",
+    "e": "🌐",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA3am5jTTIwZ19yOEdJaUVpcHNNQWV3TXZzQTVYVkV4dzY0V25Xc2wyNXl6dnhwaHMxUUhydWNWb05MQXRxMkhDUGg2YU9odkFOREozeklDN1pRWm5M0gFiQVVfeXFMUFF2S2ptSkc0TWdJQVdZQlR2RElpVUFHT24wOHdwdjN1OGJETl81OXFGQzQ1dHpXYXZwMmxxaENHclhiMGN5c2ZpYzNOejR4OUpoR05SNEotcHdlNHRubU9sdHc?oc=5",
+    "rawTitle": "अमेरिका ने क्यूबा पर किया क्यों हमला, दोनों के बीच कितनी पुरानी है दुश्मनी? जानें अहम सवालों के जवाब - BBC"
+  },
+  {
+    "id": "n_1798472527517_7",
+    "cat": "NATIONAL",
+    "topic": "खेल",
+    "tags": [
+      "#क्रिकेट",
+      "#साउथअफ्रीका",
+      "#इंग्लैंड"
+    ],
+    "t": "लाइव क्रिकेट स्कोर: साउथ अफ्रीका बनाम इंग्लैंड स्कोरकार्ड, आज का मैच | SA Vs ENG Cricket Live Score",
+    "s": "साउथ अफ्रीका और इंग्लैंड के बीच खेले जा रहे रोमांचक मुकाबले का लाइव स्कोर अपडेट।",
+    "pts": [
+      "साउथ अफ्रीका और इंग्लैंड के बीच रोमांचक मुकाबला जारी है।",
+      "बेसिल डी ओलिविएरा ट्रॉफी के तहत यह मैच खेला जा रहा है।",
+      "दोनों टीमों के खिलाड़ी मैदान पर बेहतरीन प्रदर्शन कर रहे हैं।"
+    ],
+    "b": [
+      "क्रिकेट के मैदान पर साउथ अफ्रीका और इंग्लैंड के बीच कड़ा मुकाबला देखने को मिल रहा है। बेसिल डी ओलिविएरा ट्रॉफी के इस मैच में दोनों टीमें जीत के लिए पूरा जोर लगा रही हैं।",
+      "मैच के दौरान रोमांचक मोड़ आते जा रहे हैं और दोनों तरफ से शानदार खेल का प्रदर्शन किया जा रहा है, जिस पर क्रिकेट प्रेमियों की नजरें टिकी हुई हैं।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "केपटाउन",
+    "tm": "28 दिस॰, 06:39 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🏏",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOSW5Fc0FOUEQxSmxxQV9nckoxRDNqZ2hqMUhEcnI3TVhFQUZ5Ym1vemwxSG5kNmNuakJ3b09OOUVSeUl4VHpEdHBxRWlLYUdFejNCM1dGek9wSnhtOHZqV3JtUWtDOEpiQ3V0WE1fc2tBWHdYMjZyd2d5WHpic1dFTG50NGpNcXA4S2h2WWQwdThObDZwLV9ZWWxYV0hsa0F1bHhWUjZaWVd0LTdFc2gwcVJRTHltdVRRbmswMHl0YmlMNDdYZXdnYVJwY0RKUmdSVUh2NGF3OXpBSlphME1vMldlUXQtdWQ0Xy1yc1VqcVp4dnBzYVZjTHZSejBiaFZWbzhUZXp3?oc=5",
+    "rawTitle": "लाइव क्रिकेट स्कोर: साउथ अफ्रीका बनाम इंग्लैंड स्कोरकार्ड, आज का मैच | SA Vs ENG Cricket Live Score, Basil D'Oliveira Trophy, 2026/27 | SA - 247 (75.4) & 324/6 (81.5) - Jansatta"
+  },
+  {
+    "id": "n_1798472527517_16",
+    "cat": "NATIONAL",
+    "topic": "व्यापार",
+    "tags": [
+      "#Mahindra",
+      "#SUV",
+      "#AutoNews"
+    ],
+    "t": "Mahindra Thar Roxx 2027: नए सस्पेंशन के साथ लॉन्च होगी SUV, चल रही टेस्टिंग",
+    "s": "महिंद्रा अपनी लोकप्रिय एसयूवी Thar Roxx का अपडेटेड वर्जन 2027 में लाने की तैयारी कर रही है।",
+    "pts": [
+      "कार में नए और एडवांस सस्पेंशन मिलने की उम्मीद है।",
+      "सड़क पर इसकी टेस्टिंग शुरू कर दी गई है।",
+      "राइड क्वालिटी और कंफर्ट में सुधार देखने को मिलेगा।"
+    ],
+    "b": [
+      "ऑटोमोबाइल सेक्टर में महिंद्रा अपनी दमदार गाड़ियों के लिए जानी जाती है। कंपनी अब अपनी पॉपुलर एसयूवी Thar Roxx का 2027 मॉडल लाने की योजना बना रही है।",
+      "इस नई एसयूवी में राइडिंग अनुभव को बेहतर बनाने के लिए नए सस्पेंशन दिए जा रहे हैं, जिसकी टेस्टिंग वर्तमान में चल रही है।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "नई दिल्ली",
+    "tm": "28 दिस॰, 04:39 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🚙",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPM2ZNU1Z4ZjdXTGlJcEJWV0tGbmZJNG43RjVlTUVZb09WR09CanRHNVh4UVItSkVxZmJjd3VXMjRaaFV2cVM1cGVGVXdSSVNRZGZvT0NmR1dReHd0QTVzcUROS1ozblhveUJQZzczSlUtd2l2Y04xdFVSd3gySTBUTFNBM2NjUkVkWDV3V3pTN3RjY01VTHQyeUJ3UjhiakVyRFA2TFEzRGkxUGx1RExwQUZUNUJhdWd2cHlHSzB6QVV3d9IBxwFBVV95cUxPV2JxSldpdUY2aHdjdW1MeUpsX1BEM1F3Q0o3YTdoelFPeWtmeG9ST0J4X0lnLXlzbmtVZnV1aFF3OTZqM1BILXFfdmZlX3BKdU9OWTlmWE8zdTBjV1A0RTQ5eXdSZ0E3NWZWRE0tZFV5YlBsZ1NPNWJLU2VQd2xSaXBVbHh6cjh2YzRwOUJkTklxWnhoQ21zTjlpTEJIZHh2ekFvcXJoMEpSaVE1Sm9oSEdhSGFiU0JvM3hyR2VlTFk0VVloT3RR?oc=5",
+    "rawTitle": "Mahindra Thar Roxx 2027: नए सस्पेंशन के साथ लॉन्च होगी SUV, चल रही टेस्टिंग - AajTak"
+  },
+  {
+    "id": "n_1798472527517_17",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#MotoRazr",
+      "#TechNews",
+      "#Smartphone"
+    ],
+    "t": "Moto Razr X का चीन में प्री-ऑर्डर शुरू, 7 जनवरी को होगा लॉन्च",
+    "s": "मोटोरोला का नया फोल्डेबल स्मार्टफोन Moto Razr X चीन में प्री-ऑर्डर के लिए उपलब्ध हो गया है और यह 7 जनवरी को लॉन्च होगा।",
+    "pts": [
+      "चीन में फोन का प्री-ऑर्डर शुरू हो चुका है।",
+      "इसे आधिकारिक तौर पर 7 जनवरी को लॉन्च किया जाएगा।",
+      "यह एक प्रीमियम फोल्डेबल डिवाइस है।"
+    ],
+    "b": [
+      "मोटोरोला अपने नए फोल्डेबल फोन Moto Razr X को वैश्विक बाजार में उतारने की तैयारी कर रहा है। चीन में इस फोन के लिए प्री-ऑर्डर की प्रक्रिया शुरू कर दी गई है।",
+      "यह स्मार्टफोन 7 जनवरी को लॉन्च किया जाएगा, जिसमें कई आधुनिक फीचर्स और शानदार डिजाइन मिलने की उम्मीद है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "बीजिंग",
+    "tm": "28 दिस॰, 04:31 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "📱",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNeW9wbWRDcTJnaFQ4eERIUWFKSF9qb1dBb0V6dnlYR2l5OUxXbkFhc0pfOFo4cDRNZTJpTERTYjJIbENzaVdtcWJWY3FtSFRmbVR1TkRKRlRORnlpdzZBdDVnVzZfSFZmR05MaXdfWUNHQTBYbGFpUmJoZ1R5V2t1UWVsSUgyMmw1dEpJ0gGQAUFVX3lxTFBfU0tJa0NiSmFPZDFDY182QXR1d0FNOWo3Q1hPT1pUbXVjUlVJSkhoOFNqY3ZpeXQ3aFpidm52V2o5d1F6N3VJSWdPb3Ntb2FMT3VsVnprRnk3cDVOVXlsVnZYcjF3NWlzUnpGU1h0Ym1uNUlXa0d1SFZrVFlrbHR1X2xHT21OYVZxZTJRQWdYNg?oc=5",
+    "rawTitle": "Moto Razr X का चीन में प्री-ऑर्डर शुरू, 7 जनवरी को होगा लॉन्च - 91Mobiles"
+  },
+  {
+    "id": "n_1798472527517_18",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#Dubai",
+      "#Honesty",
+      "#ViralStory"
+    ],
+    "t": "लाखों रुपये और सोना मिला, लेकिन नहीं बदली नीयत... दुबई के 5 लोगों की चर्चा",
+    "s": "दुबई में ईमानदारी की एक अनूठी मिसाल देखने को मिली जहाँ 5 लोगों ने लावारिस मिले लाखों रुपये और सोने को पुलिस को सौंप दिया।",
+    "pts": [
+      "दुबई में ईमानदारी की बड़ी मिसाल सामने आई है।",
+      "पांच लोगों को भारी मात्रा में नकदी और सोना मिला था।",
+      "सभी ने बिना किसी लालच के पूरा सामान पुलिस के हवाले कर दिया।"
+    ],
+    "b": [
+      "दुबई अपनी सुरक्षा और ईमानदारी के लिए जाना जाता है। हाल ही में वहाँ पांच ऐसे लोगों ने मिसाल पेश की जिन्हें भारी मात्रा में नकदी और सोना लावारिस हालत में मिला था।",
+      "इन लोगों ने जरा भी लालच न दिखाते हुए सारा सामान तुरंत स्थानीय पुलिस को सौंप दिया, जिसकी चारों तरफ चर्चा हो रही है।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "दुबई",
+    "tm": "28 दिस॰, 04:27 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🌟",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcFZkdWRxUjlMcTNjdkRYR2k4Z3FETjBlWlZ0bTBGanNjN0RGNXF0MUx2NHFmMkEwaTE3bmZteEV4OEdaOTVxNW9NMVNFeWt2OUtnb3RRdFFRbm5oZ1l6bXNjOHBYTWZ3QUdWQk5wWDZXcVhEWk5BdWltV2ktcFhydXgyX2UwRkR1VzhGNktPLXo5NmZkYmNZVUg5MTBvWG5iLThlQUhHanRhRk1fTEZ1V2lMWnZtNlo0RWlJdGFKbjRkbHl40gHKAUFVX3lxTE5FN3dfdXItNTd4T0Y2dFdJRVBZc3dWaXAwbTN1SVY0VWlnckd1ODFmN2t3NEpTaXZwUEI1cHlvSU9iNWJ4bV9tSDNUbTMxRXhCNTdLVlBRU1o0YmZsTFpMblRkOW5Vc1BfeXI5Nmx4ME4wbkdRY1ZaVDFiSkpSS3NQWmhlalpSQkZpdkg0RkZwYm1YdUdscWpLNXVIWXVWUVExbE1YZHJ0Zi1GanlzQ2tDNXlsM2lCVVZYSEpQOEZBd0NCTUpMT0hDb3c?oc=5",
+    "rawTitle": "लाखों रुपये और सोना मिला, लेकिन नहीं बदली नीयत... दुबई के 5 लोगों की चर्चा - AajTak"
+  },
+  {
+    "id": "n_1798472527517_19",
+    "cat": "WORLD",
+    "topic": "दुनिया",
+    "tags": [
+      "#SovietUnion",
+      "#History",
+      "#WorldHistory"
+    ],
+    "t": "सोवियत संघ 35 साल पहले इतनी तेज़ी से क्यों बिखरा? छह वजहें, जिनका असर आज भी दिखता है",
+    "s": "तीन दशक पहले सोवियत संघ के विघटन के पीछे कई आर्थिक, राजनीतिक और सामाजिक कारण जिम्मेदार थे।",
+    "pts": [
+      "सोवियत संघ के पतन को 35 साल पूरे होने को आए हैं।",
+      "इसके टूटने के पीछे मुख्य रूप से छह बड़ी वजहें थीं।",
+      "इन बदलावों का भू-राजनीतिक असर आज भी दुनिया पर दिखता है।"
+    ],
+    "b": [
+      "शीत युद्ध के अंत के साथ ही दुनिया की महाशक्ति रहे सोवियत संघ का विघटन हो गया था। इतनी बड़ी व्यवस्था के इतनी जल्दी बिखरने के पीछे कई आंतरिक और बाहरी कारण थे।",
+      "आर्थिक बदहाली, राजनीतिक सुधार और राष्ट्रवादी भावनाओं के उभरने ने इस ऐतिहासिक पतन में मुख्य भूमिका निभाई थी।"
+    ],
+    "by": "इंटरनेशनल डेस्क",
+    "loc": "मास्को",
+    "tm": "28 दिस॰, 04:17 pm",
+    "rt": "3 मिनट पढ़ें",
+    "e": "🌍",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9QdzIwbXRPZVh0eFN0aC1BNTlkMEYya1N2RXluUE9CUXVZYTdCTl9xTVhtNHRQSWJfVTBhVmJma2VHZ3JxUEtzSVhqWkdrUDNDT1J5Z0xmcTAzYnlB0gFiQVVfeXFMUGdoR3FndXJqQWUyalhVYnJ3ZnBKakNpQkVDQUNvcjc0dUtIUUZ3TlA0aWlvaW10dmhIZHo3b3BRQkhIcDBydzg5dGZlQ3luZFF6OF9DZTdzTTRlRUJaaFdib3c?oc=5",
+    "rawTitle": "सोवियत संघ 35 साल पहले इतनी तेज़ी से क्यों बिखरा? छह वजहें, जिनका असर आज भी दिखता है - BBC"
+  },
+  {
+    "id": "n_1798472527517_20",
+    "cat": "NATIONAL",
+    "topic": "टेक",
+    "tags": [
+      "#Xiaomi",
+      "#Smartphone",
+      "#TechNews"
+    ],
+    "t": "Xiaomi 18 Pro में मिलेंगे दो 200MP कैमरे, पीछे भी होगी स्क्रीन, इस दिन होगा लॉन्च",
+    "s": "शाओमी अपने आगामी फ्लैगशिप फोन Xiaomi 18 Pro में रियर डिस्प्ले और दो 200 मेगापिक्सल कैमरे देने जा रहा है।",
+    "pts": [
+      "फोन में दो 200MP के शानदार कैमरे मिल सकते हैं।",
+      "इसके रियर पैनल पर एक अतिरिक्त छोटी स्क्रीन भी दी जाएगी।",
+      "यह शाओमी का अब तक का सबसे एडवांस्ड स्मार्टफोन होगा।"
+    ],
+    "b": [
+      "स्मार्टफोन बाजार में इनोवेशन जारी रखते हुए शाओमी अपने नए फ्लैगशिप फोन Xiaomi 18 Pro पर काम कर रहा है। इस फोन के फीचर्स ने टेक प्रेमियों का ध्यान खींचा है।",
+      "रिपोर्ट्स के मुताबिक, इसमें फोटोग्राफी के लिए दो 200 मेगापिक्सल सेंसर और नोटिफिकेशन आदि के लिए पिछले हिस्से में एक स्क्रीन दी जाएगी।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "नई दिल्ली",
+    "tm": "28 दिस॰, 04:14 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "📸",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOc0JNbjBoZWx5VFl1V2FfU1BKUTRTb281V0RUWTNURXZOM2xVS0dfVnpmc2VScXZzN3FSWklxa3ZPVGp4ekJ6bmRVMHgzYkd3V3A0c2FxNjdOS01sYUV2RmpmUlBLS2RQVnQ2ak5yTUhsNUVVNDdZRlQwMC1kdl9EUFEwZFdhVWxWbi16VUM4d0NGQ0FYSTNEOGJxRGZqV1d0VDZmd29lNjZjNEZ1V1lLOElfMzRKdjZRMnfSAb8BQVVfeXFMT0QzTkVzVGd0NkJGLWlMQTlXY09TWEVNTm1Fc0N5eEU2dUViMkVSZUtJQTBMVEJtNHVQSVVNSnR5Z25RWVFUTE1pT0ZMWGR1eWs2VGl0Qk8xbjdVakRzQmdtajJyV0NKcnJpdlh2anZyTHNvX05PanFWblVjYTNUUnltRkxBNk9zcllhNXFqeWI0eFBlcWxCdlpsU2poY0s3RUlkcE5adHg4eWpGcEt3YW9lNWtHeGdrZm10aTlwT0U?oc=5",
+    "rawTitle": "Xiaomi 18 Pro में मिलेंगे दो 200MP कैमरे, पीछे भी होगी स्क्रीन, इस दिन होगा लॉन्च - AajTak"
+  },
+  {
+    "id": "n_1798472527517_21",
+    "cat": "NATIONAL",
+    "topic": "स्वास्थ्य",
+    "tags": [
+      "#HairCare",
+      "#HealthTips",
+      "#NaturalRemedies"
+    ],
+    "t": "बालों को लंबा और घना बनाने के लिए खाएं ये 4 बीज, जड़ों से मिलेगी मजबूती",
+    "s": "खानपान में कुछ खास बीजों को शामिल करके बालों की सेहत को सुधारा जा सकता है और उन्हें मजबूत बनाया जा सकता है।",
+    "pts": [
+      "बालों के झड़ने से परेशान लोगों के लिए बीज बहुत फायदेमंद हैं।",
+      "आहार में चार प्रकार के बीजों को शामिल करने से फायदा होता है।",
+      "इससे बालों की जड़ें मजबूत होती हैं और ग्रोथ बढ़ती है।"
+    ],
+    "b": [
+      "स्वस्थ और घने बाल हर किसी की चाहत होते हैं। खराब जीवनशैली और खानपान की वजह से बाल कमजोर होने लगते हैं। ऐसे में सही पोषण बहुत जरूरी है।",
+      "विशेषज्ञों के अनुसार, अपने दैनिक आहार में चार विशेष प्रकार के बीजों को शामिल करने से बालों को अंदरूनी पोषण मिलता है और वे लंबे व घने बनते हैं।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "नई दिल्ली",
+    "tm": "28 दिस॰, 04:10 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🌱",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWFpjQmdfOHhMc3ktUnhhcGNJX2p3QTdKMS1RRG5SN0VVbmtXWkkzSHNkMUF0dWtyZks3a295aVNLMTB3TkJJelBPZUx2TVNPc2hNVVZNeEd2NlJLa19oNFhkdTY1bXR4RFRfMGRJXzVxOXFra1hPMWs5QlV6RVctN1U3NGxxMWc2MFNSNWRXZVJxbmtzNThhRmtlbmRKeFowb1hCZjQ3VWlaTVR3cFY00gG3AUFVX3lxTE4wNGQ4emkxWm4wd2FkQkpxUTBSUndVeEtxTGh0M0Y5a0V4Ylo4WThIQlRSUEpJWGhBVjFOYUVHNUh4SUh2YjRKTWVaTEk3R1N6Ni1MMjhLNWE4REh3RG1VSHN5MGhfdUxmdUdGejh6RVM1eENYaDJ5MldseVNIYTBEQ2N5cU9CdmNmNFdHRVZHQ2ljeTV5T082ZzB3ZkJEdmhJbE9oSFRHQjB6bzI3Zk9lYkhTdnVwbw?oc=5",
+    "rawTitle": "बालों को लंबा और घना बनाने के लिए खाएं ये 4 बीज, जड़ों से मिलेगी मजबूती - Punjab Kesari"
+  },
+  {
+    "id": "n_1798472527517_22",
+    "cat": "NATIONAL",
+    "topic": "राजनीति",
+    "tags": [
+      "#PriyankaGandhi",
+      "#SamajwadiParty",
+      "#Politics"
+    ],
+    "t": "'6 दिन हो गए, कोई जवाब नहीं आया', सपा के साथ सीट शेयरिंग पर प्रियंका गांधी का बड़ा बयान",
+    "s": "कांग्रेस नेता प्रियंका गांधी ने समाजवादी पार्टी के साथ सीट शेयरिंग को लेकर खुलकर अपनी बात रखी और देरी पर सवाल उठाए।",
+    "pts": [
+      "सपा और कांग्रेस के बीच सीट बंटवारे पर चर्चा जारी है।",
+      "प्रियंका गांधी ने बयान देते हुए कहा कि 6 दिन बीत चुके हैं।",
+      "अभी तक गठबंधन के प्रस्ताव पर कोई स्पष्ट जवाब नहीं मिला है।"
+    ],
+    "b": [
+      "आगामी चुनावों को लेकर राजनीतिक दलों के बीच बैठकों और गठबंधनों का दौर जारी है। इस बीच समाजवादी पार्टी के साथ सीट शेयरिंग के मुद्दे पर कांग्रेस नेता प्रियंका गांधी ने बड़ा बयान दिया है।",
+      "उन्होंने कहा कि गठबंधन को लेकर प्रस्ताव भेजे हुए 6 दिन हो गए हैं, लेकिन अभी तक कोई संतोषजनक जवाब नहीं मिला है, जिससे स्थिति स्पष्ट होनी बाकी है।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "लखनऊ",
+    "tm": "28 दिस॰, 04:04 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🗳️",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQd2lsVk4wMF95ejV0WVEtTkVpMFZFZlFpQWJrY3h1bVh3c1d6djBoOURodXZXZnlPVTdJc28tVktXUmNLUUQwNDFaZ3JUSVNSM2x4M3ptRXU4Q0FvTjg1dm5YOHNIV3dZYlNlTUJZYkpTOERfNmhpdk1IMnFrZXR0RUs2VW1qY2U2bWlOeEZHNUk3MHNWVGR6U3lqOExFWDJQdTZHQlc4UGZPUlJERXpkUG1GMzlYSjJjd2JKa3ZZUHd3dmpGdk14Y2VVc00zUkRUMUdUV2dHMDhFUkVLTEcyQ09QSkY?oc=5",
+    "rawTitle": "'6 दिन हो गए, कोई जवाब नहीं आया', सपा के साथ सीट शेयरिंग पर प्रियंका गांधी का बड़ा बयान - India TV Hindi"
+  },
+  {
+    "id": "n_1798472527517_23",
+    "cat": "NATIONAL",
+    "topic": "टेक",
+    "tags": [
+      "#Vivo",
+      "#BigBattery",
+      "#Smartphone"
+    ],
+    "t": "Vivo ला रहा 12300mAh बैटरी वाला फोन, 5 जनवरी को होगा लॉन्च",
+    "s": "वीवो एक बेहद दमदार बैटरी वाला स्मार्टफोन बाजार में उतारने जा रहा है जिसमें 12300mAh की बड़ी बैटरी मिलेगी।",
+    "pts": [
+      "फोन में भारी-भरकम 12300mAh की बैटरी दी जाएगी।",
+      "इसे आधिकारिक तौर पर 5 जनवरी को लॉन्च किया जाएगा।",
+      "यह फोन लंबी बैटरी लाइफ चाहने वालों के लिए खास होगा।"
+    ],
+    "b": [
+      "स्मार्टफोन कंपनियां अब बैटरी बैकअप को लेकर बड़े कदम उठा रही हैं। वीवो एक ऐसा स्मार्टफोन लाने की तैयारी में है जो सिंगल चार्ज पर हफ्तों चल सकता है।",
+      "इस डिवाइस में 12300mAh की विशाल बैटरी दी जाएगी और इसे 5 जनवरी को लॉन्च किया जाएगा, जो बाजार में एक नया ट्रेंड सेट कर सकता है।"
+    ],
+    "by": "Charchify डेस्क",
+    "loc": "नई दिल्ली",
+    "tm": "28 दिस॰, 04:01 pm",
+    "rt": "2 मिनट पढ़ें",
+    "e": "🔋",
+    "img": "",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPejNaQzI0ZXJtX0VIeFVrZFpXcGFqRUd3RWVvZVBfQWo3RS1rTWRtSDhHSEJ0b2ZWVVJDOS1UZEJwWHVFRlJYRFdGMHhXQ1A2SnQ5NGlxV1hsYUk5LXhDMTA4ZktlLXBXQUlYeXBsZGt1YTJOdzlEX1hJUlUzbEdOWHdsdmZWc1Q0SmhmSW9fOU5xUHpGam9zeFdWQkFSRXZINUFCR2V0TDJmQkFtZkx4SUVxR1BpRXZiUWc?oc=5",
+    "rawTitle": "Vivo ला रहा 12300mAh बैटरी वाला फोन, 5 जनवरी को होगा लॉन्च - India TV Hindi"
+  },
+  {
     "id": "n_1798462989493_0",
     "cat": "WORLD",
     "topic": "दुनिया",
