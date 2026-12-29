@@ -1,0 +1,934 @@
+/* Charchify Bhaskar-Style Visual Reader v1.0
+ * Works automatically with #rMod / #rCon for both:
+ *  - Existing news.js schema (t, s, pts, b, img, video, link, by, loc, tm, rt, tags, topic, cat)
+ *  - Upgraded Mega-Explainer schema (sections, images, factSheet, liveUpdates, timeline, compare, table, quotes, sources)
+ * Zero interference with non-news modals (login, profile, community, about).
+ */
+(function () {
+  "use strict";
+  if (window.__chDbReaderLoaded) return;
+  window.__chDbReaderLoaded = true;
+
+  var STYLE_ID = "ch-db-reader-css";
+  var LIGHTBOX_ID = "ch-db-lightbox";
+  var LS_FONT_KEY = "ch_reader_fs_v1";
+  var currentFontScale = loadFontScale();
+  var isRendering = false;
+  var currentStory = null;
+  var lastRenderedSig = "";
+
+  var AUTO_SUBHEADS_6 = [
+    { tag: "मुख्य रिपोर्ट", text: "पूरा मामला क्या है" },
+    { tag: "फ़ैक्ट चेक", text: "अहम तथ्य और विवरण" },
+    { tag: "बैकग्राउंड", text: "पूरी थ्योरी और संदर्भ" },
+    { tag: "एनालिसिस", text: "गहरा विश्लेषण और मायने" },
+    { tag: "इम्पैक्ट", text: "आम लोगों पर क्या असर" },
+    { tag: "आगे की राह", text: "अब आगे क्या होगा" }
+  ];
+
+  function loadFontScale() {
+    try {
+      var v = parseFloat(localStorage.getItem(LS_FONT_KEY) || "1");
+      if (v >= 0.85 && v <= 1.45) return v;
+    } catch (_) {}
+    return 1;
+  }
+
+  function saveFontScale(v) {
+    currentFontScale = Math.max(0.85, Math.min(1.45, Math.round(v * 20) / 20));
+    try { localStorage.setItem(LS_FONT_KEY, String(currentFontScale)); } catch (_) {}
+    var mod = document.getElementById("rMod");
+    if (mod) mod.style.setProperty("--ch-r-fs", String(currentFontScale));
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function isSafeHttp(u) {
+    return typeof u === "string" && /^https?:\/\/[^\s"'<>]+$/i.test(u.trim());
+  }
+
+  function normText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, "")
+      .slice(0, 72);
+  }
+
+  function getStories() {
+    return Array.isArray(window.CHARCHIFY_NEWS) ? window.CHARCHIFY_NEWS : [];
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (t) {
+      t.textContent = msg;
+      t.classList.remove("hid");
+      clearTimeout(window.__chDbToastT);
+      window.__chDbToastT = setTimeout(function () { t.classList.add("hid"); }, 2600);
+    }
+  }
+
+  function injectStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    var css = [
+      "/* === Charchify Bhaskar-Style Reader === */",
+      "#rMod.ch-db-mode:not(.hid){",
+      "  --chr-bg:#ffffff;--chr-surface:#f8fafc;--chr-card:#ffffff;--chr-ink:#0f172a;",
+      "  --chr-muted:#475569;--chr-line:#e2e8f0;--chr-accent:#dc2626;--chr-accent-soft:rgba(220,38,38,.08);",
+      "  --chr-blue:#1d4ed8;--chr-blue-soft:rgba(29,78,216,.08);--chr-amber:#b45309;--chr-amber-soft:rgba(245,158,11,.13);",
+      "  --chr-green:#047857;--chr-green-soft:rgba(4,120,87,.09);--chr-bar-bg:rgba(255,255,255,.94);",
+      "  --ch-r-fs:1;",
+      "  display:flex !important;align-items:flex-end;justify-content:center;padding:0 !important;",
+      "  background:rgba(9,13,22,.74) !important;backdrop-filter:blur(4px);z-index:160 !important;",
+      "  font-family:system-ui,-apple-system,'Noto Sans Devanagari','Kohinoor Devanagari',sans-serif;",
+      "}",
+      "body[data-theme='dark'] #rMod.ch-db-mode:not(.hid){",
+      "  --chr-bg:#0f172a;--chr-surface:#162033;--chr-card:#1e293b;--chr-ink:#f1f5f9;",
+      "  --chr-muted:#cbd5e1;--chr-line:#334155;--chr-accent:#ef4444;--chr-accent-soft:rgba(239,68,68,.16);",
+      "  --chr-blue:#60a5fa;--chr-blue-soft:rgba(96,165,250,.15);--chr-amber:#fbbf24;--chr-amber-soft:rgba(251,191,36,.15);",
+      "  --chr-green:#34d399;--chr-green-soft:rgba(52,211,153,.14);--chr-bar-bg:rgba(15,23,42,.95);",
+      "}",
+      "body[data-theme='sepia'] #rMod.ch-db-mode:not(.hid){",
+      "  --chr-bg:#fbf5e6;--chr-surface:#f3ead3;--chr-card:#fdf9ee;--chr-ink:#2c2214;",
+      "  --chr-muted:#5c4b32;--chr-line:#dfd1b0;--chr-accent:#b91c1c;--chr-accent-soft:rgba(185,28,28,.09);",
+      "  --chr-blue:#1e40af;--chr-blue-soft:rgba(30,64,175,.08);--chr-amber:#92400e;--chr-amber-soft:rgba(180,83,9,.12);",
+      "  --chr-green:#065f46;--chr-green-soft:rgba(6,95,70,.09);--chr-bar-bg:rgba(251,245,230,.95);",
+      "}",
+      "#rMod.ch-db-mode:not(.hid) > .pnl{",
+      "  width:100% !important;max-width:720px !important;height:100dvh !important;max-height:100dvh !important;",
+      "  padding:0 !important;margin:0 !important;border-radius:0 !important;border:none !important;",
+      "  background:var(--chr-bg) !important;color:var(--chr-ink) !important;",
+      "  overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;",
+      "  box-shadow:0 20px 60px rgba(0,0,0,.45);",
+      "}",
+      "@media(min-width:740px){",
+      "  #rMod.ch-db-mode:not(.hid){align-items:center;padding:18px !important;}",
+      "  #rMod.ch-db-mode:not(.hid) > .pnl{height:92vh !important;max-height:92vh !important;border-radius:18px !important;border:1px solid var(--chr-line) !important;}",
+      "}",
+      "#rMod.ch-db-mode #rCls{display:none !important;}",
+      "#rMod.ch-db-mode #rCon{padding:0 !important;margin:0 !important;}",
+
+      /* Sticky Top Bar */
+      ".chr-topbar{position:sticky;top:0;z-index:20;background:var(--chr-bar-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--chr-line);padding:8px 10px;display:flex;align-items:center;gap:6px;}",
+      ".chr-tbtn{border:1px solid var(--chr-line);background:var(--chr-card);color:var(--chr-ink);border-radius:10px;height:34px;padding:0 10px;font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;white-space:nowrap;}",
+      ".chr-tbtn:active{transform:scale(.96);}",
+      ".chr-tbtn-back{background:var(--chr-accent);color:#fff;border-color:var(--chr-accent);padding:0 12px;}",
+      ".chr-top-mid{flex:1;min-width:0;font-size:.76rem;font-weight:800;color:var(--chr-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}",
+      ".chr-prog-wrap{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent;}",
+      ".chr-prog-bar{height:100%;width:0%;background:linear-gradient(90deg,#dc2626,#f97316);transition:width .08s linear;}",
+
+      /* Hero Big Photo */
+      ".chr-hero-media{position:relative;width:100%;background:#0f172a;overflow:hidden;cursor:zoom-in;}",
+      ".chr-hero-media img{width:100%;height:auto;min-height:220px;max-height:360px;object-fit:cover;display:block;}",
+      ".chr-hero-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0));color:#f8fafc;padding:24px 14px 10px;font-size:.74rem;line-height:1.4;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;}",
+      ".chr-zoom-hint{background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:3px 8px;font-size:.66rem;font-weight:700;white-space:nowrap;border:1px solid rgba(255,255,255,.28);}",
+
+      /* Main Wrap */
+      ".chr-article{padding:14px 15px 38px;}",
+      ".chr-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;}",
+      ".chr-cat-pill{background:var(--chr-accent);color:#fff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;letter-spacing:.2px;}",
+      "@keyframes chrLivePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}",
+      ".chr-dot-live{width:7px;height:7px;border-radius:50%;background:#fff;animation:chrLivePulse 1.1s infinite;}",
+      ".chr-tag-chip{background:var(--chr-surface);border:1px solid var(--chr-line);color:var(--chr-muted);font-size:.69rem;font-weight:700;padding:3px 8px;border-radius:99px;}",
+
+      ".chr-title{margin:0 0 11px;font-size:calc(1.34rem * var(--ch-r-fs));line-height:1.38;font-weight:900;letter-spacing:-.2px;color:var(--chr-ink);}",
+      ".chr-deck{margin:0 0 12px;padding:11px 13px;background:var(--chr-surface);border-left:4px solid var(--chr-accent);border-radius:0 12px 12px 0;font-size:calc(.98rem * var(--ch-r-fs));line-height:1.68;font-weight:600;color:var(--chr-ink);}",
+
+      /* Byline */
+      ".chr-byline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:9px 0 13px;margin-bottom:14px;border-top:1px dashed var(--chr-line);border-bottom:1px solid var(--chr-line);font-size:.76rem;color:var(--chr-muted);font-weight:600;}",
+      ".chr-byline strong{color:var(--chr-ink);font-weight:800;}",
+      ".chr-rt-badge{margin-left:auto;background:var(--chr-blue-soft);color:var(--chr-blue);padding:3px 9px;border-radius:99px;font-weight:800;font-size:.7rem;}",
+
+      /* Video */
+      ".chr-video-box{margin:14px 0;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 6px 18px rgba(0,0,0,.18);}",
+      ".chr-video-box iframe{width:100%;height:100%;border:0;display:block;}",
+
+      /* Live Blog Panel */
+      ".chr-live-box{margin:0 0 18px;border:1.5px solid var(--chr-accent);border-radius:14px;background:var(--chr-accent-soft);padding:12px 12px 6px;}",
+      ".chr-live-hd{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:900;color:var(--chr-accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:.3px;}",
+      ".chr-live-hd .chr-dot-live{background:var(--chr-accent);}",
+      ".chr-live-item{position:relative;padding:0 0 11px 16px;border-left:2px solid var(--chr-accent);margin-left:4px;}",
+      ".chr-live-item::before{content:'';position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--chr-accent);box-shadow:0 0 0 3px var(--chr-bg);}",
+      ".chr-live-time{font-size:.7rem;font-weight:800;color:var(--chr-accent);margin-bottom:2px;}",
+      ".chr-live-title{font-size:calc(.9rem * var(--ch-r-fs));font-weight:800;line-height:1.4;margin-bottom:2px;color:var(--chr-ink);}",
+      ".chr-live-text{font-size:calc(.88rem * var(--ch-r-fs));line-height:1.62;color:var(--chr-muted);}",
+
+      /* Fact Sheet / Highlights Grid */
+      ".chr-box-hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:.86rem;font-weight:900;color:var(--chr-ink);}",
+      ".chr-box-hd span{font-size:.68rem;font-weight:800;color:var(--chr-accent);background:var(--chr-accent-soft);padding:2px 8px;border-radius:99px;}",
+      ".chr-facts-wrap{margin:0 0 18px;background:var(--chr-surface);border:1px solid var(--chr-line);border-radius:14px;padding:13px;}",
+      ".chr-facts-grid{display:grid;grid-template-columns:1fr;gap:8px;}",
+      "@media(min-width:500px){.chr-facts-grid.two-col{grid-template-columns:repeat(2,1fr);}}",
+      ".chr-fact-card{background:var(--chr-card);border:1px solid var(--chr-line);border-radius:11px;padding:9px 11px;display:flex;gap:9px;align-items:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.04);}",
+      ".chr-fact-num{flex:0 0 22px;height:22px;border-radius:7px;background:var(--chr-accent);color:#fff;font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px;}",
+      ".chr-fact-lbl{font-size:.7rem;font-weight:800;color:var(--chr-accent);margin-bottom:2px;letter-spacing:.15px;}",
+      ".chr-fact-val{font-size:calc(.88rem * var(--ch-r-fs));line-height:1.52;font-weight:600;color:var(--chr-ink);}",
+
+      /* Sub-headings & Paragraphs */
+      ".chr-subhd{margin:22px 0 9px;padding:2px 0 2px 11px;border-left:4px solid var(--chr-accent);}",
+      ".chr-subhd-tag{font-size:.66rem;font-weight:900;color:var(--chr-accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}",
+      ".chr-subhd h3{margin:0;font-size:calc(1.1rem * var(--ch-r-fs));line-height:1.38;font-weight:900;color:var(--chr-ink);}",
+      ".chr-para{margin:0 0 13px;font-size:calc(.99rem * var(--ch-r-fs));line-height:1.86;color:var(--chr-ink);letter-spacing:.05px;}",
+      ".chr-para.chr-lead-p::first-letter{font-size:1.55em;font-weight:900;color:var(--chr-accent);line-height:1;}",
+
+      /* Inline Big Photos */
+      ".chr-figure{margin:16px 0 18px;border-radius:14px;overflow:hidden;border:1px solid var(--chr-line);background:var(--chr-surface);box-shadow:0 4px 16px rgba(15,23,42,.08);cursor:zoom-in;}",
+      ".chr-figure img{width:100%;height:auto;max-height:380px;object-fit:cover;display:block;background:#0f172a;}",
+      ".chr-figcap{padding:8px 12px;font-size:.76rem;line-height:1.45;color:var(--chr-muted);background:var(--chr-surface);display:flex;justify-content:space-between;gap:8px;}",
+      ".chr-figcap b{color:var(--chr-ink);}",
+
+      /* Pull Quote */
+      ".chr-quote{margin:16px 0 18px;padding:14px 15px 13px 16px;background:var(--chr-amber-soft);border-left:5px solid var(--chr-amber);border-radius:0 14px 14px 0;position:relative;}",
+      ".chr-quote-mark{font-size:2.2rem;line-height:.8;color:var(--chr-amber);font-weight:900;margin-bottom:4px;}",
+      ".chr-quote-txt{font-size:calc(1rem * var(--ch-r-fs));line-height:1.68;font-weight:700;color:var(--chr-ink);}",
+      ".chr-quote-by{margin-top:7px;font-size:.76rem;font-weight:800;color:var(--chr-amber);}",
+
+      /* Callout */
+      ".chr-callout{margin:16px 0 18px;padding:12px 14px;border-radius:13px;border:1px solid var(--chr-line);background:var(--chr-blue-soft);}",
+      ".chr-callout.tone-red{background:var(--chr-accent-soft);border-color:rgba(220,38,38,.28);}",
+      ".chr-callout.tone-warn{background:var(--chr-amber-soft);border-color:rgba(245,158,11,.32);}",
+      ".chr-callout.tone-green{background:var(--chr-green-soft);border-color:rgba(4,120,87,.28);}",
+      ".chr-callout-t{font-size:.8rem;font-weight:900;color:var(--chr-blue);margin-bottom:5px;}",
+      ".chr-callout.tone-red .chr-callout-t{color:var(--chr-accent);}",
+      ".chr-callout.tone-warn .chr-callout-t{color:var(--chr-amber);}",
+      ".chr-callout.tone-green .chr-callout-t{color:var(--chr-green);}",
+      ".chr-callout-b{font-size:calc(.92rem * var(--ch-r-fs));line-height:1.68;color:var(--chr-ink);}",
+
+      /* Timeline (कब क्या हुआ) */
+      ".chr-tl{margin:16px 0 18px;padding:13px;background:var(--chr-surface);border:1px solid var(--chr-line);border-radius:14px;}",
+      ".chr-tl-list{margin-top:8px;padding-left:6px;}",
+      ".chr-tl-item{position:relative;padding:0 0 13px 18px;border-left:2px solid var(--chr-line);}",
+      ".chr-tl-item:last-child{padding-bottom:2px;border-left-color:transparent;}",
+      ".chr-tl-item::before{content:'';position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--chr-accent);box-shadow:0 0 0 3px var(--chr-surface);}",
+      ".chr-tl-date{display:inline-block;background:var(--chr-accent-soft);color:var(--chr-accent);font-size:.7rem;font-weight:900;padding:2px 8px;border-radius:99px;margin-bottom:4px;}",
+      ".chr-tl-text{font-size:calc(.9rem * var(--ch-r-fs));line-height:1.6;color:var(--chr-ink);}",
+
+      /* Side-by-side Compare */
+      ".chr-cmp{margin:16px 0 18px;border:1px solid var(--chr-line);border-radius:14px;overflow:hidden;background:var(--chr-card);}",
+      ".chr-cmp-hd{padding:10px 13px;background:var(--chr-surface);border-bottom:1px solid var(--chr-line);font-size:.86rem;font-weight:900;color:var(--chr-ink);}",
+      ".chr-cmp-grid{display:grid;grid-template-columns:1fr;gap:0;}",
+      "@media(min-width:500px){.chr-cmp-grid{grid-template-columns:1fr 1fr;}}",
+      ".chr-cmp-col{padding:11px 13px;}",
+      ".chr-cmp-col:first-child{border-bottom:1px solid var(--chr-line);background:var(--chr-green-soft);}",
+      ".chr-cmp-col:last-child{background:var(--chr-accent-soft);}",
+      "@media(min-width:500px){.chr-cmp-col:first-child{border-bottom:none;border-right:1px solid var(--chr-line);}}",
+      ".chr-cmp-ct{font-size:.78rem;font-weight:900;margin-bottom:6px;color:var(--chr-green);}",
+      ".chr-cmp-col:last-child .chr-cmp-ct{color:var(--chr-accent);}",
+      ".chr-cmp-col ul{margin:0;padding-left:16px;font-size:calc(.87rem * var(--ch-r-fs));line-height:1.58;color:var(--chr-ink);}",
+      ".chr-cmp-col li{margin-bottom:4px;}",
+
+      /* Responsive Table */
+      ".chr-tbl-wrap{margin:16px 0 18px;border:1px solid var(--chr-line);border-radius:14px;overflow:hidden;background:var(--chr-card);}",
+      ".chr-tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}",
+      ".chr-tbl{width:100%;border-collapse:collapse;font-size:.84rem;min-width:300px;}",
+      ".chr-tbl th{background:var(--chr-accent);color:#fff;text-align:left;padding:9px 11px;font-weight:800;white-space:nowrap;}",
+      ".chr-tbl td{padding:8px 11px;border-top:1px solid var(--chr-line);color:var(--chr-ink);line-height:1.45;}",
+      ".chr-tbl tr:nth-child(even) td{background:var(--chr-surface);}",
+
+      /* Horizontal Bar Chart */
+      ".chr-bars{margin:16px 0 18px;padding:13px;background:var(--chr-surface);border:1px solid var(--chr-line);border-radius:14px;}",
+      ".chr-bar-row{margin-bottom:10px;}",
+      ".chr-bar-row:last-child{margin-bottom:0;}",
+      ".chr-bar-meta{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:4px;color:var(--chr-ink);}",
+      ".chr-bar-track{height:10px;border-radius:99px;background:var(--chr-line);overflow:hidden;}",
+      ".chr-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#dc2626,#f97316);}",
+
+      /* Bullet Card */
+      ".chr-bcard{margin:15px 0 17px;padding:12px 14px;background:var(--chr-surface);border:1px solid var(--chr-line);border-radius:13px;}",
+      ".chr-bcard ul{margin:6px 0 0;padding-left:18px;font-size:calc(.92rem * var(--ch-r-fs));line-height:1.68;color:var(--chr-ink);}",
+      ".chr-bcard li{margin-bottom:5px;}",
+
+      /* Sources & Action Bar */
+      ".chr-sources{margin:20px 0 14px;padding:12px 13px;background:var(--chr-surface);border:1px solid var(--chr-line);border-radius:13px;}",
+      ".chr-src-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}",
+      ".chr-src-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;background:var(--chr-card);border:1px solid var(--chr-line);color:var(--chr-ink);text-decoration:none;font-size:.77rem;font-weight:700;}",
+      ".chr-src-primary{background:var(--chr-accent);border-color:var(--chr-accent);color:#fff;}",
+      ".chr-share-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;}",
+      ".chr-share-btn{flex:1;min-width:120px;border:1px solid var(--chr-line);border-radius:11px;padding:10px 12px;font-size:.82rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--chr-card);color:var(--chr-ink);}",
+      ".chr-share-wa{background:#16a34a;border-color:#16a34a;color:#fff;}",
+      ".chr-legacy-acts{margin:12px 0 16px;padding:10px 12px;background:var(--chr-surface);border:1px dashed var(--chr-line);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}",
+
+      /* Related Stories */
+      ".chr-rel{margin-top:20px;padding-top:16px;border-top:2px solid var(--chr-line);}",
+      ".chr-rel-card{display:flex;gap:11px;padding:10px;margin-bottom:9px;background:var(--chr-card);border:1px solid var(--chr-line);border-radius:13px;cursor:pointer;align-items:center;}",
+      ".chr-rel-card img{width:88px;height:66px;border-radius:9px;object-fit:cover;flex-shrink:0;background:#0f172a;}",
+      ".chr-rel-meta{font-size:.67rem;font-weight:800;color:var(--chr-accent);margin-bottom:3px;}",
+      ".chr-rel-t{font-size:.84rem;font-weight:800;line-height:1.35;color:var(--chr-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}",
+
+      /* Photo Lightbox */
+      "#" + LIGHTBOX_ID + "{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;}",
+      "#" + LIGHTBOX_ID + ".open{display:flex;}",
+      "#" + LIGHTBOX_ID + " img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:10px;}",
+      "#" + LIGHTBOX_ID + " .chr-lb-cap{color:#e2e8f0;font-size:.84rem;line-height:1.45;margin-top:12px;text-align:center;max-width:600px;}",
+      "#" + LIGHTBOX_ID + " .chr-lb-x{position:fixed;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;font-size:1.35rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}"
+    ].join("\n");
+
+    var st = document.createElement("style");
+    st.id = STYLE_ID;
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function ensureLightbox() {
+    var lb = document.getElementById(LIGHTBOX_ID);
+    if (lb) return lb;
+    lb = document.createElement("div");
+    lb.id = LIGHTBOX_ID;
+    lb.innerHTML =
+      '<button type="button" class="chr-lb-x" aria-label="बंद करें">×</button>' +
+      '<img src="" alt=""/>' +
+      '<div class="chr-lb-cap"></div>';
+    lb.addEventListener("click", function () { lb.classList.remove("open"); });
+    document.body.appendChild(lb);
+    return lb;
+  }
+
+  function openLightbox(src, cap) {
+    if (!isSafeHttp(src)) return;
+    var lb = ensureLightbox();
+    lb.querySelector("img").src = src;
+    var capEl = lb.querySelector(".chr-lb-cap");
+    capEl.textContent = cap || "";
+    capEl.style.display = cap ? "block" : "none";
+    lb.classList.add("open");
+  }
+
+  function normalizeImgItem(item) {
+    if (!item) return null;
+    if (typeof item === "string") {
+      return isSafeHttp(item) ? { src: item.trim(), cap: "", credit: "" } : null;
+    }
+    var url = item.src || item.url || item.img || "";
+    if (!isSafeHttp(url)) return null;
+    return {
+      src: url.trim(),
+      cap: String(item.cap || item.caption || "").trim(),
+      credit: String(item.credit || item.source || "").trim()
+    };
+  }
+
+  function getExtraImages(story) {
+    var seen = {};
+    if (isSafeHttp(story.img)) seen[story.img.trim()] = true;
+    var raw = Array.isArray(story.images) ? story.images : [];
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var obj = normalizeImgItem(raw[i]);
+      if (obj && !seen[obj.src]) {
+        seen[obj.src] = true;
+        out.push(obj);
+      }
+    }
+    return out;
+  }
+
+  function renderFigure(imgObj) {
+    var capText = imgObj.cap || "";
+    var creditText = imgObj.credit || "";
+    var metaHtml = "";
+    if (capText || creditText) {
+      metaHtml = '<div class="chr-figcap"><span>' + esc(capText) + '</span>' +
+        (creditText ? '<b>' + esc(creditText) + '</b>' : "") + '</div>';
+    }
+    return '<figure class="chr-figure" data-zoom-src="' + esc(imgObj.src) + '" data-zoom-cap="' + esc(capText || creditText) + '">' +
+      '<img src="' + esc(imgObj.src) + '" alt="' + esc(capText) + '" loading="lazy" onerror="this.closest(\'figure\').style.display=\'none\'"/>' +
+      metaHtml + '</figure>';
+  }
+
+  function renderFactSheet(story) {
+    var fs = Array.isArray(story.factSheet) ? story.factSheet : [];
+    var pts = Array.isArray(story.pts) ? story.pts : [];
+    var cards = [];
+
+    if (fs.length) {
+      cards = fs.map(function (it, i) {
+        if (typeof it === "string") {
+          return { n: i + 1, lbl: "", val: it };
+        }
+        return {
+          n: i + 1,
+          lbl: String(it.label || it.k || it.title || "").trim(),
+          val: String(it.value || it.v || it.text || "").trim()
+        };
+      }).filter(function (x) { return x.val; });
+    } else if (pts.length) {
+      cards = pts.map(function (p, i) {
+        var str = String(p || "").trim();
+        var m = str.match(/^([^:：\n]{2,28})[:：]\s*(.+)$/);
+        if (m) return { n: i + 1, lbl: m[1].trim(), val: m[2].trim() };
+        return { n: i + 1, lbl: "", val: str };
+      }).filter(function (x) { return x.val; });
+    }
+
+    if (!cards.length) return "";
+    var twoCol = cards.length >= 4 && cards.every(function (c) { return c.val.length <= 125; });
+    return '<div class="chr-facts-wrap">' +
+      '<div class="chr-box-hd">📌 मुख्य बिंदु (Fact Sheet) <span>' + cards.length + ' बड़ी बातें</span></div>' +
+      '<div class="chr-facts-grid' + (twoCol ? " two-col" : "") + '">' +
+      cards.map(function (c) {
+        return '<div class="chr-fact-card">' +
+          '<div class="chr-fact-num">' + c.n + '</div>' +
+          '<div style="min-width:0">' +
+          (c.lbl ? '<div class="chr-fact-lbl">' + esc(c.lbl) + '</div>' : "") +
+          '<div class="chr-fact-val">' + esc(c.val) + '</div>' +
+          '</div></div>';
+      }).join("") +
+      '</div></div>';
+  }
+
+  function renderLiveUpdates(story) {
+    var list = Array.isArray(story.liveUpdates) ? story.liveUpdates : [];
+    if (!list.length) return "";
+    return '<div class="chr-live-box">' +
+      '<div class="chr-live-hd"><span class="chr-dot-live"></span>लाइव अपडेट्स (' + list.length + ')</div>' +
+      list.map(function (u) {
+        return '<div class="chr-live-item">' +
+          (u.time ? '<div class="chr-live-time">🕒 ' + esc(u.time) + '</div>' : "") +
+          (u.title ? '<div class="chr-live-title">' + esc(u.title) + '</div>' : "") +
+          (u.text ? '<div class="chr-live-text">' + esc(u.text) + '</div>' : "") +
+          '</div>';
+      }).join("") +
+      '</div>';
+  }
+
+  function renderSectionBlock(sec, isFirstPara, usedImgMap) {
+    if (!sec || !sec.type) return "";
+    var type = String(sec.type).toLowerCase();
+
+    if (type === "h" || type === "heading") {
+      if (!sec.text) return "";
+      return '<div class="chr-subhd">' +
+        (sec.tag ? '<div class="chr-subhd-tag">' + esc(sec.tag) + '</div>' : "") +
+        '<h3>' + esc(sec.text) + '</h3></div>';
+    }
+
+    if (type === "p" || type === "para" || type === "text") {
+      if (!sec.text) return "";
+      return '<p class="chr-para' + (isFirstPara ? " chr-lead-p" : "") + '">' + esc(sec.text) + '</p>';
+    }
+
+    if (type === "img" || type === "image" || type === "photo") {
+      var obj = normalizeImgItem(sec);
+      if (!obj) return "";
+      usedImgMap[obj.src] = true;
+      return renderFigure(obj);
+    }
+
+    if (type === "quote") {
+      if (!sec.text) return "";
+      return '<blockquote class="chr-quote">' +
+        '<div class="chr-quote-mark">“</div>' +
+        '<div class="chr-quote-txt">' + esc(sec.text) + '</div>' +
+        (sec.by ? '<div class="chr-quote-by">— ' + esc(sec.by) + '</div>' : "") +
+        '</blockquote>';
+    }
+
+    if (type === "callout") {
+      if (!sec.text && !sec.title) return "";
+      var tone = sec.tone === "red" || sec.tone === "warn" || sec.tone === "green" ? " tone-" + sec.tone : "";
+      return '<div class="chr-callout' + tone + '">' +
+        (sec.title ? '<div class="chr-callout-t">' + esc(sec.title) + '</div>' : "") +
+        (sec.text ? '<div class="chr-callout-b">' + esc(sec.text) + '</div>' : "") +
+        '</div>';
+    }
+
+    if (type === "bullets" || type === "list") {
+      var items = Array.isArray(sec.items) ? sec.items.filter(Boolean) : [];
+      if (!items.length) return "";
+      return '<div class="chr-bcard">' +
+        (sec.title ? '<div class="chr-box-hd" style="margin-bottom:4px">' + esc(sec.title) + '</div>' : "") +
+        '<ul>' + items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join("") + '</ul></div>';
+    }
+
+    if (type === "timeline") {
+      var tItems = Array.isArray(sec.items) ? sec.items : [];
+      if (!tItems.length) return "";
+      return '<div class="chr-tl">' +
+        '<div class="chr-box-hd">⏳ ' + esc(sec.title || "कब क्या हुआ") + ' <span>टाइमलाइन</span></div>' +
+        '<div class="chr-tl-list">' +
+        tItems.map(function (it) {
+          return '<div class="chr-tl-item">' +
+            (it.date || it.time ? '<div class="chr-tl-date">' + esc(it.date || it.time) + '</div>' : "") +
+            '<div class="chr-tl-text">' + esc(it.text || "") + '</div></div>';
+        }).join("") +
+        '</div></div>';
+    }
+
+    if (type === "compare") {
+      var lItems = Array.isArray(sec.leftItems) ? sec.leftItems.filter(Boolean) : [];
+      var rItems = Array.isArray(sec.rightItems) ? sec.rightItems.filter(Boolean) : [];
+      if (!lItems.length && !rItems.length) return "";
+      return '<div class="chr-cmp">' +
+        '<div class="chr-cmp-hd">⚖️ ' + esc(sec.title || "आमने-सामने") + '</div>' +
+        '<div class="chr-cmp-grid">' +
+        '<div class="chr-cmp-col"><div class="chr-cmp-ct">' + esc(sec.leftTitle || "पक्ष") + '</div><ul>' +
+        lItems.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' +
+        '<div class="chr-cmp-col"><div class="chr-cmp-ct">' + esc(sec.rightTitle || "दूसरा पहलू") + '</div><ul>' +
+        rItems.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' +
+        '</div></div>';
+    }
+
+    if (type === "table") {
+      var headers = Array.isArray(sec.headers) ? sec.headers : [];
+      var rows = Array.isArray(sec.rows) ? sec.rows : [];
+      if (!headers.length && !rows.length) return "";
+      return '<div class="chr-tbl-wrap">' +
+        (sec.title ? '<div class="chr-cmp-hd">📊 ' + esc(sec.title) + '</div>' : "") +
+        '<div class="chr-tbl-scroll"><table class="chr-tbl">' +
+        (headers.length ? '<thead><tr>' + headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join("") + '</tr></thead>' : "") +
+        '<tbody>' + rows.map(function (row) {
+          var cells = Array.isArray(row) ? row : [row];
+          return '<tr>' + cells.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>';
+        }).join("") + '</tbody></table></div></div>';
+    }
+
+    if (type === "bars" || type === "chart") {
+      var bItems = Array.isArray(sec.items) ? sec.items : [];
+      if (!bItems.length) return "";
+      var maxVal = Math.max.apply(null, bItems.map(function (x) { return Number(x.value) || 0; }).concat([1]));
+      return '<div class="chr-bars">' +
+        '<div class="chr-box-hd">📈 ' + esc(sec.title || "आँकड़ों की तस्वीर") + '</div>' +
+        bItems.map(function (it) {
+          var val = Number(it.value) || 0;
+          var pct = Math.max(4, Math.min(100, (val / maxVal) * 100));
+          return '<div class="chr-bar-row">' +
+            '<div class="chr-bar-meta"><span>' + esc(it.label || "") + '</span><span>' + esc(it.display || String(val)) + '</span></div>' +
+            '<div class="chr-bar-track"><div class="chr-bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+            '</div>';
+        }).join("") +
+        '</div>';
+    }
+
+    return "";
+  }
+
+  function renderStructuredOrLegacyBody(story, extraImgs) {
+    var html = "";
+    var usedImgMap = {};
+    var sections = Array.isArray(story.sections) ? story.sections : [];
+
+    if (sections.length) {
+      var firstParaDone = false;
+      for (var i = 0; i < sections.length; i++) {
+        var sec = sections[i];
+        var isP = sec && (sec.type === "p" || sec.type === "para" || sec.type === "text");
+        html += renderSectionBlock(sec, isP && !firstParaDone, usedImgMap);
+        if (isP) firstParaDone = true;
+      }
+      // Append any remaining multi-photos not explicitly placed in sections
+      var leftover = extraImgs.filter(function (im) { return !usedImgMap[im.src]; });
+      if (leftover.length) {
+        html += '<div class="chr-subhd"><div class="chr-subhd-tag">फ़ोटो गैलरी</div><h3>इस ख़बर से जुड़ी बड़ी तस्वीरें</h3></div>';
+        html += leftover.map(renderFigure).join("");
+      }
+    } else {
+      // Legacy array story.b upgraded into Bhaskar-style sub-headed blocks + interleaved extra photos
+      var paras = Array.isArray(story.b) ? story.b.filter(function (p) { return String(p || "").trim(); })
+        : (story.b ? [String(story.b)] : []);
+      var useAuto6 = paras.length >= 5;
+      var imgCursor = 0;
+
+      for (var j = 0; j < paras.length; j++) {
+        var rawP = String(paras[j]).trim();
+        var subObj = null;
+        var pText = rawP;
+
+        // Check if paragraph starts with explicit heading before colon e.g. "पृष्ठभूमि: ..."
+        var m = rawP.match(/^([^\n:：]{3,42})[:：]\s+([\s\S]+)$/);
+        if (m && m[1].split(/\s+/).length <= 7) {
+          subObj = { tag: useAuto6 && AUTO_SUBHEADS_6[j] ? AUTO_SUBHEADS_6[j].tag : "विस्तार", text: m[1].trim() };
+          pText = m[2].trim();
+        } else if (useAuto6 && AUTO_SUBHEADS_6[j]) {
+          subObj = AUTO_SUBHEADS_6[j];
+        } else if (j === 0 && paras.length >= 2) {
+          subObj = { tag: "विस्तार से", text: "पूरा मामला" };
+        }
+
+        if (subObj) {
+          html += '<div class="chr-subhd">' +
+            (subObj.tag ? '<div class="chr-subhd-tag">' + esc(subObj.tag) + '</div>' : "") +
+            '<h3>' + esc(subObj.text) + '</h3></div>';
+        }
+        html += '<p class="chr-para' + (j === 0 ? " chr-lead-p" : "") + '">' + esc(pText) + '</p>';
+
+        // Interleave extra photos cleanly after paragraphs 1, 3, 5...
+        if (imgCursor < extraImgs.length && (j === 0 || j === 2 || j === 4)) {
+          html += renderFigure(extraImgs[imgCursor++]);
+        }
+      }
+
+      while (imgCursor < extraImgs.length) {
+        html += renderFigure(extraImgs[imgCursor++]);
+      }
+    }
+
+    // Optional standalone top-level blocks from Step 2 schema (timeline/compare/table/quotes/bars)
+    var dummy = {};
+    if (story.timeline && !sections.some(function (s) { return s.type === "timeline"; })) {
+      html += renderSectionBlock({ type: "timeline", title: story.timeline.title || "कब क्या हुआ", items: story.timeline.items || story.timeline }, false, dummy);
+    }
+    if (story.compare && !sections.some(function (s) { return s.type === "compare"; })) {
+      html += renderSectionBlock(Object.assign({ type: "compare" }, story.compare), false, dummy);
+    }
+    if (story.table && !sections.some(function (s) { return s.type === "table"; })) {
+      html += renderSectionBlock(Object.assign({ type: "table" }, story.table), false, dummy);
+    }
+    if (Array.isArray(story.quotes) && !sections.some(function (s) { return s.type === "quote"; })) {
+      html += story.quotes.map(function (q) { return renderSectionBlock({ type: "quote", text: q.text, by: q.by }, false, dummy); }).join("");
+    }
+    if (story.bars && !sections.some(function (s) { return s.type === "bars"; })) {
+      html += renderSectionBlock({ type: "bars", title: story.bars.title, items: story.bars.items || story.bars }, false, dummy);
+    }
+
+    return html;
+  }
+
+  function renderSources(story) {
+    var sources = Array.isArray(story.sources) ? story.sources.filter(function (s) { return s && isSafeHttp(s.url || s.link); }) : [];
+    var primaryLink = isSafeHttp(story.link) ? story.link.trim() : "";
+    if (!sources.length && !primaryLink) return "";
+
+    var html = '<div class="chr-sources"><div class="chr-box-hd" style="margin-bottom:0">🔗 खबर के मूल स्रोत</div><div class="chr-src-list">';
+    if (sources.length) {
+      html += sources.map(function (s, i) {
+        return '<a class="chr-src-btn' + (i === 0 ? " chr-src-primary" : "") + '" href="' + esc(s.url || s.link) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(s.name || "स्रोत " + (i + 1)) + ' ↗</a>';
+      }).join("");
+    } else {
+      html += '<a class="chr-src-btn chr-src-primary" href="' + esc(primaryLink) + '" target="_blank" rel="noopener noreferrer">पूरी मूल रिपोर्ट पढ़ें ↗</a>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function renderRelated(story, rel) {
+    if (!Array.isArray(rel) || !rel.length) return "";
+    return '<div class="chr-rel">' +
+      '<div class="chr-box-hd">🔥 आगे यह भी पढ़ें <span>' + esc(story.topic || story.cat || "संबंधित") + '</span></div>' +
+      rel.map(function (r, i) {
+        var imgHtml = isSafeHttp(r.img) ? '<img src="' + esc(r.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"/>' : "";
+        return '<div class="chr-rel-card" data-rel-idx="' + i + '">' + imgHtml +
+          '<div style="min-width:0;flex:1">' +
+          '<div class="chr-rel-meta">' + esc([r.topic || r.cat || "खबर", r.rt || ""].filter(Boolean).join(" • ")) + '</div>' +
+          '<div class="chr-rel-t">' + esc(r.t) + '</div></div></div>';
+      }).join("") + '</div>';
+  }
+
+  function harvestLegacyActions(con) {
+    // Preserve any live interactive button bars (bookmark/save/react/comment) placed by app.js
+    var kept = [];
+    var rows = con.querySelectorAll("div");
+    for (var i = 0; i < rows.length; i++) {
+      var el = rows[i];
+      if (el.closest(".chr-article") || el.closest(".chr-topbar")) continue;
+      if (el.querySelector("h1,h2,h3,img,iframe")) continue;
+      var btns = el.querySelectorAll("button");
+      if (btns.length >= 1 && btns.length <= 8 && el.textContent.length <= 160) {
+        // Avoid grabbing nested containers twice
+        var parentMatched = false;
+        for (var k = 0; k < kept.length; k++) {
+          if (kept[k].contains(el)) { parentMatched = true; break; }
+          if (el.contains(kept[k])) { kept.splice(k, 1); k--; }
+        }
+        if (!parentMatched) {
+          var txt = el.textContent || "";
+          if (/सेव|save|बुकमार्क|bookmark|पसंद|लाइक|like|चर्चा|कमेंट|comment|👍|❤️|🔥|😮|😢|👏/i.test(txt)) {
+            kept.push(el);
+          }
+        }
+      }
+    }
+    return kept;
+  }
+
+  function shareStory(story) {
+    var appUrl = window.location.origin + window.location.pathname;
+    var text = "📰 " + (story.t || "Charchify न्यूज़") + "\n" +
+      (story.s ? story.s + "\n" : "") +
+      "Charchify पर विस्तार से पढ़ें: " + appUrl;
+
+    if (navigator.share) {
+      navigator.share({ title: story.t || "Charchify", text: text }).catch(function () {});
+      return;
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+  }
+
+  function copyStoryText(story) {
+    var text = (story.t || "") + "\n\n" + (story.s || "") + "\n\n" +
+      "Charchify — " + (window.location.origin + window.location.pathname);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("खबर का सारांश कॉपी हो गया!");
+      }).catch(function () {
+        showToast("कॉपी नहीं हो सका");
+      });
+    } else {
+      showToast("कॉपी सुविधा उपलब्ध नहीं है");
+    }
+  }
+
+  function closeReader() {
+    var cls = document.getElementById("rCls");
+    if (cls) cls.click();
+    var mod = document.getElementById("rMod");
+    if (mod) {
+      mod.classList.add("hid");
+      mod.classList.remove("ch-db-mode");
+    }
+    document.body.style.overflow = "";
+    lastRenderedSig = "";
+  }
+
+  function updateProgress() {
+    var mod = document.getElementById("rMod");
+    if (!mod || !mod.classList.contains("ch-db-mode")) return;
+    var pnl = mod.querySelector(".pnl");
+    var bar = mod.querySelector(".chr-prog-bar");
+    if (!pnl || !bar) return;
+    var maxScroll = pnl.scrollHeight - pnl.clientHeight;
+    var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (pnl.scrollTop / maxScroll) * 100)) : 100;
+    bar.style.width = pct.toFixed(1) + "%";
+  }
+
+  function renderStory(story, preservedNodes) {
+    var mod = document.getElementById("rMod");
+    var con = document.getElementById("rCon");
+    if (!mod || !con || !story) return;
+
+    injectStyles();
+    isRendering = true;
+    currentStory = story;
+    lastRenderedSig = normText(story.t) + "|" + (story.id || "");
+
+    mod.classList.add("ch-db-mode");
+    mod.style.setProperty("--ch-r-fs", String(currentFontScale));
+    mod.classList.remove("hid");
+    document.body.style.overflow = "hidden";
+
+    var extraImgs = getExtraImages(story);
+    var isLive = Array.isArray(story.liveUpdates) && story.liveUpdates.length > 0;
+    var tags = Array.isArray(story.tags) ? story.tags.slice(0, 4) : [];
+    var heroSrc = isSafeHttp(story.img) ? story.img.trim() : "";
+    var heroCap = String(story.imgCap || story.caption || "").trim();
+
+    var allStories = getStories();
+    var myKey = normText(story.t);
+    var related = allStories.filter(function (x) {
+      return x && x.t && normText(x.t) !== myKey && (x.cat === story.cat || x.topic === story.topic);
+    });
+    if (related.length < 3) {
+      allStories.forEach(function (x) {
+        if (related.length >= 4) return;
+        if (x && x.t && normText(x.t) !== myKey && related.indexOf(x) === -1) related.push(x);
+      });
+    }
+    related = related.slice(0, 4);
+
+    var html =
+      '<div class="chr-topbar">' +
+      '<button type="button" class="chr-tbtn chr-tbtn-back" data-chr="close">← वापस</button>' +
+      '<div class="chr-top-mid">' + esc(story.topic || story.cat || "Charchify रिपोर्ट") + '</div>' +
+      '<button type="button" class="chr-tbtn" data-chr="fm" title="फ़ॉन्ट छोटा">A-</button>' +
+      '<button type="button" class="chr-tbtn" data-chr="fp" title="फ़ॉन्ट बड़ा">A+</button>' +
+      '<button type="button" class="chr-tbtn" data-chr="share" title="शेयर करें">↗</button>' +
+      '<div class="chr-prog-wrap"><div class="chr-prog-bar"></div></div>' +
+      '</div>';
+
+    if (heroSrc) {
+      html += '<div class="chr-hero-media" data-zoom-src="' + esc(heroSrc) + '" data-zoom-cap="' + esc(heroCap || story.t) + '">' +
+        '<img src="' + esc(heroSrc) + '" alt="' + esc(story.t) + '" onerror="this.parentNode.style.display=\'none\'"/>' +
+        '<div class="chr-hero-cap"><span>' + esc(heroCap || story.loc || "") + '</span><span class="chr-zoom-hint">🔍 बड़ा देखें</span></div>' +
+        '</div>';
+    }
+
+    html += '<article class="chr-article">';
+    html += '<div class="chr-chips">' +
+      '<span class="chr-cat-pill">' + (isLive ? '<span class="chr-dot-live"></span>LIVE • ' : "") + esc(story.topic || story.cat || "ताज़ा ख़बर") + '</span>' +
+      tags.map(function (tg) { return '<span class="chr-tag-chip">' + esc(tg) + '</span>'; }).join("") +
+      '</div>';
+
+    html += '<h1 class="chr-title">' + esc(story.t) + '</h1>';
+    if (story.s) html += '<div class="chr-deck">' + esc(story.s) + '</div>';
+
+    html += '<div class="chr-byline">' +
+      '<span>✍️ <strong>' + esc(story.by || "Charchify एक्सप्लेनर डेस्क") + '</strong></span>' +
+      (story.loc ? '<span>📍 ' + esc(story.loc) + '</span>' : "") +
+      (story.tm ? '<span>🕒 ' + esc(story.tm) + '</span>' : "") +
+      (story.rt ? '<span class="chr-rt-badge">⏱ ' + esc(story.rt) + '</span>' : "") +
+      '</div>';
+
+    if (isSafeHttp(story.video) && /youtube\.com\/embed\//i.test(story.video)) {
+      html += '<div class="chr-video-box"><iframe src="' + esc(story.video) + '" allowfullscreen loading="lazy"></iframe></div>';
+    }
+
+    html += renderLiveUpdates(story);
+    html += renderFactSheet(story);
+    html += renderStructuredOrLegacyBody(story, extraImgs);
+    html += renderSources(story);
+
+    html += '<div class="chr-share-row">' +
+      '<button type="button" class="chr-share-btn chr-share-wa" data-chr="wa">💬 WhatsApp पर शेयर करें</button>' +
+      '<button type="button" class="chr-share-btn" data-chr="copy">📋 सारांश कॉपी</button>' +
+      '</div>';
+
+    html += '<div id="chrLegacySlot"></div>';
+    html += renderRelated(story, related);
+    html += '</article>';
+
+    con.innerHTML = html;
+
+    if (Array.isArray(preservedNodes) && preservedNodes.length) {
+      var slot = con.querySelector("#chrLegacySlot");
+      if (slot) {
+        var box = document.createElement("div");
+        box.className = "chr-legacy-acts";
+        preservedNodes.forEach(function (n) { box.appendChild(n); });
+        slot.appendChild(box);
+      }
+    }
+
+    // Bind controls inside reader
+    con.querySelectorAll("[data-chr]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var act = btn.getAttribute("data-chr");
+        if (act === "close") closeReader();
+        else if (act === "fm") { saveFontScale(currentFontScale - 0.1); showToast("फ़ॉन्ट आकार: " + Math.round(currentFontScale * 100) + "%"); }
+        else if (act === "fp") { saveFontScale(currentFontScale + 0.1); showToast("फ़ॉन्ट आकार: " + Math.round(currentFontScale * 100) + "%"); }
+        else if (act === "share" || act === "wa") shareStory(story);
+        else if (act === "copy") copyStoryText(story);
+      });
+    });
+
+    // Lightbox zoom handlers
+    con.querySelectorAll("[data-zoom-src]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        openLightbox(el.getAttribute("data-zoom-src"), el.getAttribute("data-zoom-cap"));
+      });
+    });
+
+    // Related cards
+    con.querySelectorAll(".chr-rel-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        var idx = Number(card.getAttribute("data-rel-idx"));
+        if (related[idx]) renderStory(related[idx], []);
+      });
+    });
+
+    var pnl = mod.querySelector(".pnl");
+    if (pnl) {
+      pnl.scrollTop = 0;
+      if (!pnl.__chrScrollBound) {
+        pnl.__chrScrollBound = true;
+        pnl.addEventListener("scroll", updateProgress, { passive: true });
+      }
+    }
+    setTimeout(updateProgress, 60);
+    setTimeout(function () { isRendering = false; }, 120);
+  }
+
+  function findMatchingStoryFromCon(con) {
+    if (!con) return null;
+    var stories = getStories();
+    if (!stories.length) return null;
+
+    var head = con.querySelector("h1, h2, h3, .title, .ct, .hd");
+    var headTxt = head ? head.textContent.trim() : "";
+    if (!headTxt || headTxt.length < 8) return null;
+
+    var key = normText(headTxt);
+    if (key.length < 8) return null;
+
+    // 1. Exact normalized match
+    for (var i = 0; i < stories.length; i++) {
+      var sk = normText(stories[i].t);
+      if (sk && sk === key) return stories[i];
+    }
+    // 2. Strong prefix/containment match
+    var probe = key.slice(0, 26);
+    if (probe.length >= 14) {
+      for (var j = 0; j < stories.length; j++) {
+        var sk2 = normText(stories[j].t);
+        if (sk2 && (sk2.indexOf(probe) !== -1 || probe.indexOf(sk2.slice(0, 26)) !== -1)) {
+          return stories[j];
+        }
+      }
+    }
+    return null;
+  }
+
+  function tryUpgradeModal() {
+    if (isRendering) return;
+    var mod = document.getElementById("rMod");
+    var con = document.getElementById("rCon");
+    if (!mod || !con) return;
+
+    if (mod.classList.contains("hid")) {
+      mod.classList.remove("ch-db-mode");
+      document.body.style.overflow = "";
+      lastRenderedSig = "";
+      return;
+    }
+
+    // Already rendered by us
+    if (con.querySelector(".chr-topbar")) return;
+
+    var matched = findMatchingStoryFromCon(con);
+    if (!matched) {
+      // Non-news modal (About / Contact / Community post / Form): leave untouched
+      mod.classList.remove("ch-db-mode");
+      document.body.style.overflow = "";
+      return;
+    }
+
+    var preserved = harvestLegacyActions(con);
+    renderStory(matched, preserved);
+  }
+
+  function init() {
+    injectStyles();
+    var mod = document.getElementById("rMod");
+    var con = document.getElementById("rCon");
+    if (!mod || !con) return;
+
+    var obs = new MutationObserver(function () {
+      if (isRendering) return;
+      clearTimeout(window.__chDbObsT);
+      window.__chDbObsT = setTimeout(tryUpgradeModal, 25);
+    });
+    obs.observe(mod, { attributes: true, attributeFilter: ["class"] });
+    obs.observe(con, { childList: true, subtree: false });
+
+    // Close on backdrop tap (desktop modal mode)
+    mod.addEventListener("click", function (e) {
+      if (e.target === mod && mod.classList.contains("ch-db-mode")) {
+        closeReader();
+      }
+    });
+
+    // Escape key closes photo lightbox first, then reader
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var lb = document.getElementById(LIGHTBOX_ID);
+      if (lb && lb.classList.contains("open")) { lb.classList.remove("open"); return; }
+      if (mod.classList.contains("ch-db-mode") && !mod.classList.contains("hid")) closeReader();
+    });
+
+    // Public hook for hero slider / future Step 2 scripts
+    window.CharchifyReader = {
+      open: function (story) { renderStory(story, []); },
+      close: closeReader,
+      version: "1.0"
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
