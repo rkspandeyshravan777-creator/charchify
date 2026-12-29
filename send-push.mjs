@@ -1,3 +1,7 @@
+/* Charchify Rich Push Sender v2.0
+ * Upgraded: Catchy Bhaskar/TOI-Style Headline + Summary + BigPicture Image + Read/Share Actions
+ * Uses data-only FCM payload so firebase-messaging-sw.js renders ONE rich notification with zero duplicates.
+ */
 import fs from 'fs';
 import admin from 'firebase-admin';
 
@@ -11,6 +15,120 @@ admin.initializeApp({
 
 const db = admin.firestore();
 const BASE_URL = 'https://rkspandeyshravan777-creator.github.io/charchify/';
+const FORCE_PUSH = String(process.env.FORCE_PUSH || '').toLowerCase() === 'true';
+
+const CAT_BADGES = {
+  WORLD: { emoji: '🌍', label: 'दुनिया' },
+  INDIA: { emoji: '🇮🇳', label: 'देश' },
+  SPORTS: { emoji: '🏏', label: 'खेल' },
+  TECH: { emoji: '📱', label: 'टेक' },
+  BIZ: { emoji: '💰', label: 'बिज़नेस' },
+  BUSINESS: { emoji: '💰', label: 'बिज़नेस' },
+  ENT: { emoji: '🎬', label: 'मनोरंजन' },
+  ENTERTAINMENT: { emoji: '🎬', label: 'मनोरंजन' },
+  UP: { emoji: '📍', label: 'यूपी' },
+  STATE: { emoji: '📍', label: 'राज्य' },
+  HEALTH: { emoji: '🩺', label: 'सेहत' },
+  AUTO: { emoji: '🚗', label: 'ऑटो' }
+};
+
+function cleanText(s) {
+  return String(s || '')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/[*_`~<>]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncateText(s, maxLen) {
+  const txt = cleanText(s);
+  if (txt.length <= maxLen) return txt;
+  const sliced = txt.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const out = lastSpace > maxLen * 0.65 ? sliced.slice(0, lastSpace) : sliced;
+  return out.replace(/[.,;:\-–—।]+$/, '').trim() + '…';
+}
+
+function isHttpsUrl(u) {
+  return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/i.test(u.trim());
+}
+
+function resolveIconUrl() {
+  if (fs.existsSync('icon-192.png')) return `${BASE_URL}icon-192.png`;
+  if (fs.existsSync('icon-192.png.png')) return `${BASE_URL}icon-192.png.png`;
+  if (fs.existsSync('icon-512.png')) return `${BASE_URL}icon-512.png`;
+  return `${BASE_URL}icon-192.png`;
+}
+
+function resolveStoryImage(story) {
+  if (isHttpsUrl(story.img)) return story.img.trim();
+  if (Array.isArray(story.images)) {
+    for (const item of story.images) {
+      const candidate = typeof item === 'string' ? item : (item?.src || item?.url || item?.img || '');
+      if (isHttpsUrl(candidate)) return candidate.trim();
+    }
+  }
+  return '';
+}
+
+function extractBodySnippet(story) {
+  if (story.pushBody && cleanText(story.pushBody).length >= 15) {
+    return cleanText(story.pushBody);
+  }
+  const titleClean = cleanText(story.t);
+  const summaryClean = cleanText(story.s);
+  if (summaryClean && summaryClean !== titleClean && summaryClean.length >= 18) {
+    return summaryClean;
+  }
+  if (Array.isArray(story.factSheet) && story.factSheet.length) {
+    const first = story.factSheet[0];
+    const line = typeof first === 'string'
+      ? first
+      : [first?.label || first?.k || '', first?.value || first?.v || first?.text || ''].filter(Boolean).join(': ');
+    if (cleanText(line).length >= 15) return cleanText(line);
+  }
+  if (Array.isArray(story.pts) && story.pts.length) {
+    const p = cleanText(story.pts[0]);
+    if (p.length >= 15) return p;
+  }
+  if (Array.isArray(story.b) && story.b.length) {
+    const b0 = cleanText(story.b[0]);
+    if (b0.length >= 15) return b0;
+  }
+  return 'पूरी मेगा-रिपोर्ट, फ़ोटो और विश्लेषण पढ़ने के लिए अभी टैप करें।';
+}
+
+function buildRichPayload(latest) {
+  const catKey = String(latest.cat || '').toUpperCase().trim();
+  const badge = CAT_BADGES[catKey] || { emoji: '🔥', label: cleanText(latest.topic) || 'बड़ी ख़बर' };
+  const topicLabel = cleanText(latest.topic) || badge.label;
+  const shortTag = truncateText(topicLabel, 16);
+
+  const headline = cleanText(latest.t);
+  const pushTitle = latest.pushTitle
+    ? truncateText(latest.pushTitle, 90)
+    : `${badge.emoji} ${shortTag}: ${truncateText(headline, 76)}`;
+
+  const hasAudio = Boolean(latest.audio && (latest.audio.male || latest.audio.female));
+  const rawSummary = extractBodySnippet(latest);
+  const bodyCore = truncateText(rawSummary, hasAudio ? 145 : 175);
+  const pushBody = hasAudio ? `${bodyCore}\n🎧 AI ऑडियो बुलेटिन भी सुनें` : bodyCore;
+
+  const storyUrl = `${BASE_URL}?story=${encodeURIComponent(String(latest.id))}`;
+  const imageUrl = resolveStoryImage(latest);
+  const iconUrl = resolveIconUrl();
+
+  return {
+    storyId: String(latest.id),
+    title: String(pushTitle),
+    body: String(pushBody),
+    image: String(imageUrl),
+    icon: String(iconUrl),
+    badge: String(iconUrl),
+    url: String(storyUrl),
+    tag: `charchify-${String(latest.id)}`
+  };
+}
 
 function readLatestStory() {
   if (!fs.existsSync('news.js')) return null;
@@ -31,7 +149,7 @@ async function run() {
 
   const stateRef = db.collection('app_meta').doc('push_state');
   const stateSnap = await stateRef.get();
-  if (stateSnap.exists && stateSnap.data()?.lastId === latest.id) {
+  if (!FORCE_PUSH && stateSnap.exists && stateSnap.data()?.lastId === latest.id) {
     console.log('Already pushed this story:', latest.id);
     return;
   }
@@ -44,6 +162,13 @@ async function run() {
     return;
   }
 
+  const dataPayload = buildRichPayload(latest);
+  const payloadBytes = Buffer.byteLength(JSON.stringify(dataPayload), 'utf8');
+  console.log(`Prepared rich push (${payloadBytes} bytes): ${dataPayload.title}`);
+  if (dataPayload.image) {
+    console.log(`BigPicture image attached: ${dataPayload.image}`);
+  }
+
   let sent = 0;
   let removed = 0;
 
@@ -53,16 +178,14 @@ async function run() {
 
     const res = await admin.messaging().sendEachForMulticast({
       tokens,
-      notification: {
-        title: `Charchify ब्रेकिंग (${latest.cat === 'WORLD' ? 'दुनिया' : 'देश'})`,
-        body: latest.t
+      data: dataPayload,
+      android: {
+        priority: 'high'
       },
       webpush: {
-        notification: {
-          icon: `${BASE_URL}icon-192.png.png`
-        },
-        fcmOptions: {
-          link: `${BASE_URL}?story=${encodeURIComponent(latest.id)}`
+        headers: {
+          Urgency: 'high',
+          TTL: '86400'
         }
       }
     });
@@ -85,8 +208,12 @@ async function run() {
     if (hasDeletes) await batch.commit();
   }
 
-  await stateRef.set({ lastId: latest.id, updatedAt: admin.firestore.FieldValue.serverTimestamp() });
-  console.log(`Push complete: sent=${sent}, removed=${removed}, story=${latest.id}`);
+  await stateRef.set({
+    lastId: latest.id,
+    lastTitle: dataPayload.title,
+    updatedAt: admin.firestore.FieldValue.serverTimestamp()
+  });
+  console.log(`Rich push complete: sent=${sent}, removed=${removed}, story=${latest.id}`);
 }
 
 run();
