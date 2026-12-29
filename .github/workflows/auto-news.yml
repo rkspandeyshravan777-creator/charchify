@@ -28,7 +28,8 @@ jobs:
       - name: Generate AI News Audio
         run: |
           pip install -q edge-tts
-          python3 generate-audio.py
+          python3 generate-audio-v2.py
+          
           
       - name: Save Updated news.js
         run: |
