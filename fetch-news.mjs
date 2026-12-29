@@ -6,7 +6,6 @@ if (!API_KEY) throw new Error('GEMINI_API_KEY missing');
 const GEMINI_MODELS = [
   'gemini-3.5-flash-lite',
   'gemini-3.8-flash'
-  
 ];
 
 const FEEDS = [
@@ -32,8 +31,8 @@ const FEEDS = [
 
 const MAX_TOTAL_STORIES = 120;
 const MAX_ITEMS_PER_FEED = 6;
-const MAX_NEW_PER_RUN = 20;
-const BATCH_SIZE = 5;
+const MAX_NEW_PER_RUN = 18;
+const BATCH_SIZE = 3;
 const VALID_CATS = new Set(['LOCAL', 'NATIONAL', 'POLITICS', 'WORLD']);
 
 const NEWS_SCHEMA = {
@@ -101,6 +100,7 @@ function extractTag(block, tag) {
   const m = block.match(re);
   return m ? decodeHtml(m[1]) : '';
 }
+
 function isBadImg(u = '') {
   return !/^https?:\/\//i.test(u) || /googleusercontent\.com\/|google\.com\/favicon|gstatic\.com\/|scorecardresearch|pixel|1x1|default-logo/i.test(u);
 }
@@ -204,7 +204,7 @@ async function getRawNews(existingKeys) {
 
         const link = extractTag(block, 'link');
         const pubDate = extractTag(block, 'pubDate');
-        const desc = stripHtml(extractTag(block, 'description')).slice(0, 320);
+        const desc = stripHtml(extractTag(block, 'description')).slice(0, 400);
         let img = extractImageFromItem(block);
         if (!img && link && ogCount < 25) {
           ogCount++;
@@ -229,7 +229,6 @@ async function getRawNews(existingKeys) {
     }
   }
 
-  // असली फ़ोटो वाली ताज़ा ख़बरों को प्राथमिकता दें
   items.sort((a, b) => {
     const scoreA = a.pubMs + (a.img ? 12 * 3600 * 1000 : 0);
     const scoreB = b.pubMs + (b.img ? 12 * 3600 * 1000 : 0);
@@ -238,6 +237,7 @@ async function getRawNews(existingKeys) {
 
   return items.slice(0, MAX_NEW_PER_RUN);
 }
+
 async function callGemini(prompt, useSchema = true) {
   let lastErr = 'Unknown Gemini error';
 
@@ -245,7 +245,7 @@ async function callGemini(prompt, useSchema = true) {
     const tryModes = useSchema ? [true, false] : [false];
     for (const withSchema of tryModes) {
       const generationConfig = {
-        temperature: 0.25,
+        temperature: 0.3,
         maxOutputTokens: 8192,
         responseMimeType: 'application/json'
       };
@@ -257,7 +257,7 @@ async function callGemini(prompt, useSchema = true) {
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            signal: AbortSignal.timeout(45000),
+            signal: AbortSignal.timeout(60000),
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
               generationConfig
@@ -284,7 +284,9 @@ async function callGemini(prompt, useSchema = true) {
 }
 
 async function generateBatch(batch) {
-  const prompt = `आप Charchify हिंदी न्यूज़ ऐप के वरिष्ठ संपादक हैं। नीचे दी गई ताज़ा ख़बरों के लिए शुद्ध JSON Array बनाएँ (हर ख़बर के लिए ठीक 1 ऑब्जेक्ट)।
+  const prompt = `आप Charchify हिंदी न्यूज़ ऐप के चीफ़ एडिटर और एक्सप्लेनर राइटर हैं। नीचे दी गई ताज़ा ख़बरों के लिए शुद्ध JSON Array बनाएँ (हर ख़बर के लिए ठीक 1 ऑब्जेक्ट)।
+आपकी लेखन शैली 'दैनिक भास्कर एक्सप्लेनर' जैसी होनी चाहिए—गहरी, तथ्यपरक, विश्लेषणात्मक और पूरी थ्योरी समझाने वाली।
+
 महत्वपूर्ण नियम:
 1. "idx": नीचे दी गई संख्या (0 से ${batch.length - 1}) ठीक वैसी ही रखें।
 2. "cat": सटीक कैटेगरी चुनें:
@@ -293,14 +295,21 @@ async function generateBatch(batch) {
    - उत्तर प्रदेश, बलरामपुर, लखनऊ या किसी भारतीय ज़िले/शहर की स्थानीय ख़बर → "LOCAL"
    - बाक़ी भारतीय राष्ट्रीय, व्यापार, खेल, टेक, मनोरंजन, स्वास्थ्य ख़बरें → "NATIONAL"
 3. "topic": इनमें से एक हिंदी विषय चुनें — "देश", "दुनिया", "राजनीति", "उत्तर प्रदेश", "व्यापार", "खेल", "टेक", "मनोरंजन", "स्वास्थ्य", "विज्ञान", "कृषि"।
-4. "tags": 2-3 छोटे हिंदी हैशटैग (डबल कोट्स में), जैसे ["#ब्रेकिंग", "#उत्तरप्रदेश"]।
-5. "t": साफ़, सटीक और आकर्षक हिंदी हेडलाइन।
-6. "s": 2 पंक्तियों का दमदार सारांश।
-7. "pts": 4 स्पष्ट और जानकारीपूर्ण मुख्य बिंदु (Highlights)।
-8. "b": 4 से 5 विस्तृत पैराग्राफ़ (कुल लगभग 250 से 350 शब्द) में पूरी रिपोर्ट लिखें — (1) क्या घटना हुई, (2) प्रमुख विवरण और तथ्य, (3) इसकी पृष्ठभूमि/संदर्भ, (4) आम लोगों या क्षेत्र पर इसका क्या असर पड़ेगा। भाषा आसान, सटीक और निष्पक्ष हिंदी हो।
-9. "by": "Charchify डेस्क" (भारत) या "इंटरनेशनल डेस्क" (दुनिया)।
-10. "loc": सटीक शहर और राज्य का नाम लिखें जैसे "बलरामपुर, उत्तर प्रदेश", "लखनऊ, उत्तर प्रदेश", "मुंबई, महाराष्ट्र", "जयपुर, राजस्थान", "नई दिल्ली" — या विदेशी ख़बर में देश/शहर का नाम।
-11. "rt": "3 मिनट पढ़ें" या "4 मिनट पढ़ें"।
+4. "tags": 3 छोटे हिंदी हैशटैग (डबल कोट्स में), जैसे ["#एक्सप्लेनर", "#ब्रेकिंग", "#भारत"]।
+5. "t": साफ़, दमदार और पाठक को खींचने वाली हिंदी हेडलाइन।
+6. "s": 2–3 पंक्तियों का सटीक सारांश जिसमें मुख्य बात तुरंत समझ आ जाए।
+7. "pts": 5 से 6 ठोस, फैक्ट-आधारित मुख्य बिंदु (Highlights / Fact Sheet)—हर बिंदु में कोई न कोई खास तथ्य, तारीख़, आँकड़ा या बड़ा पहलू हो।
+8. "b": 6 से 7 विस्तृत पैराग्राफ़ (कुल 450 से 600 शब्द) में पूरी एक्सप्लेनर रिपोर्ट लिखें। हर पैराग्राफ़ को स्पष्ट विषय-वस्तु से शुरू करें:
+   - पैराग्राफ़ 1 (पूरा मामला क्या है): ताज़ा घटनाक्रम का पूरा और स्पष्ट विवरण।
+   - पैराग्राफ़ 2 (अहम फैक्ट्स और विवरण): इस मामले से जुड़े ज़रूरी तथ्य, बयान, आँकड़े या तकनीकी पहलू।
+   - पैराग्राफ़ 3 (पूरी थ्योरी और बैकग्राउंड): यह विवाद या घटना अचानक क्यों हुई? इसका इतिहास और जड़ क्या है?
+   - पैराग्राफ़ 4 (गहरा विश्लेषण / Analysis): विशेषज्ञों की नज़र में इसके राजनीतिक, आर्थिक या सामाजिक मायने क्या हैं?
+   - पैराग्राफ़ 5 (आम लोगों और देश/प्रदेश पर असर): इस फैसले या घटना का आम आदमी, बाज़ार या व्यवस्था पर सीधा क्या प्रभाव पड़ेगा?
+   - पैराग्राफ़ 6 (आगे क्या होगा): आने वाले दिनों में इस मामले में क्या बड़े मोड़ या कदम देखने को मिल सकते हैं?
+   भाषा बिल्कुल सरल, प्रवाहपूर्ण, निष्पक्ष और पाठक को बांधे रखने वाली हिंदी हो।
+9. "by": "Charchify एक्सप्लेनर डेस्क" (भारत) या "इंटरनेशनल एनालिसिस डेस्क" (दुनिया)।
+10. "loc": सटीक शहर और राज्य का नाम लिखें जैसे "बलरामपुर, उत्तर प्रदेश", "लखनऊ, उत्तर प्रदेश", "नई दिल्ली" — या विदेशी ख़बर में देश/शहर का नाम।
+11. "rt": "4 मिनट पढ़ें" या "5 मिनट पढ़ें"।
 12. "e": ख़बर के अनुसार 1 उपयुक्त इमोजी।
 
 ख़बरें:
@@ -345,10 +354,10 @@ async function run() {
             s: aiItem.s || src.desc || '',
             pts: Array.isArray(aiItem.pts) ? aiItem.pts : [],
             b: Array.isArray(aiItem.b) ? aiItem.b : [],
-            by: aiItem.by || (finalCat === 'WORLD' ? 'इंटरनेशनल डेस्क' : 'Charchify डेस्क'),
+            by: aiItem.by || (finalCat === 'WORLD' ? 'इंटरनेशनल एनालिसिस डेस्क' : 'Charchify एक्सप्लेनर डेस्क'),
             loc: aiItem.loc || 'भारत',
             tm: src.tm || 'अभी',
-            rt: aiItem.rt || '3 मिनट पढ़ें',
+            rt: aiItem.rt || '4 मिनट पढ़ें',
             e: aiItem.e || '📰',
             img: src.img || '',
             video: src.video || '',
