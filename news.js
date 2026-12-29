@@ -223,8 +223,9 @@ window.CHARCHIFY_NEWS = [
       "प्रयागराजमेंटीजीटीपीजीटीअभ्यर्थियोंपरलाठीचार्जकाआरोप"
     ],
     "audio": {
-      "male": "./audio/m_1798558904486_0_male.mp3",
-      "female": "./audio/m_1798558904486_0_female.mp3"
+      "male": "./audio/m_1798558904486_0_male.mp3?v=v2",
+      "female": "./audio/m_1798558904486_0_female.mp3?v=v2",
+      "v": "v2"
     }
   },
   {
@@ -437,8 +438,9 @@ window.CHARCHIFY_NEWS = [
       "क्यूबापरअमेरिकीहमलालेकिनमेक्सिकोकोलेकरक्योंबढ़रहीहैचिंता"
     ],
     "audio": {
-      "male": "./audio/m_1798558904486_2_male.mp3",
-      "female": "./audio/m_1798558904486_2_female.mp3"
+      "male": "./audio/m_1798558904486_2_male.mp3?v=v2",
+      "female": "./audio/m_1798558904486_2_female.mp3?v=v2",
+      "v": "v2"
     }
   },
   {
@@ -591,8 +593,9 @@ window.CHARCHIFY_NEWS = [
       "mumbaivsharyanavijayhazaretrophyअंतिमओवरमेंपलटामैच7रननहींबनापाया"
     ],
     "audio": {
-      "male": "./audio/m_1798558904486_3_male.mp3",
-      "female": "./audio/m_1798558904486_3_female.mp3"
+      "male": "./audio/m_1798558904486_3_male.mp3?v=v2",
+      "female": "./audio/m_1798558904486_3_female.mp3?v=v2",
+      "v": "v2"
     }
   },
   {
@@ -1102,8 +1105,9 @@ window.CHARCHIFY_NEWS = [
       "2014hondacityfinanceavailableकारमुंबईमें385लाखमेंcardekho"
     ],
     "audio": {
-      "male": "./audio/m_1798549697878_0_male.mp3",
-      "female": "./audio/m_1798549697878_0_female.mp3"
+      "male": "./audio/m_1798549697878_0_male.mp3?v=v2",
+      "female": "./audio/m_1798549697878_0_female.mp3?v=v2",
+      "v": "v2"
     }
   },
   {
