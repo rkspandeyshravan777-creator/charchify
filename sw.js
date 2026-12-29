@@ -1,4 +1,4 @@
-const CACHE_NAME = "charchify-modern-v4";
+const CACHE_NAME = "charchify-modern-v5";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -17,8 +17,12 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  const isNews = url.pathname.endsWith("news.js") || url.pathname.endsWith("index.html");
+
   e.respondWith(
-    fetch(req)
+    fetch(req, isNews ? { cache: "no-store" } : {})
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
