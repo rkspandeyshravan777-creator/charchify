@@ -771,4 +771,26 @@ if (existing) {
     });
   };
   setTimeout(addHomeCatsPatch, 400);
+  const fixUiAndAuthPatch = () => {
+    const st = document.createElement('style');
+    st.textContent = `.chf-acts,.chf-ab,.chf-rxbar,.chf-rxb{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important}.chf-rxb{font-size:1.55rem!important;padding:4px 6px!important}`;
+    document.head.appendChild(st);
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.chf-lk, .chf-rxbar')) {
+        document.querySelectorAll('.chf-rxbar.open').forEach((el) => el.classList.remove('open'));
+      }
+    });
+    const origRx = S.setReaction;
+    S.setReaction = async (x, key) => {
+      if (!S.user) { S.toast('कृपया पहले लॉगिन करें'); return S.openProfile && S.openProfile('__login__'); }
+      return origRx(x, key);
+    };
+    const origCmt = S.openComments;
+    S.openComments = (pid, isRef) => {
+      if (!S.user) { S.toast('कमेंट करने के लिए लॉगिन करें'); return S.openProfile && S.openProfile('__login__'); }
+      return origCmt(pid, isRef);
+    };
+  };
+  setTimeout(fixUiAndAuthPatch, 500);
+  
 })();
