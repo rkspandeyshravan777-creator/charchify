@@ -734,7 +734,8 @@ if (existing) {
       }
     } catch (e) {}
   }
-  document.readyState === 'complete' ? setTimeout(init, 150) : window.addEventListener('load', (
+  document.readyState === 'complete' ? setTimeout(init, 150) : window.addEventListener('load', () => setTimeout(init, 150));
+  
   const addHomeCatsPatch = () => {
     if (document.getElementById('chf-home-cats')) return;
     const feed = document.querySelector('#feed, #newsList, .feed, main');
