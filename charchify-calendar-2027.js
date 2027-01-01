@@ -364,10 +364,11 @@
   function renderCleanEventHeader(e, cm, monShort) {
     var grad = BANNER_PALETTES[e.cat] || BANNER_PALETTES.festivals;
     var key = encodeURIComponent(e.art || e.cat || "default");
-    var posterJpg = "./cal-imgs/" + key + ".jpg";
-    var fallbackJs = "var exts=['.png','.jpeg','.webp'];var i=Number(this.dataset.ei||0);if(i<exts.length){this.dataset.ei=i+1;this.src='./cal-imgs/" + key + "'+exts[i];}else{this.remove();}";
+    var posterPng = "./cal-imgs/" + key + ".png";
+    var fallbackJs = "var exts=['.jpg','.jpeg','.webp'];var i=Number(this.dataset.ei||0);if(i<exts.length){this.dataset.ei=i+1;this.src='./cal-imgs/" + key + "'+exts[i];}else{this.remove();}";
     return '<div class="chcal-card-media" style="background:' + grad + '">' +
-      '<img class="chcal-poster-img" src="' + esc(posterJpg) + '" alt="' + esc(e.title) + '" loading="lazy" onload="this.parentNode.classList.add(\'has-photo\')" onerror="' + fallbackJs + '"/>' +
+      '<img class="chcal-poster-img" src="' + esc(posterPng) + '" alt="' + esc(e.title) + '" onload="this.parentNode.classList.add(\'has-photo\')" onerror="' + fallbackJs + '"/>' +
+      
       '<div class="chcal-ed-wm">' + esc(e.icon || "📅") + '</div>' +
       '<div class="chcal-ed-row">' +
         '<div class="chcal-ed-date"><b>' + esc(e.d) + '</b><span>' + esc(monShort) + '</span></div>' +
