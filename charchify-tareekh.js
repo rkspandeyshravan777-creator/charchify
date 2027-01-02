@@ -1,7 +1,6 @@
-/* Charchify — चर्चा-ए-तारीख़ (Charcha-e-Tareekh) v1.0
- * Magazine-Style Historical Storytelling + Dainik Bhaskar-Style HTML Infographics + Sticky Audio Player
- * Auto-mounts on Home Strip & Menu Drawer | Theme-Aware (Light / Sepia / Dark)
- * Optional Media Folders: ./tareekh-imgs/<id>.png (16:9 covers) & ./tareekh-audio/<id>.mp3
+/* Charchify — चर्चा-ए-तारीख़ (Charcha-e-Tareekh) v1.1
+ * Long-Form Historical Storytelling + HTML Infographics + Instant Chunked Hindi TTS Audio
+ * Auto-mounts next to visible 2027 Calendar pill & Menu Drawer | Light/Sepia/Dark Theme-Aware
  */
 (function () {
   "use strict";
@@ -15,17 +14,20 @@
   var activeEpId = null;
   var currentAudio = null;
   var isSpeaking = false;
+  var speechQueue = [];
+  var speechIdx = 0;
 
   var EPISODES = [
     {
       id: "gold-1991",
       epNo: "एपिसोड 01",
       tag: "आर्थिक इतिहास • 1991",
-      readTime: "6 मिनट पढ़ें / सुनें",
+      readTime: "10–12 मिनट पढ़ें / सुनें",
       title: "जब भारत को अपना 47 टन सोना विदेश में गिरवी रखना पड़ा",
-      subtitle: "जुलाई 1991 की वो रात जब मुंबई एयरपोर्ट पर RBI के ट्रक का टायर फटा और देश के सबसे बड़े आर्थिक संकट का राज़ खुल गया।",
+      subtitle: "जुलाई 1991 की वो तड़के सुबह जब मुंबई की सड़क पर RBI की वैन का टायर फटा और देश के सबसे बड़े आर्थिक संकट का सीक्रेट ऑपरेशन दुनिया के सामने आ गया।",
       grad: "linear-gradient(135deg,#1c1917 0%,#78350f 55%,#b45309 100%)",
       icon: "🪙",
+      hasAudio: false,
       stats: [
         { val: "47 टन", lbl: "बैंक ऑफ़ इंग्लैंड में गिरवी सोना" },
         { val: "15 दिन", lbl: "सिर्फ़ इतने दिन का विदेशी मुद्रा भंडार बचा था" },
@@ -34,31 +36,46 @@
       blocks: [
         {
           type: "p",
-          heading: "वो रात जब RBI के ट्रक का टायर फटा",
-          text: "जुलाई 1991 की एक तड़के सुबह मुंबई की सुनसान सड़कों पर एक भारी ट्रक एयरपोर्ट की तरफ़ जा रहा था। उसके साथ सादे कपड़ों में हथियारबंद सुरक्षाकर्मी थे। अचानक रास्ते में ट्रक का टायर फट गया। वहाँ से गुज़र रहे एक पत्रकार की नज़र ट्रक के बक्सों पर पड़ी—और अगले ही दिन पूरे देश में हड़कंप मच गया। उन बक्सों में भारत के रिज़र्व बैंक (RBI) का 47 टन शुद्ध सोना था, जिसे लंदन के 'बैंक ऑफ़ इंग्लैंड' में गिरवी रखने के लिए भेजा जा रहा था।"
+          heading: "अध्याय 1: मुंबई की सुनसान सड़क और फटा हुआ टायर",
+          text: "जुलाई 1991 की एक तड़के सुबह। मुंबई अभी ठीक से जागी भी नहीं थी। शहर के बीचों-बीच भारतीय रिज़र्व बैंक (RBI) की मुख्य इमारत से एक भारी-भरकम वैन चुपचाप निकली। उसके आगे-पीछे सादे कपड़ों में हथियारबंद सुरक्षाकर्मी थे। वैन का रुख़ सहार इंटरनेशनल एयरपोर्ट की तरफ़ था, जहाँ एक चार्टर्ड विमान इंजन चालू किए इंतज़ार कर रहा था। यह पूरा ऑपरेशन इतना गोपनीय था कि कैबिनेट के ज़्यादातर मंत्रियों को भी इसकी भनक नहीं थी। लेकिन किस्मत को कुछ और ही मंज़ूर था—एयरपोर्ट से कुछ ही किलोमीटर पहले वैन का एक टायर ज़ोरदार आवाज़ के साथ फट गया। सुरक्षाकर्मियों ने तुरंत वैन को चारों तरफ़ से घेर लिया। तभी वहाँ से गुज़र रहे एक पत्रकार की नज़र वैन के अंदर रखे भारी लकड़ी के बक्सों और RBI की मुहर पर पड़ गई। अगले दिन अख़बारों की सुर्ख़ियों ने पूरे देश को हिला दिया—भारत अपना सरकारी सोना विदेश भेज रहा है!"
+        },
+        {
+          type: "p",
+          heading: "अध्याय 2: आख़िर देश कंगाली की कगार पर कैसे पहुँचा?",
+          text: "यह संकट एक दिन में पैदा नहीं हुआ था। 1980 के दशक में भारत सरकार की आमदनी कम थी और ख़र्च लगातार बढ़ रहे थे। देश में 'लाइसेंस राज' का बोलबाला था—अगर किसी उद्योगपति को स्कूटर या स्टील की नई फैक्ट्री लगानी होती, तो उसे दिल्ली के दफ़्तरों के महीनों चक्कर काटने पड़ते थे। निर्यात कमज़ोर था और हम पेट्रोल, मशीनें और ज़रूरी सामान ख़रीदने के लिए विदेशी कर्ज़ पर निर्भर होते जा रहे थे। इसी बीच अगस्त 1990 में इराक के शासक सद्दाम हुसैन ने कुवैत पर हमला कर दिया। खाड़ी युद्ध शुरू होते ही दुनिया भर में कच्चे तेल की कीमतें दोगुनी हो गईं। ऊपर से खाड़ी देशों में काम करने वाले लाखों भारतीयों को घर लौटना पड़ा, जिससे विदेश से आने वाला डॉलर अचानक रुक गया।"
         },
         {
           type: "quote",
-          text: "हमारे पास सिर्फ़ दो हफ़्ते का पेट्रोल और ज़रूरी सामान ख़रीदने लायक डॉलर बचे थे। अगर भारत कर्ज़ चुकाने से चूक जाता, तो दुनिया में हमारी साख हमेशा के लिए खत्म हो जाती।",
-          by: "— तत्कालीन आर्थिक सलाहकारों के संस्मरण से"
+          text: "भारत के पास सिर्फ़ दो हफ़्ते का पेट्रोल और ज़रूरी सामान ख़रीदने लायक विदेशी मुद्रा बची थी। अगर हम एक भी किस्त चुकाने से चूक जाते, तो दुनिया के बाज़ार में भारत 'डिफ़ॉल्टर' घोषित हो जाता।",
+          by: "— तत्कालीन आर्थिक सलाहकारों और RBI अधिकारियों के संस्मरण से"
+        },
+        {
+          type: "p",
+          heading: "अध्याय 3: चंद्रशेखर सरकार और स्विट्ज़रलैंड की पहली खेप",
+          text: "जनवरी 1991 तक हालात इतने बिगड़ चुके थे कि भारत का विदेशी मुद्रा भंडार गिरकर मात्र 1.2 अरब डॉलर रह गया था। उस समय देश के प्रधानमंत्री चंद्रशेखर थे और वित्त मंत्री यशवंत सिन्हा। विदेशी बैंकों ने भारत को नया कर्ज़ देने से साफ़ मना कर दिया था। देश को दिवालिया होने से बचाने के लिए मई 1991 में चंद्रशेखर सरकार ने एक बेहद कड़ा और गोपनीय फैसला लिया—तस्करों से ज़ब्त किया गया 20 टन सोना स्विट्ज़रलैंड के 'यूनियन बैंक ऑफ़ स्विट्ज़रलैंड' को भेजकर 200 मिलियन डॉलर जुटाए गए। लेकिन यह पैसा कुछ ही हफ़्तों में ख़र्च हो गया, क्योंकि राजनीतिक अस्थिरता और राजीव गांधी की दुखद हत्या के बाद देश में चुनाव चल रहे थे।"
         },
         {
           type: "timeline",
-          title: "1991 के आर्थिक संकट की 6 बड़ी घटनाएँ",
+          title: "1991 के आर्थिक संकट की 6 निर्णायक घटनाएँ",
           badge: "संकट से सुधार तक का सफ़र",
           items: [
-            { yr: "अगस्त 1990", head: "खाड़ी युद्ध और तेल का झटका", desc: "इराक के कुवैत पर हमले से कच्चे तेल की कीमतें दोगुनी हो गईं और खाड़ी देशों में काम करने वाले भारतीयों से आने वाला पैसा रुक गया।" },
-            { yr: "जनवरी 1991", head: "विदेशी मुद्रा भंडार $1.2 अरब पर", desc: "भारत का खज़ाना लगभग खाली हो गया—सिर्फ़ 15 से 20 दिन के आयात का पैसा बचा था।" },
-            { yr: "मई 1991", head: "20 टन सोना स्विट्ज़रलैंड भेजा गया", desc: "चंद्रशेखर सरकार ने पहले चरण में 20 टन ज़ब्त किया हुआ सोना यूनियन बैंक ऑफ़ स्विट्ज़रलैंड को बेचा/गिरवी रखा।" },
-            { yr: "जुलाई 1991", head: "47 टन सोना बैंक ऑफ़ इंग्लैंड में गिरवी", desc: "नरसिम्हा राव सरकार और वित्त मंत्री डॉ. मनमोहन सिंह ने 4 खेपों में 47 टन सोना लंदन भेजकर $400 मिलियन जुटाए।" },
+            { yr: "अगस्त 1990", head: "खाड़ी युद्ध और तेल का झटका", desc: "इराक के कुवैत पर हमले से कच्चे तेल का बिल दोगुना हुआ और खाड़ी देशों से आने वाला विदेशी धन रुक गया।" },
+            { yr: "जनवरी 1991", head: "खज़ाना लगभग खाली ($1.2 अरब)", desc: "भारत के पास सिर्फ़ 15 से 20 दिन के आयात का पैसा बचा था; विदेशी बैंकों ने कर्ज़ देना बंद कर दिया।" },
+            { yr: "मई 1991", head: "20 टन सोना स्विट्ज़रलैंड भेजा गया", desc: "चंद्रशेखर सरकार ने पहले चरण में 20 टन ज़ब्त सोना स्विट्ज़रलैंड भेजकर $200 मिलियन जुटाए।" },
+            { yr: "जुलाई 1991", head: "47 टन सोना बैंक ऑफ़ इंग्लैंड में गिरवी", desc: "नरसिम्हा राव सरकार और डॉ. मनमोहन सिंह ने 4 खेपों में 47 टन सोना लंदन भेजकर $400 मिलियन का कर्ज़ लिया।" },
             { yr: "24 जुलाई 1991", head: "ऐतिहासिक बजट और लाइसेंस राज का अंत", desc: "डॉ. मनमोहन सिंह ने भारतीय अर्थव्यवस्था को दुनिया के लिए खोल दिया (LPG सुधार)।" },
             { yr: "दिसंबर 1991", head: "6 महीने के भीतर सोना छुड़ा लिया गया", desc: "सुधारों से विदेशी निवेश लौटा और भारत ने अपना पूरा गिरवी रखा सोना वापस हासिल कर लिया।" }
           ]
         },
         {
           type: "p",
-          heading: "क्यों आई ऐसी नौबत?",
-          text: "1980 के दशक में भारत सरकार का ख़र्च कमाई से बहुत ज़्यादा बढ़ गया था। देश 'लाइसेंस राज' में जकड़ा था—एक नई फैक्ट्री लगाने के लिए दर्जनों मंज़ूरियाँ लेनी पड़ती थीं। ऊपर से 1990 के खाड़ी युद्ध ने तेल का बिल बढ़ा दिया और राजनीतिक अस्थिरता के कारण विदेशी बैंकों ने भारत को कर्ज़ देना बंद कर दिया।"
+          heading: "अध्याय 4: नरसिम्हा राव, डॉ. मनमोहन सिंह और लंदन की 4 गुप्त उड़ानें",
+          text: "जून 1991 में पी.वी. नरसिम्हा राव देश के नए प्रधानमंत्री बने। उन्होंने राजनीति से दूर रहने वाले एक शांत अर्थशास्त्री डॉ. मनमोहन सिंह को देश का वित्त मंत्री बनाया। कुर्सी सँभालते ही डॉ. सिंह और RBI गवर्नर एस. वेंकिटरमनन के सामने सबसे बड़ी चुनौती थी—अगले 10 दिनों में विदेशी कर्ज़ की किस्त चुकाना। कोई रास्ता न देख सरकार ने RBI के खज़ाने से 47 टन सोना लंदन के 'बैंक ऑफ़ इंग्लैंड' में गिरवी रखने का फैसला किया। जुलाई 1991 में 4 अलग-अलग उड़ानों से यह सोना लंदन भेजा गया। इसी दौरान मुंबई में टायर फटने की घटना हुई और विपक्षी दलों ने संसद से सड़क तक हंगामा खड़ा कर दिया। लेकिन इस 47 टन सोने के बदले मिले 400 मिलियन डॉलर ने भारत को दिवालिया होने से बचा लिया।"
+        },
+        {
+          type: "p",
+          heading: "अध्याय 5: 24 जुलाई 1991 — वो शाम जिसने भारत की तक़दीर बदल दी",
+          text: "सोना गिरवी रखने के ठीक बाद डॉ. मनमोहन सिंह और नरसिम्हा राव ने तय किया कि अब सिर्फ़ कर्ज़ से काम नहीं चलेगा, देश का पूरा आर्थिक ढाँचा बदलना होगा। 24 जुलाई 1991 की शाम को संसद में ऐतिहासिक बजट पेश हुआ। लाइसेंस राज को एक झटके में खत्म कर दिया गया। विदेशी कंपनियों को भारत में निवेश करने का रास्ता खुला और प्राइवेट सेक्टर को आज़ादी मिली। बजट भाषण के अंत में डॉ. मनमोहन सिंह ने फ्रांसीसी लेखक विक्टर ह्यूगो की मशहूर पंक्ति कही—'पृथ्वी की कोई भी शक्ति उस विचार को नहीं रोक सकती, जिसका समय आ चुका है।'"
         },
         {
           type: "barchart",
@@ -73,8 +90,8 @@
         },
         {
           type: "p",
-          heading: "संकट जिसने आधुनिक भारत को जन्म दिया",
-          text: "47 टन सोना गिरवी रखना उस वक़्त भारत के लिए सबसे कड़वा घूँट था, लेकिन इसी फैसले ने देश को दिवालिया होने से बचाया। 24 जुलाई 1991 को आए आर्थिक सुधारों ने प्राइवेट सेक्टर, आईटी क्रांति और नए भारत की नींव रखी। आज उसी भारत का विदेशी मुद्रा भंडार दुनिया के शीर्ष देशों में गिना जाता है।"
+          heading: "अध्याय 6: जब 6 महीने में ही वापस लौट आया भारत का सोना",
+          text: "लोगों को डर था कि विदेश गया सोना शायद कभी वापस न आए। लेकिन 1991 के आर्थिक सुधारों का जादू इतनी तेज़ी से चला कि कुछ ही महीनों में भारत पर दुनिया का भरोसा लौट आया। विदेशी निवेश बढ़ने लगा और डॉलर का भंडार फिर से भरने लगा। दिसंबर 1991 आते-आते—यानी महज़ 6 महीने के भीतर—भारत ने पूरा कर्ज़ चुकाकर बैंक ऑफ़ इंग्लैंड से अपना 47 टन सोना छुड़ा लिया। आज जिस नए भारत, आईटी क्रांति, मोबाइल नेटवर्क और चमकते बाज़ारों को हम देखते हैं, उसकी नींव उसी मुश्किल जुलाई 1991 के साहसिक फैसलों पर रखी गई थी।"
         }
       ]
     },
@@ -82,11 +99,12 @@
       id: "siachen-1984",
       epNo: "एपिसोड 02",
       tag: "सैन्य इतिहास • 1984",
-      readTime: "5 मिनट पढ़ें / सुनें",
+      readTime: "6 मिनट पढ़ें / सुनें",
       title: "ऑपरेशन मेघदूत: जब भारत ने पाकिस्तान से 3 दिन पहले सियाचिन जीता",
       subtitle: "लंदन की एक दुकान में ख़रीदे जा रहे बर्फीले कपड़ों ने खोल दिया था पाकिस्तान का सीक्रेट प्लान—पढ़ें -50°C में लड़ी गई जंग की दास्तान।",
       grad: "linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0284c7 100%)",
       icon: "🏔️",
+      hasAudio: false,
       stats: [
         { val: "13 अप्रैल", lbl: "1984 को शुरू हुआ ऑपरेशन मेघदूत" },
         { val: "20,000 ft", lbl: "दुनिया का सबसे ऊँचा युद्धक्षेत्र" },
@@ -124,6 +142,12 @@
     });
   }
 
+  function isVisibleEl(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
   function showToast(msg) {
     var t = document.getElementById("toast");
     if (t) {
@@ -158,12 +182,32 @@
       try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_) {}
       currentAudio = null;
     }
+    speechQueue = [];
+    speechIdx = 0;
     if (window.speechSynthesis) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
     isSpeaking = false;
     var btn = document.getElementById("chtarPlayBtn");
     if (btn) btn.innerHTML = "▶ कहानी सुनें";
+  }
+
+  function speakNextChunk() {
+    if (!isSpeaking || speechIdx >= speechQueue.length) {
+      stopAudio();
+      return;
+    }
+    var u = new SpeechSynthesisUtterance(speechQueue[speechIdx]);
+    u.lang = "hi-IN";
+    u.rate = 0.94;
+    u.pitch = 0.92;
+    u.onend = function () {
+      if (!isSpeaking) return;
+      speechIdx++;
+      speakNextChunk();
+    };
+    u.onerror = function () { stopAudio(); };
+    window.speechSynthesis.speak(u);
   }
 
   function toggleEpisodeAudio(ep) {
@@ -175,34 +219,44 @@
     isSpeaking = true;
     if (btn) btn.innerHTML = "⏸ रोकें";
 
-    var audioUrl = "./tareekh-audio/" + encodeURIComponent(ep.id) + ".mp3";
-    var a = new Audio(audioUrl);
-    currentAudio = a;
-    a.onended = function () { stopAudio(); };
-    a.onerror = function () {
-      currentAudio = null;
-      if (!isSpeaking) return;
-      if (!window.speechSynthesis) {
-        stopAudio();
-        showToast("आपके ब्राउज़र में ऑडियो उपलब्ध नहीं है");
-        return;
+    if (ep.hasAudio) {
+      var a = new Audio("./tareekh-audio/" + encodeURIComponent(ep.id) + ".mp3");
+      currentAudio = a;
+      a.onended = function () { stopAudio(); };
+      a.onerror = function () { stopAudio(); showToast("ऑडियो फ़ाइल लोड नहीं हो सकी"); };
+      a.play().catch(function () { stopAudio(); });
+      return;
+    }
+
+    if (!window.speechSynthesis) {
+      stopAudio();
+      showToast("आपके ब्राउज़र में वॉइस ऑडियो उपलब्ध नहीं है");
+      return;
+    }
+
+    var rawParts = [ep.title, ep.subtitle];
+    ep.blocks.forEach(function (b) {
+      if (b.type === "p") {
+        if (b.heading) rawParts.push(b.heading);
+        rawParts.push(b.text);
+      } else if (b.type === "quote") {
+        rawParts.push(b.text);
+      } else if (b.type === "timeline") {
+        rawParts.push(b.title);
+        b.items.forEach(function (it) { rawParts.push(it.yr + ", " + it.head + "। " + it.desc); });
       }
-      var fullText = ep.title + ". " + ep.subtitle + ". " + ep.blocks.map(function (b) {
-        if (b.type === "p") return (b.heading ? b.heading + ". " : "") + b.text;
-        if (b.type === "quote") return b.text;
-        if (b.type === "timeline") return b.title + ". " + b.items.map(function (it) { return it.yr + ", " + it.head + ". " + it.desc; }).join(" ");
-        return "";
-      }).join(" ");
-      var u = new SpeechSynthesisUtterance(fullText);
-      u.lang = "hi-IN";
-      u.rate = 0.92;
-      u.pitch = 0.9;
-      u.onend = function () { stopAudio(); };
-      u.onerror = function () { stopAudio(); };
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-    };
-    a.play().catch(function () { a.onerror(); });
+    });
+
+    speechQueue = [];
+    rawParts.forEach(function (part) {
+      String(part || "").split(/[।.?!]+/).forEach(function (s) {
+        var clean = s.trim();
+        if (clean.length > 1) speechQueue.push(clean);
+      });
+    });
+    speechIdx = 0;
+    window.speechSynthesis.cancel();
+    speakNextChunk();
   }
 
   function shareText(title, body) {
@@ -214,7 +268,7 @@
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
     }
   }
-    function injectStyles() {
+  function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
     var css = [
       "html.chtar-lock{overflow:hidden !important;overscroll-behavior:none !important;}",
@@ -237,7 +291,7 @@
       ".chtar-hero-h{font-size:1.2rem;font-weight:900;margin:0 0 4px;}",
       ".chtar-hero-sub{font-size:.82rem;opacity:.92;line-height:1.5;margin:0;}",
       ".chtar-epcard{background:var(--ct-card);border:1px solid var(--ct-line);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,23,42,.06);cursor:pointer;}",
-      ".chtar-cover{position:relative;width:100%;min-height:150px;display:flex;align-items:flex-end;overflow:hidden;color:#fff;}",
+      ".chtar-cover{position:relative;width:100%;min-height:155px;display:flex;align-items:flex-end;overflow:hidden;color:#fff;}",
       ".chtar-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;}",
       ".chtar-cover.has-img .chtar-cover-img{display:block;}",
       ".chtar-cover-ov{position:relative;z-index:2;width:100%;padding:28px 14px 12px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.1));}",
@@ -252,8 +306,8 @@
       ".chtar-stat{background:var(--ct-card);border:1px solid var(--ct-line);border-top:3px solid var(--ct-accent);border-radius:12px;padding:10px 8px;text-align:center;}",
       ".chtar-stat b{display:block;font-size:1.08rem;font-weight:900;color:var(--ct-red);}",
       ".chtar-stat span{font-size:.7rem;font-weight:700;color:var(--ct-muted);line-height:1.3;display:block;margin-top:3px;}",
-      ".chtar-h2{font-size:1.05rem;font-weight:900;color:var(--ct-ink);margin:18px 0 8px;line-height:1.35;}",
-      ".chtar-p{font-size:.94rem;line-height:1.75;color:var(--ct-ink);margin:0 0 14px;}",
+      ".chtar-h2{font-size:1.05rem;font-weight:900;color:var(--ct-ink);margin:20px 0 8px;line-height:1.35;}",
+      ".chtar-p{font-size:.95rem;line-height:1.8;color:var(--ct-ink);margin:0 0 14px;}",
       ".chtar-quote{margin:16px 0;padding:14px 16px;border-left:4px solid var(--ct-accent);background:var(--ct-soft);border-radius:0 12px 12px 0;font-size:.92rem;font-weight:700;line-height:1.6;font-style:italic;}",
       ".chtar-quote-by{display:block;margin-top:6px;font-size:.76rem;font-style:normal;color:var(--ct-muted);}",
       ".chtar-ig-card{background:var(--ct-card);border:1.5px solid var(--ct-line);border-radius:16px;padding:16px 14px 12px;margin:18px 0;box-shadow:0 4px 16px rgba(15,23,42,.06);}",
@@ -452,9 +506,12 @@
 
   function mountButtons() {
     injectStyles();
-    if (!document.getElementById("chtarStripBtn")) {
-      var calPill = document.getElementById("chcalStripBtn") || document.querySelector(".cat[data-c='TOP']");
-      if (calPill && calPill.parentNode) {
+    // 1. Mount right next to VISIBLE 2027 Calendar pill in Home Strip
+    var existingStrip = document.getElementById("chtarStripBtn");
+    if (!existingStrip || !document.body.contains(existingStrip) || !isVisibleEl(existingStrip)) {
+      if (existingStrip && existingStrip.parentNode) existingStrip.parentNode.removeChild(existingStrip);
+      var calPill = document.getElementById("chcalStripBtn");
+      if (calPill && isVisibleEl(calPill) && calPill.parentNode) {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.id = "chtarStripBtn";
@@ -464,7 +521,10 @@
         calPill.parentNode.insertBefore(btn, calPill.nextSibling);
       }
     }
-    if (!document.getElementById("chtarSbBtn")) {
+
+    // 2. Mount next to VISIBLE Calendar row in Menu Drawer
+    var existingSb = document.getElementById("chtarSbBtn");
+    if (!existingSb || !document.body.contains(existingSb)) {
       var calSb = document.getElementById("chcalSbBtn");
       if (calSb && calSb.parentNode) {
         var sbtn = document.createElement("button");
@@ -486,8 +546,9 @@
 
   function init() {
     mountButtons();
-    setTimeout(mountButtons, 800);
-    setTimeout(mountButtons, 2000);
+    setTimeout(mountButtons, 700);
+    setTimeout(mountButtons, 1800);
+    setTimeout(mountButtons, 3200);
     if (window.MutationObserver && document.body) {
       var t = null;
       new MutationObserver(function () {
@@ -502,7 +563,7 @@
         e.stopImmediatePropagation();
       }
     }, true);
-    window.CharchifyTareekh = { open: openTareekh, close: closeTareekh, version: "1.0" };
+    window.CharchifyTareekh = { open: openTareekh, close: closeTareekh, version: "1.1" };
     try {
       var p = new URLSearchParams(window.location.search).get("tareekh");
       if (p) setTimeout(function () { openTareekh(p); }, 350);
